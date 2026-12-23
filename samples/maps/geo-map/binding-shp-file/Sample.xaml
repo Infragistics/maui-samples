@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView
+    x:Class="Sample.Sample"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:Sample"
+    xmlns:ig="http://schemas.infragistics.com/maui"
+    xmlns:igCharts="http://schemas.infragistics.com/maui/charts"
+    xmlns:igMaps="http://schemas.infragistics.com/maui/maps"
+    >
+    <Grid>
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+        <RowDefinition />
+        <RowDefinition Height="Auto" />
+      </Grid.RowDefinitions>
+      <VerticalStackLayout>
+      </VerticalStackLayout>
+      <Grid Grid.Row="1">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <Grid Grid.Column="1" x:Name="ContentRoot">
+          <igMaps:XamGeographicMap
+          x:Name="map"
+          Zoomable="true">
+              <igMaps:XamGeographicMap.Series>
+                  <igMaps:GeographicPolylineSeries
+                  x:Name="lineSeries"
+                  ShapeMemberPath="Points"
+                  ShapeFilterResolution="0"
+                  ShapeStrokeThickness="3"
+                  ShapeStroke="rgb(82, 82, 82, 0.4)">
+                  </igMaps:GeographicPolylineSeries>
+              </igMaps:XamGeographicMap.Series>
+          </igMaps:XamGeographicMap>
+        </Grid>
+      </Grid>
+    </Grid>
+</ContentView>

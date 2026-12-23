@@ -1,0 +1,97 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentView
+    x:Class="SamplesBrowser.Pages.Charts.DataChart.DataAnnotationMultipleWithOverlayText.Sample"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:SamplesBrowser.Pages.Charts.DataChart.DataAnnotationMultipleWithOverlayText"
+    xmlns:ig="http://schemas.infragistics.com/maui"
+    xmlns:igCharts="http://schemas.infragistics.com/maui/charts"
+    >
+    <Grid>
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+        <RowDefinition />
+        <RowDefinition Height="Auto" />
+      </Grid.RowDefinitions>
+      <VerticalStackLayout>
+      </VerticalStackLayout>
+      <Grid Grid.Row="1">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <Grid Grid.Column="1" x:Name="ContentRoot">
+          <igCharts:XamDataChart
+          x:Name="chart"
+          PlotAreaMarginBottom="50"
+          Title="This sample demonstrates the DataAnnotationSliceLayer with overlay text compared against the value layers in the DataChart.">
+              <igCharts:XamDataChart.Axes>
+                  <igCharts:CategoryXAxis
+                  x:Name="xAxis"
+                  Label="Date"
+                  LabelLeftMargin="0"
+                  LabelTopMargin="5"
+                  LabelRightMargin="0"
+                  LabelBottomMargin="15">
+                  </igCharts:CategoryXAxis>
+                  <igCharts:NumericYAxis
+                  x:Name="yAxis"
+                  LabelExtent="60"
+                  LabelHorizontalAlignment="Center"
+                  LabelLeftMargin="0"
+                  LabelTopMargin="0"
+                  LabelRightMargin="5"
+                  LabelBottomMargin="0"
+                  MinimumValue="0"
+                  MaximumValue="550">
+                  </igCharts:NumericYAxis>
+              </igCharts:XamDataChart.Axes>
+              <igCharts:XamDataChart.Series>
+                  <igCharts:LineSeries
+                  x:Name="series1"
+                  Title="Stock Price"
+                  ValueMemberPath="Open"
+                  ShowDefaultTooltip="true"
+                  MarkerType="None"
+                  Brush="black">
+                  </igCharts:LineSeries>
+                  <igCharts:ValueOverlay
+                  x:Name="valueOverlay"
+                  Value="435"
+                  Brush="green"
+                  IsAxisAnnotationEnabled="true"
+                  Thickness="2"
+                  DashArray="2,4"
+                  OverlayText="OverlayText on ValueOverlay"
+                  OverlayTextLocation="OutsideBottomCenter">
+                  </igCharts:ValueOverlay>
+                  <igCharts:ValueLayer
+                  x:Name="valueLayer"
+                  ValueMode="Average"
+                  Brush="purple"
+                  Thickness="2"
+                  DashArray="2,4"
+                  IsAxisAnnotationEnabled="true"
+                  OverlayText="OverlayText on ValueLayer (Average)"
+                  OverlayTextLocation="OutsideBottomCenter">
+                  </igCharts:ValueLayer>
+                  <igCharts:DataAnnotationSliceLayer
+                  x:Name="AnnoLayer"
+                  Brush="green"
+                  AnnotationTextColor="white"
+                  AnnotationLabelMemberPath="Label"
+                  AnnotationValueMemberPath="Value"
+                  OverlayTextMemberPath="Label"
+                  OverlayTextVerticalMargin="20"
+                  OverlayTextHorizontalMargin="0"
+                  OverlayTextLocation="OutsideBottomCenter"
+                  OverlayText="OverlayText on DataAnnotationSliceLayer"
+                  Thickness="2">
+                  </igCharts:DataAnnotationSliceLayer>
+              </igCharts:XamDataChart.Series>
+          </igCharts:XamDataChart>
+        </Grid>
+      </Grid>
+    </Grid>
+</ContentView>

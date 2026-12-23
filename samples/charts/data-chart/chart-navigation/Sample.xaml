@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView
+    x:Class="Sample.Sample"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:Sample"
+    xmlns:ig="http://schemas.infragistics.com/maui"
+    xmlns:igCharts="http://schemas.infragistics.com/maui/charts"
+    xmlns:igLayouts="http://schemas.infragistics.com/maui/layouts"
+    >
+    <Grid>
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+        <RowDefinition />
+        <RowDefinition Height="Auto" />
+      </Grid.RowDefinitions>
+      <VerticalStackLayout>
+        <Grid>
+          <igLayouts:PropertyEditorPanel
+          DescriptionType="DataChart"
+          IsHorizontal="true"
+          IsWrappingEnabled="true"
+          x:Name="propertyEditorPanel1">
+              <igLayouts:PropertyEditorPanel.Properties>
+                  <igLayouts:PropertyEditorPropertyDescription
+                  PropertyPath="PanUp"
+                  Label=""
+                  ValueType="Button"
+                  PrimitiveValue="Pan Up"
+                  ButtonClicked="EditorButtonChartPanUp"
+                  x:Name="propertyEditorPropertyDescription1">
+                  </igLayouts:PropertyEditorPropertyDescription>
+                  <igLayouts:PropertyEditorPropertyDescription
+                  PropertyPath="PanDown"
+                  Label=""
+                  ValueType="Button"
+                  PrimitiveValue="Pan Down"
+                  ButtonClicked="EditorButtonChartPanDown"
+                  x:Name="propertyEditorPropertyDescription2">
+                  </igLayouts:PropertyEditorPropertyDescription>
+                  <igLayouts:PropertyEditorPropertyDescription
+                  PropertyPath="PanLeft"
+                  Label=""
+                  ValueType="Button"
+                  PrimitiveValue="Pan Left"
+                  ButtonClicked="EditorButtonChartPanLeft"
+                  x:Name="propertyEditorPropertyDescription3">
+                  </igLayouts:PropertyEditorPropertyDescription>
+                  <igLayouts:PropertyEditorPropertyDescription
+                  PropertyPath="PanRight"
+                  Label=""
+                  ValueType="Button"
+                  PrimitiveValue="Pan Right"
+                  ButtonClicked="EditorButtonChartPanRight"
+                  x:Name="propertyEditorPropertyDescription4">
+                  </igLayouts:PropertyEditorPropertyDescription>
+                  <igLayouts:PropertyEditorPropertyDescription
+                  PropertyPath="ZoomIn"
+                  Label=""
+                  ValueType="Button"
+                  PrimitiveValue="Zoom In"
+                  ButtonClicked="EditorButtonChartZoomIn"
+                  x:Name="propertyEditorPropertyDescription5">
+                  </igLayouts:PropertyEditorPropertyDescription>
+                  <igLayouts:PropertyEditorPropertyDescription
+                  PropertyPath="ZoomOut"
+                  Label=""
+                  ValueType="Button"
+                  PrimitiveValue="Zoom Out"
+                  ButtonClicked="EditorButtonChartZoomOut"
+                  x:Name="propertyEditorPropertyDescription6">
+                  </igLayouts:PropertyEditorPropertyDescription>
+                  <igLayouts:PropertyEditorPropertyDescription
+                  PropertyPath="PanModifier"
+                  x:Name="PanModifier"
+                  Label="Pan Modifier"
+                  ShouldOverrideDefaultEditor="true"
+                  ValueType="EnumValue"
+                  PrimitiveValue="Alt">
+                  </igLayouts:PropertyEditorPropertyDescription>
+                  <igLayouts:PropertyEditorPropertyDescription
+                  PropertyPath="DragModifier"
+                  x:Name="DragModifier"
+                  Label="Zoom Modifier"
+                  ShouldOverrideDefaultEditor="true"
+                  ValueType="EnumValue"
+                  PrimitiveValue="Shift">
+                  </igLayouts:PropertyEditorPropertyDescription>
+                  <igLayouts:PropertyEditorPropertyDescription
+                  PropertyPath="DefaultInteraction"
+                  x:Name="DefaultInteraction"
+                  Label="Interaction"
+                  ShouldOverrideDefaultEditor="true"
+                  ValueType="EnumValue"
+                  PrimitiveValue="DragPan">
+                  </igLayouts:PropertyEditorPropertyDescription>
+                  <igLayouts:PropertyEditorPropertyDescription
+                  PropertyPath="IsHorizontalZoomEnabled"
+                  x:Name="IsHorizontalZoomEnabled"
+                  Label="Zooming"
+                  ShouldOverrideDefaultEditor="true"
+                  ValueType="Boolean"
+                  PrimitiveValue="True">
+                  </igLayouts:PropertyEditorPropertyDescription>
+              </igLayouts:PropertyEditorPanel.Properties>
+          </igLayouts:PropertyEditorPanel>
+        </Grid>
+      </VerticalStackLayout>
+      <Grid Grid.Row="1">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <Grid Grid.Column="1" x:Name="ContentRoot">
+          <igCharts:XamDataChart
+          x:Name="chart"
+          Subtitle="Stock Prices Series in Candlestick Display Type"
+          SubtitleTopMargin="10"
+          IsHorizontalZoomEnabled="true"
+          IsVerticalZoomEnabled="true"
+          PanModifier="Alt"
+          DragModifier="Shift"
+          DefaultInteraction="DragPan">
+              <igCharts:XamDataChart.Axes>
+                  <igCharts:CategoryXAxis
+                  x:Name="xAxis"
+                  Label="Date">
+                  </igCharts:CategoryXAxis>
+                  <igCharts:NumericYAxis
+                  x:Name="yAxis"
+                  Title="Amount (in USD)"
+                  TitleRightMargin="10"
+                  LabelRightMargin="10"
+                  LabelHorizontalAlignment="Left"
+                  LabelLocation="OutsideRight">
+                  </igCharts:NumericYAxis>
+              </igCharts:XamDataChart.Axes>
+              <igCharts:XamDataChart.Series>
+                  <igCharts:FinancialPriceSeries
+                  x:Name="priceSeries"
+                  DisplayType="Candlestick"
+                  OpenMemberPath="Open"
+                  CloseMemberPath="Close"
+                  HighMemberPath="High"
+                  LowMemberPath="Low"
+                  VolumeMemberPath="Volume"
+                  ShowDefaultTooltip="true"
+                  IsTransitionInEnabled="true"
+                  Title="Price">
+                  </igCharts:FinancialPriceSeries>
+              </igCharts:XamDataChart.Series>
+          </igCharts:XamDataChart>
+        </Grid>
+      </Grid>
+    </Grid>
+</ContentView>

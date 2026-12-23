@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView
+    x:Class="Sample.Sample"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:Sample"
+    xmlns:ig="http://schemas.infragistics.com/maui"
+    xmlns:igDataGrids="http://schemas.infragistics.com/maui/grids"
+    xmlns:igLayouts="http://schemas.infragistics.com/maui/layouts"
+    >
+    <Grid>
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+        <RowDefinition />
+        <RowDefinition Height="Auto" />
+      </Grid.RowDefinitions>
+      <VerticalStackLayout>
+        <Grid>
+          <igLayouts:PropertyEditorPanel
+          x:Name="PropertyEditor"
+          DescriptionType="DataGrid"
+          IsHorizontal="true"
+          IsWrappingEnabled="true">
+              <igLayouts:PropertyEditorPanel.Properties>
+                  <igLayouts:PropertyEditorPropertyDescription
+                  PropertyPath="ColumnMovingMode"
+                  x:Name="ColumnMovingModeEditor"
+                  Label="Column Moving Mode"
+                  ShouldOverrideDefaultEditor="true"
+                  ValueType="EnumValue"
+                  PrimitiveValue="Deferred">
+                  </igLayouts:PropertyEditorPropertyDescription>
+                  <igLayouts:PropertyEditorPropertyDescription
+                  PropertyPath="ColumnMovingSeparatorWidth"
+                  x:Name="ColumnMovingSeparatorWidthEditor"
+                  Label="Separator Width"
+                  ShouldOverrideDefaultEditor="true"
+                  ValueType="Slider"
+                  PrimitiveValue="2"
+                  Min="1"
+                  Max="5"
+                  Step="1">
+                  </igLayouts:PropertyEditorPropertyDescription>
+                  <igLayouts:PropertyEditorPropertyDescription
+                  PropertyPath="ColumnMovingAnimationMode"
+                  x:Name="ColumnMovingAnimationModeEditor"
+                  Label="Column Moving Animation"
+                  ShouldOverrideDefaultEditor="true"
+                  ValueType="EnumValue"
+                  PrimitiveValue="Auto">
+                  </igLayouts:PropertyEditorPropertyDescription>
+              </igLayouts:PropertyEditorPanel.Properties>
+          </igLayouts:PropertyEditorPanel>
+        </Grid>
+      </VerticalStackLayout>
+      <Grid Grid.Row="1">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <Grid Grid.Column="1" x:Name="ContentRoot">
+          <igDataGrids:XamDataGrid
+          AutoGenerateColumns="false"
+          x:Name="grid"
+          IsColumnOptionsEnabled="true"
+          DefaultColumnMinWidth="100"
+          ColumnMovingMode="Deferred"
+          ColumnMovingSeparatorWidth="2"
+          ColumnMovingAnimationMode="Auto">
+              <igDataGrids:XamDataGrid.Columns>
+                  <igDataGrids:TextColumn
+                  Field="Name">
+                      <igDataGrids:TextColumn.Width>
+                          <igDataGrids:ColumnWidth
+                          IsStarSized="true"
+                          Value="1"
+                          MinimumWidth="170">
+                          </igDataGrids:ColumnWidth>
+                      </igDataGrids:TextColumn.Width>
+                  </igDataGrids:TextColumn>
+                  <igDataGrids:TextColumn
+                  Field="Street"
+                  HeaderText="Address">
+                      <igDataGrids:TextColumn.Width>
+                          <igDataGrids:ColumnWidth
+                          IsStarSized="true"
+                          Value="1"
+                          MinimumWidth="150">
+                          </igDataGrids:ColumnWidth>
+                      </igDataGrids:TextColumn.Width>
+                  </igDataGrids:TextColumn>
+                  <igDataGrids:TextColumn
+                  Field="City">
+                      <igDataGrids:TextColumn.Width>
+                          <igDataGrids:ColumnWidth
+                          IsStarSized="true"
+                          Value="1"
+                          MinimumWidth="120">
+                          </igDataGrids:ColumnWidth>
+                      </igDataGrids:TextColumn.Width>
+                  </igDataGrids:TextColumn>
+                  <igDataGrids:NumericColumn
+                  Field="Salary"
+                  PositivePrefix="$"
+                  ShowGroupingSeparator="true">
+                      <igDataGrids:NumericColumn.Width>
+                          <igDataGrids:ColumnWidth
+                          IsStarSized="true"
+                          Value="1"
+                          MinimumWidth="120">
+                          </igDataGrids:ColumnWidth>
+                      </igDataGrids:NumericColumn.Width>
+                  </igDataGrids:NumericColumn>
+                  <igDataGrids:DateTimeColumn
+                  Field="Birthday">
+                      <igDataGrids:DateTimeColumn.Width>
+                          <igDataGrids:ColumnWidth
+                          IsStarSized="true"
+                          Value="1"
+                          MinimumWidth="170">
+                          </igDataGrids:ColumnWidth>
+                      </igDataGrids:DateTimeColumn.Width>
+                  </igDataGrids:DateTimeColumn>
+              </igDataGrids:XamDataGrid.Columns>
+          </igDataGrids:XamDataGrid>
+        </Grid>
+      </Grid>
+    </Grid>
+</ContentView>
