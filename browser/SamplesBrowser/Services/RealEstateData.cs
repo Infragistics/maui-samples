@@ -10,6 +10,7 @@
 
         public RealEstateData(int count)
         {
+            RealEstateDataGenerator.Reset();
             string[] property = { "Townhouse", "Single", "Condo", "Villa" };
             string[] emails = { "estates.com", "remax.com", "zillow.com", "realtor.com", "coldwell.com" };
             string[] countries = { "USA", "UK", "France", "Canada", "Poland", "Japan", "Germany" };
@@ -90,9 +91,17 @@
         static readonly string[] roadSuffixes = { "Road", "Street", "Way" };
         static readonly string[] roadNames = { "Main", "Garden", "Broad", "Oak", "Cedar", "Park", "Pine", "Elm", "Market", "Hill" };
 
-        public static Random Rand = new Random();
+        // What the data set being generated draws from; Reset starts each one.
+        public static Func<double> NextDouble = new Random().NextDouble;
+        public static DateTime Today = DateTime.Today;
 
-        public static double GetNumber(double min, double max) { return Math.Round(min + (Rand.NextDouble() * (max - min))); }
+        public static void Reset()
+        {
+            NextDouble = new Random().NextDouble;
+            Today = DateTime.Today;
+        }
+
+        public static double GetNumber(double min, double max) { return Math.Round(min + (NextDouble() * (max - min))); }
         public static int GetInteger(double min, double max) { return (int)GetNumber(min, max); }
 
         public static string GetPhone()
@@ -134,7 +143,7 @@
 
         public static DateTime GetDate()
         {
-            var year = DateTime.Now.Year;
+            var year = Today.Year;
             var month = GetNumber(10, 12);
             var day = GetNumber(20, 27);
             return new DateTime(year, (int)month, (int)day);

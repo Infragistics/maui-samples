@@ -18,13 +18,7 @@ public static class ComponentAssemblyPreloader
 
     private static async Task LoadAsync()
     {
-#if __WASM__
-        // WASM may have no worker threads; yield to the startup flow before resolving assemblies.
-        await Task.Yield();
-        LoadAssemblies();
-#else
         await Task.Run(LoadAssemblies);
-#endif
     }
 
     [UnconditionalSuppressMessage("Trimming", "IL2026",
@@ -35,22 +29,22 @@ public static class ComponentAssemblyPreloader
         // separately so a missing optional component cannot prevent the browser opening.
         Func<Assembly>[] roots =
         [
-            () => typeof(Infragistics.Controls.Charts.XamCategoryChart).Assembly,
-            () => typeof(Infragistics.Controls.Charts.XamDataChart).Assembly,
-            () => typeof(Infragistics.Controls.Charts.XamPieChart).Assembly,
-            () => typeof(Infragistics.Controls.Charts.XamDoughnutChart).Assembly,
-            () => typeof(Infragistics.Controls.Charts.XamDataPieChart).Assembly,
-            () => typeof(Infragistics.Controls.Charts.XamSparkline).Assembly,
-            () => typeof(Infragistics.Controls.Charts.XamTreemap).Assembly,
-            () => typeof(Infragistics.Controls.Gauges.XamRadialGauge).Assembly,
-            () => typeof(Infragistics.Controls.Gauges.XamLinearGauge).Assembly,
-            () => typeof(Infragistics.Controls.Gauges.XamBulletGraph).Assembly,
-            () => typeof(Infragistics.Controls.Grids.XamDataGrid).Assembly,
-            () => typeof(Infragistics.Controls.Inputs.XamColorEditor).Assembly,
-            () => typeof(Infragistics.Controls.Layouts.XamPropertyEditorPanel).Assembly,
-            () => typeof(Infragistics.Controls.Layouts.XamToolbar).Assembly,
-            () => typeof(Infragistics.Controls.Maps.XamGeographicMap).Assembly,
-            () => typeof(Infragistics.Controls.Dashboards.XamDashboardTile).Assembly,
+            () => typeof(Infragistics.Maui.Controls.Charts.XamCategoryChart).Assembly,
+            () => typeof(Infragistics.Maui.Controls.Charts.XamDataChart).Assembly,
+            () => typeof(Infragistics.Maui.Controls.Charts.XamPieChart).Assembly,
+            () => typeof(Infragistics.Maui.Controls.Charts.XamDoughnutChart).Assembly,
+            () => typeof(Infragistics.Maui.Controls.Charts.XamDataPieChart).Assembly,
+            () => typeof(Infragistics.Maui.Controls.Charts.XamSparkline).Assembly,
+            () => typeof(Infragistics.Maui.Controls.Charts.Treemap).Assembly,
+            () => typeof(Infragistics.Maui.Controls.Gauges.XamRadialGauge).Assembly,
+            () => typeof(Infragistics.Maui.Controls.Gauges.XamLinearGauge).Assembly,
+            () => typeof(Infragistics.Maui.Controls.Gauges.XamBulletGraph).Assembly,
+            () => typeof(Infragistics.Maui.Controls.Grids.XamDataGrid).Assembly,
+            () => typeof(Infragistics.Maui.Controls.Inputs.XamColorEditor).Assembly,
+            () => typeof(Infragistics.Maui.Controls.Layouts.PropertyEditorPanel).Assembly,
+            () => typeof(Infragistics.Maui.Controls.Layouts.Toolbar).Assembly,
+            () => typeof(Infragistics.Maui.Controls.Maps.XamGeographicMap).Assembly,
+            () => typeof(Infragistics.Maui.Controls.Dashboards.XamDashboardTile).Assembly,
         ];
         var timer = Stopwatch.StartNew();
         var visited = new HashSet<string>(StringComparer.Ordinal);

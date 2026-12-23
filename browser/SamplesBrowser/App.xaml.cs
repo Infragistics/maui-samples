@@ -1,33 +1,41 @@
 using System;
-using Infragistics.Controls.Dashboards;
-using Infragistics.Controls.Grids;
-using Microsoft.UI.Xaml;
+using Microsoft.Maui.Controls;
 
 namespace SamplesBrowser;
 
 public partial class App : Application
 {
-    private Window? _window;
-
     public App()
     {
         this.InitializeComponent();
+        UserAppTheme = AppTheme.Light;
+
+#if WINDOWS
+        // The Windows head's grid is the WinUI grid, set up as the WinUI browser sets it up.
+        Infragistics.Controls.Grids.XamDataGrid.IsCanvasModeDisabled = true;
+#endif
+        // A dashboard tile creates its content through features registered before it is
+        // constructed. MAUI's tile is its head's, so it takes the head's features.
+#if WINDOWS
+        Infragistics.Controls.Dashboards.WinUIDataChartDashboardTileFeature.Register();
+        Infragistics.Controls.Dashboards.WinUIPieChartDashboardTileFeature.Register();
+        Infragistics.Controls.Dashboards.WinUIRadialGaugeDashboardTileFeature.Register();
+        Infragistics.Controls.Dashboards.WinUILinearGaugeDashboardTileFeature.Register();
+        Infragistics.Controls.Dashboards.WinUIGeographicMapDashboardTileFeature.Register();
+#else
+        Infragistics.Controls.Dashboards.DotNetDataChartDashboardTileFeature.Register();
+        Infragistics.Controls.Dashboards.DotNetPieChartDashboardTileFeature.Register();
+        Infragistics.Controls.Dashboards.DotNetRadialGaugeDashboardTileFeature.Register();
+        Infragistics.Controls.Dashboards.DotNetLinearGaugeDashboardTileFeature.Register();
+        Infragistics.Controls.Dashboards.DotNetGeographicMapDashboardTileFeature.Register();
+#endif
+        Services.ComponentAssemblyPreloader.Start();
     }
 
-    protected override void OnLaunched(Microsoft.UI.Xaml.LaunchActivatedEventArgs args)
+    protected override Window CreateWindow(IActivationState activationState)
     {
-        Infragistics.Core.WinUIPlatformRegistration.Register();
-        Infragistics.SkiaSharpRenderer.Use();
-        XamDataGrid.IsCanvasModeDisabled = true;
-        WinUIDataChartDashboardTileFeature.Register();
-        WinUIPieChartDashboardTileFeature.Register();
-        WinUIRadialGaugeDashboardTileFeature.Register();
-        WinUILinearGaugeDashboardTileFeature.Register();
-        WinUIGeographicMapDashboardTileFeature.Register();
-        Services.ComponentAssemblyPreloader.Start();
-        if (SmokeRunner.TryStart(this)) return;
+        if (SmokeRunner.TryStart(this, out var smokeWindow)) return smokeWindow;
 
-        _window = new MainWindow();
-        _window.Activate();
+        return new Window(new MainPage()) { Title = "IG MAUI Samples" };
     }
 }

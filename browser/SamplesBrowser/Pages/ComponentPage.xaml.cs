@@ -1,36 +1,20 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
-using Microsoft.UI.Xaml;
-using Microsoft.UI.Xaml.Controls;
-using Microsoft.UI.Xaml.Media.Imaging;
-using Microsoft.UI.Xaml.Navigation;
 using SamplesBrowser.Services;
+using Microsoft.Maui.Controls;
 
 namespace SamplesBrowser.Pages;
 
-public sealed partial class ComponentPage : Page
+public sealed partial class ComponentPage : ContentPage
 {
-    public ComponentPage()
+    public ComponentPage(ComponentPageParameter param)
     {
         this.InitializeComponent();
-    }
-
-    protected override void OnNavigatedTo(NavigationEventArgs e)
-    {
-        base.OnNavigatedTo(e);
-
-        if (e.Parameter is not ComponentPageParameter param) return;
 
         HeroTitle.Text = param.GroupName;
         HeroSubtitle.Text = $"Browse all {param.GroupName.ToLowerInvariant()} samples";
 
-        var iconFile = ComponentIconHelper.InvertedIconFileForComponent(param.GroupName);
-        HeroIconImage.Source = new SvgImageSource(new Uri($"ms-appx:///Assets/icons/components/inverted/{iconFile}"))
-        {
-            RasterizePixelWidth  = 112,
-            RasterizePixelHeight = 112
-        };
-
+        HeroIconImage.Source = ImageSource.FromFile(ComponentIconHelper.InvertedIconFileForComponent(param.GroupName));
 
         var items = new List<SampleCardItem>();
         foreach (var comp in param.Components)
@@ -40,16 +24,15 @@ public sealed partial class ComponentPage : Page
                     {
                         Name = sample.Name,
                         ComponentName = comp.Name,
-                        Route = sample.Route,
-                        Glyph = SampleGlyphMap.GlyphForRoute(sample.Route)
+                        Route = sample.Route
                     });
 
-        SampleCards.ItemsSource = items;
+        BindableLayout.SetItemsSource(SampleCards, items);
     }
 
-    private void SampleCard_Click(object sender, RoutedEventArgs e)
+    private void SampleCard_Tapped(object sender, TappedEventArgs e)
     {
-        if (sender is Button btn && btn.Tag is string route)
+        if (e.Parameter is string route)
             SampleSelected?.Invoke(this, route);
     }
 

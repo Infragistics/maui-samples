@@ -1,25 +1,41 @@
-﻿namespace SamplesBrowser.Pages.Charts.DataPieChart.Selection;
+﻿// The Infragistics brushes and collections the components take, which MAUI's controls namespace also
+// names: a sample whose items import that namespace (for a DataTemplate, a Label) means these.
 
-using Microsoft.UI.Xaml;
-using Microsoft.UI.Xaml.Controls;
+
+namespace SamplesBrowser.Pages.Charts.DataPieChart.Selection;
+
 using System.ComponentModel;
+using Infragistics.Maui;
+using Brush = Infragistics.Maui.Brush;
+using SolidColorBrush = Infragistics.Maui.SolidColorBrush;
+using LinearGradientBrush = Infragistics.Maui.LinearGradientBrush;
+using GradientStop = Infragistics.Maui.GradientStop;
+using GradientStopCollection = Infragistics.Maui.GradientStopCollection;
+using DoubleCollection = Infragistics.Maui.DoubleCollection;
 using Infragistics.Portable.Description;
-using Infragistics.Controls.Layouts;
+using Infragistics.Maui.Controls.Layouts;
 
 
-public sealed partial class Sample : UserControl, INotifyPropertyChanged
+public partial class Sample : Microsoft.Maui.Controls.ContentView
 {
     public string[] dropDownNames1 { get; } = new string[] { "PerDataItemSingleSelect", "PerDataItemMultiSelect" };
     public string[] dropDownValues1 { get; } = new string[] { "PerDataItemSingleSelect", "PerDataItemMultiSelect" };
+
+    // The sample's templates: MAUI's library templates are DataTemplates built in code.
 
     public Sample()
     {
 
         this.InitializeComponent();
 
-        DataContext = this;
+        BindingContext = this;
 
         this.Loaded += (s, e) => {
+            propertyEditorPanel1.ComponentRenderer = this.Renderer;
+            propertyEditorPanel1.Target = this.chart;
+            SelectionBehaviorEditor.DropDownNames = this.dropDownNames1;
+            SelectionBehaviorEditor.DropDownValues = this.dropDownValues1;
+            chart.ItemsSource = this.EnergyGlobalDemand;
 
         };
     }
@@ -44,7 +60,7 @@ public sealed partial class Sample : UserControl, INotifyPropertyChanged
         {
             if (this._componentRenderer == null)
             {
-                this._componentRenderer = ComponentRendererHelper.CreateRenderer();
+                this._componentRenderer = Infragistics.Maui.Controls.Description.ComponentRendererHelper.CreateRenderer();
                 var context = this._componentRenderer.Context;
                 PropertyEditorPanelDescriptionModule.Register(context);
                 DataPieChartDescriptionModule.Register(context);
@@ -54,13 +70,4 @@ public sealed partial class Sample : UserControl, INotifyPropertyChanged
         }
     }
 
-    public event PropertyChangedEventHandler PropertyChanged;
-    private void OnPropertyChanged(string propertyName)
-    {
-        PropertyChangedEventHandler handler = PropertyChanged;
-        if (handler != null)
-        {
-            handler(this, new PropertyChangedEventArgs(propertyName));
-        }
-    }
 }

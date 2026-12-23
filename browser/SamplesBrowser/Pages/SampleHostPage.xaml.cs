@@ -1,75 +1,34 @@
 using System;
+using System.IO;
 using System.Threading.Tasks;
-using Microsoft.UI.Xaml;
-using Microsoft.UI.Xaml.Controls;
-using Microsoft.UI.Xaml.Navigation;
-using Windows.Storage;
+using Microsoft.Maui.Controls;
 
 namespace SamplesBrowser.Pages;
 
 /// <summary>Hosts a sample and lazily loads its original, Shiki-highlighted source.</summary>
-public sealed partial class SampleHostPage : Page
+public sealed partial class SampleHostPage : ContentPage
 {
     private SampleHostParameter _sample;
-    private WebView2 _webView;
+    private WebView _webView;
 
-    public SampleHostPage()
+    public SampleHostPage(SampleHostParameter sample, string title)
     {
         InitializeComponent();
-        ActualThemeChanged += OnActualThemeChanged;
-    }
+        Title = title;
+        if (Application.Current != null) Application.Current.RequestedThemeChanged += OnRequestedThemeChanged;
 
-    public FrameworkElement CreateHeader(string title, Style titleStyle)
-    {
-        var header = new Grid
-        {
-            ColumnSpacing = 16,
-            HorizontalAlignment = HorizontalAlignment.Stretch,
-            Margin = new Thickness(24, 0, 24, 0),
-        };
-        header.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
-        header.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
-        var titleText = new TextBlock
-        {
-            Text = title,
-            Style = titleStyle,
-            TextTrimming = TextTrimming.CharacterEllipsis,
-            VerticalAlignment = VerticalAlignment.Center,
-        };
-        var sourceToggle = new Microsoft.UI.Xaml.Controls.Primitives.ToggleButton
-        {
-            Content = "Source",
-            FontSize = 12,
-            Height = 28,
-            Width = 60,
-            MinHeight = 28,
-            MinWidth = 0,
-            Padding = new Thickness(10, 3, 10, 3),
-            IsChecked = SourceContainer.Visibility == Visibility.Visible,
-            HorizontalAlignment = HorizontalAlignment.Right,
-            VerticalAlignment = VerticalAlignment.Center,
-        };
-        ToolTipService.SetToolTip(sourceToggle, "Show or hide sample source");
-        sourceToggle.Click += (_, _) => SetSourceVisible(sourceToggle.IsChecked == true);
-        Grid.SetColumn(sourceToggle, 1);
-        header.Children.Add(titleText);
-        header.Children.Add(sourceToggle);
-        return header;
-    }
-
-
-    protected override void OnNavigatedTo(NavigationEventArgs e)
-    {
-        base.OnNavigatedTo(e);
-        if (e.Parameter is not SampleHostParameter sample) return;
         _sample = sample;
-        if (sample.IsEmbedded) SampleBorder.Padding = new Thickness(0);
+        if (sample.IsEmbedded)
+        {
+            SampleBorder.Padding = new Thickness(0);
+            ToolbarItems.Remove(SourceToggle);
+        }
         var timer = System.Diagnostics.Stopwatch.StartNew();
         var content = sample.Factory();
         LogSampleLoad(sample.Route, $"created in {timer.ElapsedMilliseconds} ms");
-        if (content is FrameworkElement element)
+        if (content is VisualElement element)
         {
-            RoutedEventHandler loaded = null;
+            EventHandler loaded = null;
             loaded = (_, _) =>
             {
                 element.Loaded -= loaded;
@@ -77,7 +36,7 @@ public sealed partial class SampleHostPage : Page
             };
             element.Loaded += loaded;
         }
-        SampleContent.Content = content;
+        SampleContent.Content = content as View;
     }
 
     private static void LogSampleLoad(string route, string timing)
@@ -87,79 +46,72 @@ public sealed partial class SampleHostPage : Page
         Console.WriteLine(message);
     }
 
+    private void SourceToggle_Clicked(object sender, EventArgs e)
+    {
+        SetSourceVisible(!SourceContainer.IsVisible);
+    }
+
     public void SetSourceVisible(bool visible)
     {
         if (_sample == null || _sample.IsEmbedded) return;
-        SampleBorder.Visibility = visible ? Visibility.Collapsed : Visibility.Visible;
-        SourceContainer.Visibility = visible ? Visibility.Visible : Visibility.Collapsed;
+        SourceToggle.Text = visible ? "Sample" : "Source";
+        SampleBorder.IsVisible = !visible;
+        SourceContainer.IsVisible = visible;
         if (!visible || _webView != null) return;
 
         SourceStatus.Text = "Loading source…";
-        SourceStatus.Visibility = Visibility.Visible;
+        SourceStatus.IsVisible = true;
         var sample = _sample;
-        var view = _webView = new WebView2();
-        view.NavigationCompleted += async (_, args) =>
+        var view = _webView = new WebView();
+        view.Navigated += async (_, args) =>
         {
             if (_webView != view) return;
-            if (!args.IsSuccess)
+            if (args.Result != WebNavigationResult.Success)
             {
                 SourceStatus.Text = "Unable to display source.";
-                SourceStatus.Visibility = Visibility.Visible;
+                SourceStatus.IsVisible = true;
                 return;
             }
-            SourceStatus.Visibility = Visibility.Collapsed;
+            SourceStatus.IsVisible = false;
             await ApplySourceThemeAsync(view);
         };
-        RoutedEventHandler loaded = null;
-        loaded = async (_, _) =>
-        {
-            view.Loaded -= loaded;
-            await LoadSourceAsync(view, sample);
-        };
-        view.Loaded += loaded;
         SourceViewHost.Children.Add(view);
+        _ = LoadSourceAsync(view, sample);
     }
 
-    private async Task LoadSourceAsync(WebView2 view, SampleHostParameter sample)
+    private async Task LoadSourceAsync(WebView view, SampleHostParameter sample)
     {
         try
         {
-#if HAS_UNO
-            var file = await StorageFile.GetFileFromApplicationUriAsync(
-                new Uri("ms-appx:///Assets/Source/" + sample.Route + ".html"));
-            var html = await FileIO.ReadTextAsync(file);
-#else
-            // The WinUI browser is unpackaged; read content beside the executable.
-            var html = await System.IO.File.ReadAllTextAsync(System.IO.Path.Combine(
-                AppContext.BaseDirectory, "Assets", "Source", sample.Route + ".html"));
-#endif
+            // The generated source documents are packaged under Assets/Source.
+            await using var stream = await FileSystem.OpenAppPackageFileAsync("Assets/Source/" + sample.Route + ".html");
+            using var reader = new StreamReader(stream);
+            var html = await reader.ReadToEndAsync();
             if (_webView != view || _sample != sample) return;
-            await view.EnsureCoreWebView2Async();
-            if (_webView != view || _sample != sample) return;
-            view.NavigateToString(html.TrimStart('\uFEFF'));
+            view.Source = new HtmlWebViewSource { Html = html.TrimStart('﻿') };
         }
         catch (Exception ex)
         {
             if (_webView != view) return;
             SourceStatus.Text = "Unable to load source for this sample. Regenerate the source assets and check WebView availability.";
-            SourceStatus.Visibility = Visibility.Visible;
+            SourceStatus.IsVisible = true;
             Console.WriteLine($"[SourceViewer] {sample.Route}: {ex}");
             SourceViewHost.Children.Clear();
             _webView = null;
         }
     }
 
-    private async void OnActualThemeChanged(FrameworkElement sender, object args)
+    private async void OnRequestedThemeChanged(object sender, AppThemeChangedEventArgs args)
     {
         if (_webView != null) await ApplySourceThemeAsync(_webView);
     }
 
-    private async Task ApplySourceThemeAsync(WebView2 view)
+    private async Task ApplySourceThemeAsync(WebView view)
     {
         try
         {
-            var theme = ActualTheme == ElementTheme.Dark ? "dark" : "light";
-            await view.ExecuteScriptAsync("document.documentElement.dataset.theme = '" + theme + "';");
+            var theme = Application.Current?.RequestedTheme == AppTheme.Dark ? "dark" : "light";
+            await view.EvaluateJavaScriptAsync("document.documentElement.dataset.theme = '" + theme + "';");
         }
         catch (Exception ex)
         {
@@ -168,13 +120,14 @@ public sealed partial class SampleHostPage : Page
         }
     }
 
-    protected override void OnNavigatedFrom(NavigationEventArgs e)
+    protected override void OnNavigatedFrom(NavigatedFromEventArgs args)
     {
-        base.OnNavigatedFrom(e);
+        base.OnNavigatedFrom(args);
+        // A page another page was pushed over keeps its sample, to come back to; one taken off the
+        // stack lets its sample go, as the WinUI frame does when it leaves a page.
+        if (Navigation.NavigationStack.Contains(this)) return;
+        if (Application.Current != null) Application.Current.RequestedThemeChanged -= OnRequestedThemeChanged;
         _sample = null;
-#if !HAS_UNO
-        _webView?.Close();
-#endif
         _webView = null;
         SourceViewHost.Children.Clear();
         SampleContent.Content = null;

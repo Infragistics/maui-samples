@@ -1,28 +1,37 @@
-﻿namespace SamplesBrowser.Pages.Maps.GeoMap.ShapeStylingRandom;
+﻿// The Infragistics brushes and collections the components take, which MAUI's controls namespace also
+// names: a sample whose items import that namespace (for a DataTemplate, a Label) means these.
 
-using Microsoft.UI.Xaml;
-using Microsoft.UI.Xaml.Controls;
+
+namespace SamplesBrowser.Pages.Maps.GeoMap.ShapeStylingRandom;
+
 using System.ComponentModel;
-using Infragistics.Controls.Charts;
-using Infragistics.Controls.Maps;
+using Infragistics.Maui;
+using Brush = Infragistics.Maui.Brush;
+using SolidColorBrush = Infragistics.Maui.SolidColorBrush;
+using LinearGradientBrush = Infragistics.Maui.LinearGradientBrush;
+using GradientStop = Infragistics.Maui.GradientStop;
+using GradientStopCollection = Infragistics.Maui.GradientStopCollection;
+using DoubleCollection = Infragistics.Maui.DoubleCollection;
+using Infragistics.Maui.Controls;
+using Infragistics.Maui.Controls.Charts;
+using Infragistics.Maui.Controls.Maps;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Globalization;
-using Microsoft.UI.Xaml.Media;
-using Windows.UI;
-using Microsoft.UI;
 
 
-public sealed partial class Sample : UserControl, INotifyPropertyChanged
+public partial class Sample : Microsoft.Maui.Controls.ContentView
 {
+
+    // The sample's templates: MAUI's library templates are DataTemplates built in code.
 
     public Sample()
     {
 
         this.InitializeComponent();
 
-        DataContext = this;
+        BindingContext = this;
 
         this.Loaded += (s, e) => {
 
@@ -33,6 +42,7 @@ public sealed partial class Sample : UserControl, INotifyPropertyChanged
     public ShapeRandomStyling ShapeRandomStyler;
 
     /// <summary>Random styling: each country keeps the color it is first given.</summary>
+    //Maui: System.Action
     public void MapShapeRandomStyling()
     {
         ShapeRandomStyler = new ShapeRandomStyling();
@@ -42,12 +52,12 @@ public sealed partial class Sample : UserControl, INotifyPropertyChanged
         var map = this.geoMap;
 
         // loading a shapefile with the geographic polygons of world countries
-        var sds = new Infragistics.Controls.ShapeDataSource();
+        var sds = new ShapeDataSource();
         sds.ImportCompleted += (object s, AsyncCompletedEventArgs e) =>
         {
             var geoSeries = new GeographicShapeSeries()
             {
-                ItemsSource = s as Infragistics.Controls.ShapeDataSource,
+                ItemsSource = s as ShapeDataSource,
                 ShapeMemberPath = "Points",
                 // the series asks for each shape's style as it draws it, which it only does when it is
                 // allowed to take one
@@ -69,16 +79,6 @@ public sealed partial class Sample : UserControl, INotifyPropertyChanged
         args.Fill = shapeStyle.Fill;
         args.Stroke = shapeStyle.Stroke;
         args.StrokeThickness = shapeStyle.StrokeThickness;
-    }
-
-    public event PropertyChangedEventHandler PropertyChanged;
-    private void OnPropertyChanged(string propertyName)
-    {
-        PropertyChangedEventHandler handler = PropertyChanged;
-        if (handler != null)
-        {
-            handler(this, new PropertyChangedEventArgs(propertyName));
-        }
     }
 }
 
@@ -118,7 +118,7 @@ public abstract class ShapeStyling
     /// <summary>The value of one field of a shapefile record, or null when it has no such field.</summary>
     public object GetValue(string itemMemberPath, object item)
     {
-        var record = item as Infragistics.Controls.ShapefileRecord;
+        var record = item as ShapefileRecord;
         if (record != null && record.Fields != null && record.Fields.ContainsKey(itemMemberPath))
         {
             return record.Fields[itemMemberPath];
@@ -144,10 +144,7 @@ public abstract class ShapeStyling
             var hex = color.Substring(1);
             if (hex.Length == 6)
             {
-                return new SolidColorBrush(Color.FromArgb(255,
-                    byte.Parse(hex.Substring(0, 2), NumberStyles.HexNumber),
-                    byte.Parse(hex.Substring(2, 2), NumberStyles.HexNumber),
-                    byte.Parse(hex.Substring(4, 2), NumberStyles.HexNumber)));
+                return new SolidColorBrush(Color.FromRgba(int.Parse(hex.Substring(0, 2), NumberStyles.HexNumber), int.Parse(hex.Substring(2, 2), NumberStyles.HexNumber), int.Parse(hex.Substring(4, 2), NumberStyles.HexNumber), 255));
             }
             return new SolidColorBrush(Colors.Gray);
         }
@@ -174,12 +171,19 @@ public class ShapeRandomStyling : ShapeStyling
     public string[] ShapeFillColors = new string[] { "red", "orange", "yellow" };
 
     public Dictionary<string, ShapeStyle> StyleMappings = new Dictionary<string, ShapeStyle>();
-    private Random _random = new Random();
+    // What this styling draws from: unseeded, except that the test hosts install a seeded
+    // randomness source, so that every run gives each shape the same colors.
+    private Func<int, int, int> _next = CreateNext();
+
+    private static Func<int, int, int> CreateNext()
+    {
+        return new Random().Next;
+    }
 
     public override ShapeStyle Generate(object record)
     {
         var name = GetValue("Name", record);
-        var id = name == null ? _random.Next(0, 1000).ToString() : name.ToString();
+        var id = name == null ? _next(0, 1000).ToString() : name.ToString();
 
         // Kept per record, so a shape keeps the color it was first given rather than picking a new
         // one every time the series restyles.
@@ -190,8 +194,8 @@ public class ShapeRandomStyling : ShapeStyling
 
         var shapeStyle = new ShapeStyle()
         {
-            Stroke = ToBrush(ShapeStrokeColors[_random.Next(0, ShapeStrokeColors.Length)]),
-            Fill = ToBrush(ShapeFillColors[_random.Next(0, ShapeFillColors.Length)]),
+            Stroke = ToBrush(ShapeStrokeColors[_next(0, ShapeStrokeColors.Length)]),
+            Fill = ToBrush(ShapeFillColors[_next(0, ShapeFillColors.Length)]),
             Opacity = ShapeOpacity,
             StrokeThickness = ShapeThickness
         };

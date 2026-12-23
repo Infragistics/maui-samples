@@ -1,0 +1,71 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentView
+    x:Class="SamplesBrowser.Pages.Maps.GeoMap.DisplayAzureImagery.Sample"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:SamplesBrowser.Pages.Maps.GeoMap.DisplayAzureImagery"
+    xmlns:ig="http://schemas.infragistics.com/maui"
+    xmlns:igCharts="http://schemas.infragistics.com/maui/charts"
+    xmlns:igMaps="http://schemas.infragistics.com/maui/maps"
+    xmlns:igLayouts="http://schemas.infragistics.com/maui/layouts"
+    >
+    <Grid>
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+        <RowDefinition />
+        <RowDefinition Height="Auto" />
+      </Grid.RowDefinitions>
+      <VerticalStackLayout>
+        <Grid>
+          <igLayouts:PropertyEditorPanel
+          DescriptionType="GeographicMap"
+          IsHorizontal="true"
+          IsWrappingEnabled="true"
+          x:Name="propertyEditorPanel1">
+              <igLayouts:PropertyEditorPanel.Properties>
+                  <igLayouts:PropertyEditorPropertyDescription
+                  PropertyPath="Series[0 as GeographicTileSeries].TileImagery as AzureMapsImagery.ImageryStyle"
+                  x:Name="ImageryStyle"
+                  Label="Imagery Style"
+                  ShouldOverrideDefaultEditor="true"
+                  ValueType="EnumValue"
+                  PrimitiveValue="Satellite">
+                  </igLayouts:PropertyEditorPropertyDescription>
+              </igLayouts:PropertyEditorPanel.Properties>
+          </igLayouts:PropertyEditorPanel>
+        </Grid>
+      </VerticalStackLayout>
+      <Grid Grid.Row="1">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <Grid Grid.Column="1" x:Name="ContentRoot">
+          <igMaps:XamGeographicMap
+          x:Name="map"
+          Zoomable="true">
+              <igMaps:XamGeographicMap.BackgroundContent>
+                  <igMaps:AzureMapsImagery
+                  x:Name="azureImagery"
+                  ApiKey="REPLACE_WITH_AZURE_KEY"
+                  ImageryStyle="Satellite">
+                  </igMaps:AzureMapsImagery>
+              </igMaps:XamGeographicMap.BackgroundContent>
+              <igMaps:XamGeographicMap.Series>
+                  <igMaps:GeographicTileSeries
+                  x:Name="imagerySeries">
+                      <igMaps:GeographicTileSeries.TileImagery>
+                          <igMaps:AzureMapsImagery
+                          x:Name="azureOverlay"
+                          ApiKey="REPLACE_WITH_AZURE_KEY"
+                          ImageryStyle="Satellite">
+                          </igMaps:AzureMapsImagery>
+                      </igMaps:GeographicTileSeries.TileImagery>
+                  </igMaps:GeographicTileSeries>
+              </igMaps:XamGeographicMap.Series>
+          </igMaps:XamGeographicMap>
+        </Grid>
+      </Grid>
+    </Grid>
+</ContentView>

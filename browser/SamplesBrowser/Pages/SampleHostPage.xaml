@@ -1,21 +1,20 @@
-<Page
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
     x:Class="SamplesBrowser.Pages.SampleHostPage"
-    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     Background="{StaticResource SamplePageBackground}">
+    <ContentPage.ToolbarItems>
+        <ToolbarItem x:Name="SourceToggle" Text="Source" Clicked="SourceToggle_Clicked"/>
+    </ContentPage.ToolbarItems>
     <Grid>
-        <Border x:Name="SampleBorder" Padding="{StaticResource SampleContentPadding}">
-            <ContentPresenter x:Name="SampleContent"
-                              HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
-                              HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch"/>
+        <Border x:Name="SampleBorder" StrokeThickness="0" Padding="{StaticResource SampleContentPadding}">
+            <ContentView x:Name="SampleContent"
+                         HorizontalOptions="Fill" VerticalOptions="Fill"/>
         </Border>
-        <Grid x:Name="SourceContainer" Visibility="Collapsed">
-            <Grid.RowDefinitions>
-                <RowDefinition Height="Auto"/>
-                <RowDefinition Height="*"/>
-            </Grid.RowDefinitions>
-            <TextBlock x:Name="SourceStatus" Margin="16" TextWrapping="Wrap" Visibility="Collapsed"/>
+        <Grid x:Name="SourceContainer" IsVisible="False" RowDefinitions="Auto,*">
+            <Label x:Name="SourceStatus" Margin="16" LineBreakMode="WordWrap" IsVisible="False"/>
             <Grid x:Name="SourceViewHost" Grid.Row="1"/>
         </Grid>
     </Grid>
-</Page>
+</ContentPage>

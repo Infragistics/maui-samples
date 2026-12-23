@@ -1,0 +1,33 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentView
+    x:Class="SamplesBrowser.Pages.Charts.Zoomslider.Overview.Sample"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:SamplesBrowser.Pages.Charts.Zoomslider.Overview"
+    xmlns:ig="http://schemas.infragistics.com/maui"
+    xmlns:igCharts="http://schemas.infragistics.com/maui/charts"
+    xmlns:igNavigation="http://schemas.infragistics.com/maui/navigation"
+    >
+    <Grid>
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+        <RowDefinition />
+        <RowDefinition Height="Auto" />
+      </Grid.RowDefinitions>
+      <VerticalStackLayout>
+      </VerticalStackLayout>
+      <Grid Grid.Row="1">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <Grid Grid.Column="1" x:Name="ContentRoot">
+          <igNavigation:ZoomSlider
+          x:Name="zoomSlider"
+          AreThumbCalloutsEnabled="true">
+          </igNavigation:ZoomSlider>
+        </Grid>
+      </Grid>
+    </Grid>
+</ContentView>

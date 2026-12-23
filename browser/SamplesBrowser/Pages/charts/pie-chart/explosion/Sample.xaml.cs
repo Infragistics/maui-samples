@@ -1,40 +1,55 @@
-﻿namespace SamplesBrowser.Pages.Charts.PieChart.Explosion;
+﻿// The Infragistics brushes and collections the components take, which MAUI's controls namespace also
+// names: a sample whose items import that namespace (for a DataTemplate, a Label) means these.
 
-using Microsoft.UI.Xaml;
-using Microsoft.UI.Xaml.Controls;
+
+namespace SamplesBrowser.Pages.Charts.PieChart.Explosion;
+
 using System.ComponentModel;
-using Infragistics.Controls.Charts;
+using Infragistics.Maui;
+using Brush = Infragistics.Maui.Brush;
+using SolidColorBrush = Infragistics.Maui.SolidColorBrush;
+using LinearGradientBrush = Infragistics.Maui.LinearGradientBrush;
+using GradientStop = Infragistics.Maui.GradientStop;
+using GradientStopCollection = Infragistics.Maui.GradientStopCollection;
+using DoubleCollection = Infragistics.Maui.DoubleCollection;
+using Infragistics.Maui.Controls.Charts;
 
 
-public sealed partial class Sample : UserControl, INotifyPropertyChanged
+public partial class Sample : Microsoft.Maui.Controls.ContentView
 {
     public IndexCollection explodedSlices1 { get; } = new IndexCollection { 1, 2 };
+
+    // The sample's templates: MAUI's library templates are DataTemplates built in code.
 
     public Sample()
     {
 
         this.InitializeComponent();
 
-        DataContext = this;
+        BindingContext = this;
 
         this.Loaded += (s, e) => {
+            chart.ExplodedSlices = this.explodedSlices1;
+            chart.ItemsSource = this.EnergyMarketShare;
+            chart.Legend = this.legend;
 
         };
     }
 
-    private LocalData _localData = null;
-    public LocalData LocalData
+    private EnergyMarketShare _energyMarketShare = null;
+    public EnergyMarketShare EnergyMarketShare
     {
         get
         {
-            if (_localData == null)
+            if (_energyMarketShare == null)
             {
-                _localData = new LocalData();
+                _energyMarketShare = new EnergyMarketShare();
             }
-            return _localData;
+            return _energyMarketShare;
         }
     }
 
+    //Maui: Infragistics.Maui.Controls.Charts.SliceClickEventHandler
     public void PieChartExplosionSliceClick(object sender, SliceClickEventArgs e)
     {
         // Explosion is state the chart keeps for each slice, so a click toggles what the slice
@@ -42,15 +57,5 @@ public sealed partial class Sample : UserControl, INotifyPropertyChanged
         // that moving out is the only thing the click does.
         e.IsExploded = !e.IsExploded;
         e.IsSelected = false;
-    }
-
-    public event PropertyChangedEventHandler PropertyChanged;
-    private void OnPropertyChanged(string propertyName)
-    {
-        PropertyChangedEventHandler handler = PropertyChanged;
-        if (handler != null)
-        {
-            handler(this, new PropertyChangedEventArgs(propertyName));
-        }
     }
 }

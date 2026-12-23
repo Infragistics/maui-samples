@@ -1,21 +1,20 @@
-﻿<UserControl
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentView
     x:Class="SamplesBrowser.Pages.Charts.DataChart.ScatterBubbleChartStyling.Sample"
-    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:local="using:SamplesBrowser.Pages.Charts.DataChart.ScatterBubbleChartStyling"
-    xmlns:ig="using:Infragistics.Controls"
-    xmlns:igCharts="using:Infragistics.Controls.Charts"
-    mc:Ignorable="d">
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:SamplesBrowser.Pages.Charts.DataChart.ScatterBubbleChartStyling"
+    xmlns:ig="http://schemas.infragistics.com/maui"
+    xmlns:igCharts="http://schemas.infragistics.com/maui/charts"
+    >
     <Grid>
       <Grid.RowDefinitions>
         <RowDefinition Height="Auto" />
         <RowDefinition />
         <RowDefinition Height="Auto" />
       </Grid.RowDefinitions>
-      <StackPanel>
-      </StackPanel>
+      <VerticalStackLayout>
+      </VerticalStackLayout>
       <Grid Grid.Row="1">
         <Grid.ColumnDefinitions>
           <ColumnDefinition Width="Auto" />
@@ -50,8 +49,6 @@
                   <igCharts:BubbleSeries
                   x:Name="bubbleSeries1"
                   Title="Country"
-                  XAxis="{Binding ElementName=xAxis}"
-                  YAxis="{Binding ElementName=yAxis}"
                   XMemberPath="Population"
                   YMemberPath="PublicDebt"
                   RadiusMemberPath="GdpPerPerson"
@@ -59,7 +56,6 @@
                   YMemberAsLegendLabel="Debt"
                   XMemberAsLegendLabel="Population"
                   RadiusMemberAsLegendLabel="GDP"
-                  ItemsSource="{Binding WorldStats}"
                   MarkerType="Circle"
                   MarkerOutline="black"
                   MarkerBrush="#43a2fa"
@@ -89,7 +85,6 @@
                   LabelTextMarginLeft="1"
                   LayoutMode="Vertical"
                   BadgeShape="Hidden"
-                  IncludedColumns="{Binding includedColumns1}"
                   HeaderRowVisible="false">
                   </igCharts:DataToolTipLayer>
               </igCharts:XamDataChart.Series>
@@ -97,4 +92,4 @@
         </Grid>
       </Grid>
     </Grid>
-</UserControl>
+</ContentView>

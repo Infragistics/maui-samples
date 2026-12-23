@@ -1,42 +1,57 @@
-﻿namespace SamplesBrowser.Pages.Charts.PieChart.Animation;
+﻿// The Infragistics brushes and collections the components take, which MAUI's controls namespace also
+// names: a sample whose items import that namespace (for a DataTemplate, a Label) means these.
 
-using Microsoft.UI.Xaml;
-using Microsoft.UI.Xaml.Controls;
+
+namespace SamplesBrowser.Pages.Charts.PieChart.Animation;
+
 using System.ComponentModel;
+using Infragistics.Maui;
+using Brush = Infragistics.Maui.Brush;
+using SolidColorBrush = Infragistics.Maui.SolidColorBrush;
+using LinearGradientBrush = Infragistics.Maui.LinearGradientBrush;
+using GradientStop = Infragistics.Maui.GradientStop;
+using GradientStopCollection = Infragistics.Maui.GradientStopCollection;
+using DoubleCollection = Infragistics.Maui.DoubleCollection;
 using Infragistics.Portable.Description;
-using Infragistics.Controls.Description;
-using Infragistics.Controls.Charts;
-using Infragistics.Controls.Layouts;
+using Infragistics.Maui.Controls.Charts;
+using Infragistics.Maui.Controls.Layouts;
 using System;
-using Microsoft.UI.Xaml;
+using System.Diagnostics;
+using Microsoft.Maui.Dispatching;
+using Infragistics.Portable;
 
 
-public sealed partial class Sample : UserControl, INotifyPropertyChanged
+public partial class Sample : Microsoft.Maui.Controls.ContentView
 {
+
+    // The sample's templates: MAUI's library templates are DataTemplates built in code.
 
     public Sample()
     {
 
         this.InitializeComponent();
 
-        DataContext = this;
+        BindingContext = this;
 
         this.Loaded += (s, e) => {
+            propertyEditorPanel1.ComponentRenderer = this.Renderer;
+            propertyEditorPanel1.Target = this.chart;
+            chart.ItemsSource = this.EnergyMarketShare;
 
             this.PieChartAnimationOnViewInit();
         };
     }
 
-    private LocalData _localData = null;
-    public LocalData LocalData
+    private EnergyMarketShare _energyMarketShare = null;
+    public EnergyMarketShare EnergyMarketShare
     {
         get
         {
-            if (_localData == null)
+            if (_energyMarketShare == null)
             {
-                _localData = new LocalData();
+                _energyMarketShare = new EnergyMarketShare();
             }
-            return _localData;
+            return _energyMarketShare;
         }
     }
 
@@ -47,7 +62,7 @@ public sealed partial class Sample : UserControl, INotifyPropertyChanged
         {
             if (this._componentRenderer == null)
             {
-                this._componentRenderer = ComponentRendererHelper.CreateRenderer();
+                this._componentRenderer = Infragistics.Maui.Controls.Description.ComponentRendererHelper.CreateRenderer();
                 var context = this._componentRenderer.Context;
                 PropertyEditorPanelDescriptionModule.Register(context);
                 PieChartDescriptionModule.Register(context);
@@ -56,24 +71,16 @@ public sealed partial class Sample : UserControl, INotifyPropertyChanged
         }
     }
 
+    //Maui: System.Action
     public void PieChartAnimationOnViewInit()
     {
         PieChartAnimation.Start(this.chart);
     }
 
+    //Maui: Infragistics.Maui.Controls.Layouts.PropertyEditorPropertyDescriptionButtonClickEventHandler
     public void EditorButtonPieChartAnimation(object sender, PropertyEditorPropertyDescriptionButtonClickEventArgs args)
     {
         PieChartAnimation.Toggle(this.chart);
-    }
-
-    public event PropertyChangedEventHandler PropertyChanged;
-    private void OnPropertyChanged(string propertyName)
-    {
-        PropertyChangedEventHandler handler = PropertyChanged;
-        if (handler != null)
-        {
-            handler(this, new PropertyChangedEventArgs(propertyName));
-        }
     }
 }
 
@@ -88,8 +95,11 @@ public sealed partial class Sample : UserControl, INotifyPropertyChanged
 // inside the component's own instance, so the entry points do the asking and pass the answer on.
 public static class PieChartAnimation
 {
+    // The original 360 updates at 15ms describe a 5.4-second animation.
+    private const double DurationMilliseconds = 5400;
     private static XamPieChart chart;
-    private static DispatcherTimer timer;
+    // The dispatcher timer driving the ticks; null while none is scheduled.
+    private static IDispatcherTimer timer;
 
     public static bool Running
     {
@@ -116,9 +126,10 @@ public static class PieChartAnimation
         chart.Unloaded += Chart_Unloaded;
         chart.StartAngle = 0;
         chart.RadiusFactor = 0.1;
-        timer = new DispatcherTimer();
+        var started = Stopwatch.StartNew();
+        timer = chart.Dispatcher.CreateTimer();
         timer.Interval = TimeSpan.FromMilliseconds(15);
-        timer.Tick += (s, e) => Tick();
+        timer.Tick += (s, e) => Tick(started.Elapsed.TotalMilliseconds);
         timer.Start();
     }
 
@@ -135,28 +146,23 @@ public static class PieChartAnimation
         }
     }
 
-    private static void Chart_Unloaded(object sender, RoutedEventArgs e)
+    private static void Chart_Unloaded(object sender, EventArgs e)
     {
         Stop();
         chart = null;
     }
 
-    private static void Tick()
+    private static void Tick(double elapsedMilliseconds)
     {
         if (chart == null)
         {
             return;
         }
-        if (chart.RadiusFactor < 1.0)
-        {
-            chart.RadiusFactor += 0.0025;
-        }
-        if (chart.StartAngle < 360)
-        {
-            chart.StartAngle++;
-        }
-        // Both have arrived, so there is nothing left to step.
-        if (chart.RadiusFactor >= 1.0 && chart.StartAngle >= 360)
+        // Timer callbacks can arrive less often than requested under rendering load.
+        var progress = Math.Min(1.0, elapsedMilliseconds / DurationMilliseconds);
+        chart.RadiusFactor = 0.1 + 0.9 * progress;
+        chart.StartAngle = 360 * progress;
+        if (progress >= 1.0)
         {
             Stop();
         }

@@ -2,9 +2,8 @@ using System;
 using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
 using System.Threading.Tasks;
-using Infragistics.Controls.Charts;
-using Microsoft.UI.Xaml;
-using Microsoft.UI.Xaml.Controls;
+using Infragistics.Maui.Controls.Charts;
+using Microsoft.Maui.Controls;
 
 namespace SamplesBrowser.Services;
 
@@ -18,7 +17,7 @@ public static class ComponentControlWarmup
     }
 
     [DynamicDependency(DynamicallyAccessedMemberTypes.PublicProperties, typeof(WarmupPoint))]
-    public static async Task RunAsync(Panel host)
+    public static async Task RunAsync(Layout host)
     {
         // Keep this content in the visual tree behind the opaque startup overlay.
         // Collapsed/transparent controls would skip the rendering work we want to warm.
@@ -28,7 +27,7 @@ public static class ComponentControlWarmup
             new WarmupPoint { Label = "B", Value = 20 },
             new WarmupPoint { Label = "C", Value = 15 },
         };
-        Func<FrameworkElement>[] factories =
+        Func<View>[] factories =
         [
             () => new XamCategoryChart { ItemsSource = data, ChartType = CategoryChartType.Line },
             () => CreateDataChart(data),
@@ -36,14 +35,14 @@ public static class ComponentControlWarmup
             () => new XamDataPieChart { ItemsSource = data },
             () => CreateDoughnutChart(data),
             () => new XamSparkline { ItemsSource = data, ValueMemberPath = "Value" },
-            () => new XamTreemap { ItemsSource = data, IdMemberPath = "Label", LabelMemberPath = "Label", ValueMemberPath = "Value" },
-            () => new Infragistics.Controls.Gauges.XamRadialGauge { Value = 50 },
-            () => new Infragistics.Controls.Gauges.XamLinearGauge { Value = 50 },
-            () => new Infragistics.Controls.Gauges.XamBulletGraph { Value = 50 },
-            () => new Infragistics.Controls.Grids.XamDataGrid { ItemsSource = data },
-            () => new Infragistics.Controls.Inputs.XamColorEditor(),
-            () => new Infragistics.Controls.Layouts.XamPropertyEditorPanel(),
-            () => new Infragistics.Controls.Layouts.XamToolbar(),
+            () => new Treemap { ItemsSource = data, IdMemberPath = "Label", LabelMemberPath = "Label", ValueMemberPath = "Value" },
+            () => new Infragistics.Maui.Controls.Gauges.XamRadialGauge { Value = 50 },
+            () => new Infragistics.Maui.Controls.Gauges.XamLinearGauge { Value = 50 },
+            () => new Infragistics.Maui.Controls.Gauges.XamBulletGraph { Value = 50 },
+            () => new Infragistics.Maui.Controls.Grids.XamDataGrid { ItemsSource = data },
+            () => new Infragistics.Maui.Controls.Inputs.XamColorEditor(),
+            () => new Infragistics.Maui.Controls.Layouts.PropertyEditorPanel(),
+            () => new Infragistics.Maui.Controls.Layouts.Toolbar(),
             // Avoid maps/dashboard instances: they can start network requests or background work.
         ];
         var total = Stopwatch.StartNew();
@@ -52,8 +51,8 @@ public static class ComponentControlWarmup
             foreach (var factory in factories)
             {
                 var timer = Stopwatch.StartNew();
-                FrameworkElement control = null;
-                RoutedEventHandler loadedHandler = null;
+                View control = null;
+                EventHandler loadedHandler = null;
                 try
                 {
                     control = factory();
@@ -62,7 +61,6 @@ public static class ComponentControlWarmup
                     control.Loaded += loadedHandler;
                     host.Children.Add(control);
                     if (control.IsLoaded) loaded.TrySetResult(true);
-                    host.UpdateLayout();
                     if (await Task.WhenAny(loaded.Task, Task.Delay(2000)) != loaded.Task)
                         throw new TimeoutException("Control did not enter the visual tree.");
                     // Yield to the compositor while the control remains visible behind the overlay.
@@ -84,7 +82,7 @@ public static class ComponentControlWarmup
         finally
         {
             host.Children.Clear();
-            host.Visibility = Visibility.Collapsed;
+            host.IsVisible = false;
             Log($"[ComponentWarmup] Total: {total.ElapsedMilliseconds} ms");
         }
     }

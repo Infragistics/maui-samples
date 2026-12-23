@@ -1,30 +1,27 @@
-﻿<UserControl
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentView
     x:Class="SamplesBrowser.Pages.Gauges.BulletGraph.Animation.Sample"
-    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:local="using:SamplesBrowser.Pages.Gauges.BulletGraph.Animation"
-    xmlns:ig="using:Infragistics.Controls"
-    xmlns:igGauges="using:Infragistics.Controls.Gauges"
-    xmlns:igLayouts="using:Infragistics.Controls.Layouts"
-    mc:Ignorable="d">
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:SamplesBrowser.Pages.Gauges.BulletGraph.Animation"
+    xmlns:ig="http://schemas.infragistics.com/maui"
+    xmlns:igGauges="http://schemas.infragistics.com/maui/gauges"
+    xmlns:igLayouts="http://schemas.infragistics.com/maui/layouts"
+    >
     <Grid>
       <Grid.RowDefinitions>
         <RowDefinition Height="Auto" />
         <RowDefinition />
         <RowDefinition Height="Auto" />
       </Grid.RowDefinitions>
-      <StackPanel>
+      <VerticalStackLayout>
         <Grid>
-          <igLayouts:XamPropertyEditorPanel
+          <igLayouts:PropertyEditorPanel
           x:Name="PropertyEditor"
-          ComponentRenderer="{Binding Renderer}"
-          Target="{Binding ElementName=gauge}"
           DescriptionType="BulletGraph"
           IsHorizontal="true"
           IsWrappingEnabled="true">
-              <igLayouts:XamPropertyEditorPanel.Properties>
+              <igLayouts:PropertyEditorPanel.Properties>
                   <igLayouts:PropertyEditorPropertyDescription
                   x:Name="AnimateToGauge1Button"
                   ShouldOverrideDefaultEditor="true"
@@ -46,10 +43,10 @@
                   PrimitiveValue="Gauge Animation #3"
                   ButtonClicked="BulletGraphAnimateToGauge3">
                   </igLayouts:PropertyEditorPropertyDescription>
-              </igLayouts:XamPropertyEditorPanel.Properties>
-          </igLayouts:XamPropertyEditorPanel>
+              </igLayouts:PropertyEditorPanel.Properties>
+          </igLayouts:PropertyEditorPanel>
         </Grid>
-      </StackPanel>
+      </VerticalStackLayout>
       <Grid Grid.Row="1">
         <Grid.ColumnDefinitions>
           <ColumnDefinition Width="Auto" />
@@ -59,7 +56,7 @@
         <Grid Grid.Column="1" x:Name="ContentRoot">
           <igGauges:XamBulletGraph
           x:Name="gauge"
-          Height="80px"
+          HeightRequest="80"
           Orientation="Horizontal"
           TransitionDuration="1000"
           MinimumValue="0"
@@ -124,4 +121,4 @@
         </Grid>
       </Grid>
     </Grid>
-</UserControl>
+</ContentView>

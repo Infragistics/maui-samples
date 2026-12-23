@@ -4,6 +4,7 @@ using System.IO;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using System.Threading.Tasks;
+using Microsoft.Maui.Controls;
 
 namespace SamplesBrowser.Services;
 
@@ -55,23 +56,21 @@ public class TocService
     public Toc? Toc { get; private set; }
 
     /// <summary>
-    /// Loads toc.json from the Assets folder next to the executable.
+    /// Loads toc.json from the app package's Assets folder.
     /// </summary>
     public async Task LoadAsync()
     {
+        const string tocPath = "Assets/toc.json";
         try
         {
-            var exeDir = AppContext.BaseDirectory;
-            var tocPath = Path.Combine(exeDir, "Assets", "toc.json");
-
-            if (!File.Exists(tocPath))
+            if (!await FileSystem.AppPackageFileExistsAsync(tocPath))
             {
                 System.Diagnostics.Debug.WriteLine($"[TocService] toc.json not found at: {tocPath}");
                 Toc = new Toc();
                 return;
             }
 
-            await using var stream = File.OpenRead(tocPath);
+            await using var stream = await FileSystem.OpenAppPackageFileAsync(tocPath);
             Toc = await JsonSerializer.DeserializeAsync<Toc>(stream) ?? new Toc();
             System.Diagnostics.Debug.WriteLine(
                 $"[TocService] Loaded {Toc.Groups.Count} group(s) from toc.json");

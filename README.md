@@ -1,6 +1,6 @@
-# Infragistics Ultimate UI for WinUI Samples
+# Infragistics Ultimate UI for .NET MAUI Samples
 
-Build rich, interactive Windows applications with **Infragistics Ultimate UI for WinUI**. Explore charts, a powerful DataGrid, geographic maps, gauges, and dashboard tools built for C# and XAML applications with WinUI 3.
+Build rich, interactive cross-platform applications with **Infragistics Ultimate UI for .NET MAUI**. Explore charts, a powerful DataGrid, geographic maps, gauges, and dashboard tools built for C# and XAML applications with .NET MAUI on Android, iOS, Mac Catalyst and Windows.
 
 **[Start your free Infragistics Ultimate trial](https://www.infragistics.com/products/ultimate/download)**
 
@@ -12,9 +12,9 @@ Build rich, interactive Windows applications with **Infragistics Ultimate UI for
 - **[Gauges](samples/gauges):** Make key metrics easy to read with radial gauges, linear gauges, and bullet graphs.
 - **Dashboard tools:** Bring visualizations and their settings together with [DashboardTile](samples/charts/dashboard-tile) and [Toolbar](samples/charts/toolbar) examples, including property editing for chart configuration.
 
-## Build for Windows with WinUI 3
+## Build for Android, iOS, Mac Catalyst and Windows with .NET MAUI
 
-Turn complex data into clear, interactive experiences in your Windows application. Combine visualizations, editable grids, and contextual dashboard tools using familiar C# and XAML, and explore each component in the combined samples browser or as a standalone sample.
+Turn complex data into clear, interactive experiences in your .NET MAUI application, from one code base on every platform. Combine visualizations, editable grids, and contextual dashboard tools using familiar C# and XAML, and explore each component in the combined samples browser or as a standalone sample.
 
 ## Make it your own
 

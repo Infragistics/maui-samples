@@ -1,27 +1,26 @@
-﻿<UserControl
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentView
     x:Class="SamplesBrowser.Pages.Charts.DataChart.CompositeChart.Sample"
-    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:local="using:SamplesBrowser.Pages.Charts.DataChart.CompositeChart"
-    xmlns:ig="using:Infragistics.Controls"
-    xmlns:igCharts="using:Infragistics.Controls.Charts"
-    mc:Ignorable="d">
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:SamplesBrowser.Pages.Charts.DataChart.CompositeChart"
+    xmlns:ig="http://schemas.infragistics.com/maui"
+    xmlns:igCharts="http://schemas.infragistics.com/maui/charts"
+    >
     <Grid>
       <Grid.RowDefinitions>
         <RowDefinition Height="Auto" />
         <RowDefinition />
         <RowDefinition Height="Auto" />
       </Grid.RowDefinitions>
-      <StackPanel>
+      <VerticalStackLayout>
         <Grid>
           <igCharts:Legend
           x:Name="legend"
           Orientation="Horizontal">
           </igCharts:Legend>
         </Grid>
-      </StackPanel>
+      </VerticalStackLayout>
       <Grid Grid.Row="1">
         <Grid.ColumnDefinitions>
           <ColumnDefinition Width="Auto" />
@@ -31,13 +30,11 @@
         <Grid Grid.Column="1" x:Name="ContentRoot">
           <igCharts:XamDataChart
           x:Name="chart"
-          Legend="{Binding ElementName=legend}"
           IsHorizontalZoomEnabled="false"
           IsVerticalZoomEnabled="false">
               <igCharts:XamDataChart.Axes>
                   <igCharts:CategoryXAxis
                   x:Name="xAxis"
-                  ItemsSource="{Binding CompanyIncomeStatement}"
                   Label="Date"
                   Overlap="0"
                   Gap="0.1"
@@ -66,36 +63,25 @@
               <igCharts:XamDataChart.Series>
                   <igCharts:ColumnSeries
                   x:Name="series1"
-                  XAxis="{Binding ElementName=xAxis}"
-                  YAxis="{Binding ElementName=yAxis}"
-                  ItemsSource="{Binding CompanyIncomeStatement}"
                   ValueMemberPath="Revenue"
                   Title="Revenue"
                   MarkerType="Hidden">
                   </igCharts:ColumnSeries>
                   <igCharts:ColumnSeries
                   x:Name="series2"
-                  XAxis="{Binding ElementName=xAxis}"
-                  YAxis="{Binding ElementName=yAxis}"
-                  ItemsSource="{Binding CompanyIncomeStatement}"
                   ValueMemberPath="Expenses"
                   Title="Expenses"
                   MarkerType="Hidden">
                   </igCharts:ColumnSeries>
                   <igCharts:SplineAreaSeries
                   x:Name="series3"
-                  XAxis="{Binding ElementName=xAxis}"
-                  YAxis="{Binding ElementName=yAxis2}"
-                  ItemsSource="{Binding CompanyIncomeStatement}"
                   ValueMemberPath="IncomePerRevenue"
                   Title="Income / Revenue %"
                   MarkerType="Circle">
                   </igCharts:SplineAreaSeries>
                   <igCharts:CalloutLayer
                   x:Name="revenueCallouts"
-                  ItemsSource="{Binding CompanyIncomeStatement}"
                   IsAutoCalloutBehaviorEnabled="false"
-                  TargetSeries="{Binding ElementName=series1}"
                   XMemberPath="RevenueX"
                   YMemberPath="Revenue"
                   LabelMemberPath="FormattedRevenue"
@@ -107,9 +93,7 @@
                   </igCharts:CalloutLayer>
                   <igCharts:CalloutLayer
                   x:Name="expensesCallouts"
-                  ItemsSource="{Binding CompanyIncomeStatement}"
                   IsAutoCalloutBehaviorEnabled="false"
-                  TargetSeries="{Binding ElementName=series2}"
                   XMemberPath="ExpensesX"
                   YMemberPath="Expenses"
                   LabelMemberPath="FormattedExpenses"
@@ -122,7 +106,6 @@
                   <igCharts:CalloutLayer
                   x:Name="profitCallouts"
                   IsAutoCalloutBehaviorEnabled="true"
-                  TargetSeries="{Binding ElementName=series3}"
                   UseValueForAutoCalloutLabels="true"
                   CalloutLeaderBrush="#00000000"
                   CalloutTextColor="black"
@@ -134,4 +117,4 @@
         </Grid>
       </Grid>
     </Grid>
-</UserControl>
+</ContentView>

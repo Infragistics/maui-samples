@@ -1,21 +1,20 @@
-﻿<UserControl
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentView
     x:Class="SamplesBrowser.Pages.Grids.DataGrid.ColumnFilterOperands.Sample"
-    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:local="using:SamplesBrowser.Pages.Grids.DataGrid.ColumnFilterOperands"
-    xmlns:ig="using:Infragistics.Controls"
-    xmlns:igDataGrids="using:Infragistics.Controls.Grids"
-    mc:Ignorable="d">
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:SamplesBrowser.Pages.Grids.DataGrid.ColumnFilterOperands"
+    xmlns:ig="http://schemas.infragistics.com/maui"
+    xmlns:igDataGrids="http://schemas.infragistics.com/maui/grids"
+    >
     <Grid>
       <Grid.RowDefinitions>
         <RowDefinition Height="Auto" />
         <RowDefinition />
         <RowDefinition Height="Auto" />
       </Grid.RowDefinitions>
-      <StackPanel>
-      </StackPanel>
+      <VerticalStackLayout>
+      </VerticalStackLayout>
       <Grid Grid.Row="1">
         <Grid.ColumnDefinitions>
           <ColumnDefinition Width="Auto" />
@@ -26,15 +25,20 @@
           <igDataGrids:XamDataGrid
           AutoGenerateColumns="false"
           x:Name="grid"
-          ItemsSource="{Binding EmployeesSalesData}"
           DefaultColumnMinWidth="100"
           IsColumnOptionsEnabled="true"
           FilterUIType="FilterRow">
               <igDataGrids:XamDataGrid.Columns>
                   <igDataGrids:TextColumn
                   Field="Country"
-                  HeaderText="Code-behind Filter*"
-                  Width="*>170">
+                  HeaderText="Code-behind Filter*">
+                      <igDataGrids:TextColumn.Width>
+                          <igDataGrids:ColumnWidth
+                          IsStarSized="true"
+                          Value="1"
+                          MinimumWidth="170">
+                          </igDataGrids:ColumnWidth>
+                      </igDataGrids:TextColumn.Width>
                   </igDataGrids:TextColumn>
                   <igDataGrids:NumericColumn
                   Field="Age"
@@ -43,13 +47,19 @@
                   <igDataGrids:NumericColumn
                   Field="Sales"
                   HeaderText="In-line Filter***"
-                  Width="*>120"
                   PositivePrefix="$"
                   ShowGroupingSeparator="true">
+                      <igDataGrids:NumericColumn.Width>
+                          <igDataGrids:ColumnWidth
+                          IsStarSized="true"
+                          Value="1"
+                          MinimumWidth="120">
+                          </igDataGrids:ColumnWidth>
+                      </igDataGrids:NumericColumn.Width>
                   </igDataGrids:NumericColumn>
               </igDataGrids:XamDataGrid.Columns>
           </igDataGrids:XamDataGrid>
         </Grid>
       </Grid>
     </Grid>
-</UserControl>
+</ContentView>

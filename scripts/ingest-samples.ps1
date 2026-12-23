@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Ingests individual WinUI samples from the samples/ folder into the combined
+    Ingests individual MAUI samples from the samples/ folder into the combined
     SamplesBrowser application.
 
 .DESCRIPTION
@@ -9,7 +9,7 @@
       2. Copies Sample.xaml and Sample.xaml.cs into the browser's Pages/ directory,
          updating namespaces and x:Class attributes.
       3. Generates Assets/toc.json with the full group/component/sample hierarchy.
-      4. Generates SampleRegistry.cs that maps routes to UserControl factories.
+      4. Generates SampleRegistry.cs that maps routes to ContentView factories.
       5. Updates SamplesBrowser.csproj to include all copied page files.
 
 .NOTES
@@ -173,10 +173,11 @@ New-Item -ItemType Directory -Path $servicesDir -Force | Out-Null
 $copiedServicesByName = @{}
 
 # Per-sample boilerplate that the standalone sample app needs but the browser
-# doesn't (App.xaml.cs etc. — the browser has its own App/MainWindow).
+# doesn't (App.xaml.cs etc. — the browser has its own App/MainPage/MauiProgram).
 $skipPerSampleCs = @(
     'App.xaml.cs',
-    'MainWindow.xaml.cs'
+    'MainPage.xaml.cs',
+    'MauiProgram.cs'
 )
 
 foreach ($s in $sampleList) {
@@ -187,12 +188,12 @@ foreach ($s in $sampleList) {
     # ---- Sample.xaml ----
     $xamlContent = Get-Content $s.XamlFile -Raw -Encoding UTF8
 
-    # Replace x:Class="WinUIApp.Sample" with the browser namespace
+    # Replace x:Class="Sample.Sample" with the browser namespace
     $xamlContent = $xamlContent -replace 'x:Class="[^"]*"', "x:Class=`"$($s.Namespace).Sample`""
 
     # Code-behind types (converters etc.) move to the page namespace along with the class,
     # so the sample's local: xmlns has to follow them.
-    $xamlContent = $xamlContent -replace 'xmlns:local="using:[^"]*"', "xmlns:local=`"using:$($s.Namespace)`""
+    $xamlContent = $xamlContent -replace 'xmlns:local="clr-namespace:[^"]*"', "xmlns:local=`"clr-namespace:$($s.Namespace)`""
 
     # Normalise trailing whitespace: ensure exactly one newline at end of file
     $xamlContent = $xamlContent.TrimEnd() + "`n"
@@ -352,7 +353,7 @@ public static class SampleRegistry
 {
     /// <summary>
     /// Maps a sample route (e.g. "charts/category-chart/overview") to a factory
-    /// that creates the corresponding sample UserControl.
+    /// that creates the corresponding sample ContentView.
     /// Populated by scripts/ingest-samples.ps1.
     /// </summary>
     public static readonly Dictionary<string, Func<object>> Samples = new()

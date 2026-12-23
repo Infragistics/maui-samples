@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<FlyoutPage
+    x:Class="SamplesBrowser.MainPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:SamplesBrowser"
+    xmlns:controls="clr-namespace:SamplesBrowser.Controls"
+    Title="IG MAUI Samples"
+    FlyoutLayoutBehavior="Split">
+
+    <FlyoutPage.Resources>
+        <!-- One template per kind of navigation item: group header, top-level item, sample leaf. -->
+        <DataTemplate x:Key="NavHeaderTemplate" x:DataType="local:NavItem">
+            <Label Text="{Binding Text}" Margin="16,16,8,4"
+                   Style="{StaticResource CardNameTextStyle}" FontSize="13"/>
+        </DataTemplate>
+        <DataTemplate x:Key="NavTopTemplate" x:DataType="local:NavItem">
+            <Grid Padding="12,8" ColumnSpacing="12" ColumnDefinitions="20,*,Auto">
+                <Grid.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="NavItem_Tapped" CommandParameter="{Binding .}"/>
+                </Grid.GestureRecognizers>
+                <Image Grid.Column="0" Source="{Binding Icon}"
+                       WidthRequest="16" HeightRequest="16" VerticalOptions="Center"/>
+                <Label Grid.Column="1" Text="{Binding Text}" VerticalOptions="Center"
+                       Style="{StaticResource AppBodyTextStyle}" TextColor="{StaticResource Gray700}"/>
+                <Label Grid.Column="2" IsVisible="{Binding HasChildren}" Text="{Binding ExpanderGlyph}"
+                       TextColor="{StaticResource Gray700}" Opacity="0.6" VerticalOptions="Center"/>
+            </Grid>
+        </DataTemplate>
+        <DataTemplate x:Key="NavSampleTemplate" x:DataType="local:NavItem">
+            <Grid Padding="44,6,12,6">
+                <Grid.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="NavItem_Tapped" CommandParameter="{Binding .}"/>
+                </Grid.GestureRecognizers>
+                <Label Text="{Binding Text}" Style="{StaticResource AppBodyTextStyle}" TextColor="{StaticResource Gray700}"
+                       LineBreakMode="TailTruncation"/>
+            </Grid>
+        </DataTemplate>
+        <local:NavItemTemplateSelector x:Key="NavItemTemplates"
+                                       Header="{StaticResource NavHeaderTemplate}"
+                                       Top="{StaticResource NavTopTemplate}"
+                                       Sample="{StaticResource NavSampleTemplate}"/>
+    </FlyoutPage.Resources>
+
+    <FlyoutPage.Flyout>
+        <ContentPage Title="IG MAUI Samples"
+                     BackgroundColor="{StaticResource NavigationViewExpandedPaneBackgroundOverride}">
+            <Grid RowDefinitions="Auto,*" WidthRequest="320">
+                <HorizontalStackLayout Spacing="8" Margin="16,16,0,8">
+                    <Image Source="app_icon.png" WidthRequest="24" HeightRequest="24" VerticalOptions="Center"/>
+                    <Label Text="IG MAUI Samples"
+                           Style="{StaticResource NavPaneAppNameTextStyle}"
+                           TextColor="{StaticResource Gray700}"
+                           VerticalOptions="Center"/>
+                </HorizontalStackLayout>
+                <CollectionView x:Name="NavList" Grid.Row="1"
+                                SelectionMode="None"
+                                ItemTemplate="{StaticResource NavItemTemplates}"/>
+            </Grid>
+        </ContentPage>
+    </FlyoutPage.Flyout>
+
+    <FlyoutPage.Detail>
+        <NavigationPage x:Name="ContentFrame">
+            <x:Arguments>
+                <ContentPage x:Name="HomePage" Title="Home" NavigationPage.HasNavigationBar="False"
+                             Background="{StaticResource ApplicationPageBackgroundThemeBrush}">
+                    <Grid>
+
+                        <!-- ═══ HOME PANEL ═══ -->
+                        <ScrollView x:Name="HomePanel">
+                            <VerticalStackLayout Padding="48,32,48,48" Spacing="32">
+
+                                <!-- ── Hero ── -->
+
+                                <Border StrokeThickness="0" HeightRequest="{StaticResource HeroBannerHeight}">
+                                    <Border.StrokeShape>
+                                        <RoundRectangle CornerRadius="{StaticResource HeroBannerCornerRadius}"/>
+                                    </Border.StrokeShape>
+                                    <Grid VerticalOptions="Fill" HorizontalOptions="Fill">
+                                        <Image Source="hero_banner.png"
+                                               Aspect="AspectFill"
+                                               HorizontalOptions="Fill"
+                                               VerticalOptions="Fill"/>
+                                        <HorizontalStackLayout VerticalOptions="Center"
+                                                               HorizontalOptions="Start" Padding="32,0,0,0" Spacing="18">
+                                            <VerticalStackLayout VerticalOptions="Center" Spacing="4">
+                                                <Label Text="Infragistics MAUI" Style="{StaticResource HeroSubtitleTextStyle}"/>
+                                                <Label Text="MAUI Samples Browser" Style="{StaticResource HeroTitleTextStyle}"/>
+                                            </VerticalStackLayout>
+                                        </HorizontalStackLayout>
+                                    </Grid>
+                                </Border>
+
+
+                                <!-- ── Browse by component ── -->
+                                <VerticalStackLayout Spacing="16">
+                                    <Label Text="Featured Components"
+                                           Style="{StaticResource AppSubtitleTextStyle}"
+                                           FontSize="18"/>
+
+                                    <!-- Component cards: 4 featured components -->
+                                    <controls:UniformGridLayout x:Name="HomeComponentCards"
+                                                                MinItemWidth="320"
+                                                                MinColumnSpacing="16"
+                                                                MinRowSpacing="16">
+                                        <BindableLayout.ItemTemplate>
+                                            <DataTemplate x:DataType="local:HomeComponentCardItem">
+                                                <Border Background="{StaticResource CardBackgroundFillColorDefaultBrush}"
+                                                        Stroke="{StaticResource CardStrokeColorDefaultBrush}"
+                                                        StrokeThickness="1"
+                                                        Padding="0">
+                                                    <Border.StrokeShape>
+                                                        <RoundRectangle CornerRadius="{StaticResource CardCornerRadius}"/>
+                                                    </Border.StrokeShape>
+                                                    <Border.GestureRecognizers>
+                                                        <TapGestureRecognizer Tapped="HomeComponent_Tapped" CommandParameter="{Binding Tag}"/>
+                                                    </Border.GestureRecognizers>
+                                                    <Grid Padding="{StaticResource CardInnerPadding}" RowSpacing="10" RowDefinitions="Auto,Auto">
+                                                        <HorizontalStackLayout Grid.Row="0" Spacing="12">
+                                                            <Border WidthRequest="{StaticResource IconBadgeSize}"
+                                                                    HeightRequest="{StaticResource IconBadgeSize}"
+                                                                    StrokeThickness="0"
+                                                                    Background="{StaticResource IconBadgeBackgroundBrush}">
+                                                                <Border.StrokeShape>
+                                                                    <RoundRectangle CornerRadius="{StaticResource IconBadgeCornerRadius}"/>
+                                                                </Border.StrokeShape>
+                                                                <Image WidthRequest="32" HeightRequest="32"
+                                                                       HorizontalOptions="Center"
+                                                                       VerticalOptions="Center"
+                                                                       Source="{Binding IconFile}"/>
+                                                            </Border>
+                                                            <VerticalStackLayout Spacing="2" HeightRequest="40">
+                                                                <Label Text="{Binding Name}"
+                                                                       Style="{StaticResource CardNameTextStyle}"
+                                                                       FontSize="{StaticResource CardTitleFontSize}"/>
+                                                                <Label Text="{Binding GroupName}"
+                                                                       Style="{StaticResource CardSubTextStyle}"/>
+                                                            </VerticalStackLayout>
+                                                        </HorizontalStackLayout>
+                                                        <Label Grid.Row="1"
+                                                               Text="{Binding Description}"
+                                                               Style="{StaticResource CardSubTextStyle}"
+                                                               LineBreakMode="WordWrap"
+                                                               MaxLines="3"/>
+                                                    </Grid>
+                                                </Border>
+                                            </DataTemplate>
+                                        </BindableLayout.ItemTemplate>
+                                    </controls:UniformGridLayout>
+                                </VerticalStackLayout>
+
+                            </VerticalStackLayout>
+                        </ScrollView>
+
+                        <Grid x:Name="WarmupHost" WidthRequest="640" HeightRequest="360" InputTransparent="True"/>
+                        <Grid x:Name="StartupOverlay" Background="{StaticResource SamplePageBackground}">
+                            <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="12">
+                                <ActivityIndicator x:Name="StartupProgress" IsRunning="True" WidthRequest="32" HeightRequest="32"
+                                                   Color="{StaticResource Primary600}"/>
+                                <Label Text="Loading components…" HorizontalOptions="Center"/>
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Grid>
+                </ContentPage>
+            </x:Arguments>
+        </NavigationPage>
+    </FlyoutPage.Detail>
+
+</FlyoutPage>

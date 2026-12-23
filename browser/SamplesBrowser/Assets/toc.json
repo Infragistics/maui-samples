@@ -338,6 +338,11 @@
                                                                   "showLink":  true
                                                               },
                                                               {
+                                                                  "name":  "Tooltip Template",
+                                                                  "route":  "charts/category-chart/tooltip-template",
+                                                                  "showLink":  true
+                                                              },
+                                                              {
                                                                   "name":  "Value Lines",
                                                                   "route":  "charts/category-chart/value-lines",
                                                                   "showLink":  true
@@ -475,11 +480,6 @@
                                                                   "showLink":  true
                                                               },
                                                               {
-                                                                  "name":  "Data Annotation Multiple With Overlay Text",
-                                                                  "route":  "charts/data-chart/data-annotation-multiple-with-overlay-text",
-                                                                  "showLink":  true
-                                                              },
-                                                              {
                                                                   "name":  "Data Annotation Multiple With Stocks",
                                                                   "route":  "charts/data-chart/data-annotation-multiple-with-stocks",
                                                                   "showLink":  true
@@ -547,6 +547,16 @@
                                                               {
                                                                   "name":  "Financial Price Series",
                                                                   "route":  "charts/data-chart/financial-price-series",
+                                                                  "showLink":  true
+                                                              },
+                                                              {
+                                                                  "name":  "Financial Price Series Candlestick",
+                                                                  "route":  "charts/data-chart/financial-price-series-candlestick",
+                                                                  "showLink":  true
+                                                              },
+                                                              {
+                                                                  "name":  "Financial Price Series Ohlc",
+                                                                  "route":  "charts/data-chart/financial-price-series-ohlc",
                                                                   "showLink":  true
                                                               },
                                                               {
@@ -815,6 +825,11 @@
                                                                   "showLink":  true
                                                               },
                                                               {
+                                                                  "name":  "Tooltip Template",
+                                                                  "route":  "charts/data-chart/tooltip-template",
+                                                                  "showLink":  true
+                                                              },
+                                                              {
                                                                   "name":  "Transition Event",
                                                                   "route":  "charts/data-chart/transition-event",
                                                                   "showLink":  true
@@ -825,8 +840,28 @@
                                                                   "showLink":  true
                                                               },
                                                               {
+                                                                  "name":  "Type Scatter Area Series",
+                                                                  "route":  "charts/data-chart/type-scatter-area-series",
+                                                                  "showLink":  true
+                                                              },
+                                                              {
                                                                   "name":  "Type Scatter Contour Series",
                                                                   "route":  "charts/data-chart/type-scatter-contour-series",
+                                                                  "showLink":  true
+                                                              },
+                                                              {
+                                                                  "name":  "Type Scatter Hd Series",
+                                                                  "route":  "charts/data-chart/type-scatter-hd-series",
+                                                                  "showLink":  true
+                                                              },
+                                                              {
+                                                                  "name":  "Type Scatter Polygon Series",
+                                                                  "route":  "charts/data-chart/type-scatter-polygon-series",
+                                                                  "showLink":  true
+                                                              },
+                                                              {
+                                                                  "name":  "Type Scatter Polyline Series",
+                                                                  "route":  "charts/data-chart/type-scatter-polyline-series",
                                                                   "showLink":  true
                                                               },
                                                               {
@@ -1118,6 +1153,17 @@
                                                               {
                                                                   "name":  "Styling",
                                                                   "route":  "charts/tree-map/styling",
+                                                                  "showLink":  true
+                                                              }
+                                                          ]
+                                          },
+                                          {
+                                              "name":  "Zoomslider",
+                                              "folder":  "zoomslider",
+                                              "samples":  [
+                                                              {
+                                                                  "name":  "Overview",
+                                                                  "route":  "charts/zoomslider/overview",
                                                                   "showLink":  true
                                                               }
                                                           ]
@@ -1460,16 +1506,6 @@
                                                                   "showLink":  true
                                                               },
                                                               {
-                                                                  "name":  "Column Chooser Picker",
-                                                                  "route":  "grids/data-grid/column-chooser-picker",
-                                                                  "showLink":  true
-                                                              },
-                                                              {
-                                                                  "name":  "Column Chooser Toolbar",
-                                                                  "route":  "grids/data-grid/column-chooser-toolbar",
-                                                                  "showLink":  true
-                                                              },
-                                                              {
                                                                   "name":  "Column Filter Expressions",
                                                                   "route":  "grids/data-grid/column-filter-expressions",
                                                                   "showLink":  true
@@ -1485,11 +1521,6 @@
                                                                   "showLink":  true
                                                               },
                                                               {
-                                                                  "name":  "Column Moving",
-                                                                  "route":  "grids/data-grid/column-moving",
-                                                                  "showLink":  true
-                                                              },
-                                                              {
                                                                   "name":  "Column Options",
                                                                   "route":  "grids/data-grid/column-options",
                                                                   "showLink":  true
@@ -1497,16 +1528,6 @@
                                                               {
                                                                   "name":  "Column Pinning Picker",
                                                                   "route":  "grids/data-grid/column-pinning-picker",
-                                                                  "showLink":  true
-                                                              },
-                                                              {
-                                                                  "name":  "Column Pinning Toolbar",
-                                                                  "route":  "grids/data-grid/column-pinning-toolbar",
-                                                                  "showLink":  true
-                                                              },
-                                                              {
-                                                                  "name":  "Column Resizing",
-                                                                  "route":  "grids/data-grid/column-resizing",
                                                                   "showLink":  true
                                                               },
                                                               {
@@ -1540,18 +1561,8 @@
                                                                   "showLink":  true
                                                               },
                                                               {
-                                                                  "name":  "Overview",
-                                                                  "route":  "grids/data-grid/overview",
-                                                                  "showLink":  true
-                                                              },
-                                                              {
                                                                   "name":  "Pager",
                                                                   "route":  "grids/data-grid/pager",
-                                                                  "showLink":  true
-                                                              },
-                                                              {
-                                                                  "name":  "Performance",
-                                                                  "route":  "grids/data-grid/performance",
                                                                   "showLink":  true
                                                               },
                                                               {
@@ -1627,18 +1638,8 @@
                                                                   "showLink":  true
                                                               },
                                                               {
-                                                                  "name":  "Binding Multiple Shapes",
-                                                                  "route":  "maps/geo-map/binding-multiple-shapes",
-                                                                  "showLink":  true
-                                                              },
-                                                              {
                                                                   "name":  "Binding Multiple Sources",
                                                                   "route":  "maps/geo-map/binding-multiple-sources",
-                                                                  "showLink":  true
-                                                              },
-                                                              {
-                                                                  "name":  "Binding Shp Points",
-                                                                  "route":  "maps/geo-map/binding-shp-points",
                                                                   "showLink":  true
                                                               },
                                                               {
@@ -1654,6 +1655,11 @@
                                                               {
                                                                   "name":  "Display All Imagery",
                                                                   "route":  "maps/geo-map/display-all-imagery",
+                                                                  "showLink":  true
+                                                              },
+                                                              {
+                                                                  "name":  "Display Azure Imagery",
+                                                                  "route":  "maps/geo-map/display-azure-imagery",
                                                                   "showLink":  true
                                                               },
                                                               {
@@ -1734,6 +1740,11 @@
                                                               {
                                                                   "name":  "Synchronization",
                                                                   "route":  "maps/geo-map/synchronization",
+                                                                  "showLink":  true
+                                                              },
+                                                              {
+                                                                  "name":  "Type Scatter Area Series",
+                                                                  "route":  "maps/geo-map/type-scatter-area-series",
                                                                   "showLink":  true
                                                               },
                                                               {

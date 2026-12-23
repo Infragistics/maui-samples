@@ -1,22 +1,34 @@
-﻿namespace SamplesBrowser.Pages.Grids.DataGrid.ColumnFilterOperands;
+﻿// The Infragistics brushes and collections the components take, which MAUI's controls namespace also
+// names: a sample whose items import that namespace (for a DataTemplate, a Label) means these.
 
-using Microsoft.UI.Xaml;
-using Microsoft.UI.Xaml.Controls;
+
+namespace SamplesBrowser.Pages.Grids.DataGrid.ColumnFilterOperands;
+
 using System.ComponentModel;
-using Infragistics.Controls.Grids;
+using Infragistics.Maui;
+using Brush = Infragistics.Maui.Brush;
+using SolidColorBrush = Infragistics.Maui.SolidColorBrush;
+using LinearGradientBrush = Infragistics.Maui.LinearGradientBrush;
+using GradientStop = Infragistics.Maui.GradientStop;
+using GradientStopCollection = Infragistics.Maui.GradientStopCollection;
+using DoubleCollection = Infragistics.Maui.DoubleCollection;
+using Infragistics.Maui.Controls.Grids;
 
 
-public sealed partial class Sample : UserControl, INotifyPropertyChanged
+public partial class Sample : Microsoft.Maui.Controls.ContentView
 {
+
+    // The sample's templates: MAUI's library templates are DataTemplates built in code.
 
     public Sample()
     {
 
         this.InitializeComponent();
 
-        DataContext = this;
+        BindingContext = this;
 
         this.Loaded += (s, e) => {
+            grid.ItemsSource = this.EmployeesSalesData;
 
             this.DataGridRegisterCountryFilterOnViewInit();
             this.DataGridRegisterCustomAgeFilterOnViewInit();
@@ -36,6 +48,7 @@ public sealed partial class Sample : UserControl, INotifyPropertyChanged
         }
     }
 
+    //Maui: System.Action
     public void DataGridRegisterCountryFilterOnViewInit()
     {
         var grid = this.grid;
@@ -54,6 +67,7 @@ public sealed partial class Sample : UserControl, INotifyPropertyChanged
         args.Expression = prop.IsEqualTo("France");
     }
 
+    //Maui: System.Action
     public void DataGridRegisterCustomAgeFilterOnViewInit()
     {
         var grid = this.grid;
@@ -83,16 +97,6 @@ public sealed partial class Sample : UserControl, INotifyPropertyChanged
         {
             var prop = args.FilterFactory.Property(args.Column.Field);
             args.Expression = prop.IsEqualTo(30);
-        }
-    }
-
-    public event PropertyChangedEventHandler PropertyChanged;
-    private void OnPropertyChanged(string propertyName)
-    {
-        PropertyChangedEventHandler handler = PropertyChanged;
-        if (handler != null)
-        {
-            handler(this, new PropertyChangedEventArgs(propertyName));
         }
     }
 }

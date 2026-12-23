@@ -1,21 +1,36 @@
-﻿namespace SamplesBrowser.Pages.Charts.DataChart.Stacked100ColumnChart;
+﻿// The Infragistics brushes and collections the components take, which MAUI's controls namespace also
+// names: a sample whose items import that namespace (for a DataTemplate, a Label) means these.
 
-using Microsoft.UI.Xaml;
-using Microsoft.UI.Xaml.Controls;
+namespace SamplesBrowser.Pages.Charts.DataChart.Stacked100ColumnChart;
+
 using System.ComponentModel;
+using Infragistics.Maui;
+using Brush = Infragistics.Maui.Brush;
+using SolidColorBrush = Infragistics.Maui.SolidColorBrush;
+using LinearGradientBrush = Infragistics.Maui.LinearGradientBrush;
+using GradientStop = Infragistics.Maui.GradientStop;
+using GradientStopCollection = Infragistics.Maui.GradientStopCollection;
+using DoubleCollection = Infragistics.Maui.DoubleCollection;
 
 
-public sealed partial class Sample : UserControl, INotifyPropertyChanged
+public partial class Sample : Microsoft.Maui.Controls.ContentView
 {
+
+    // The sample's templates: MAUI's library templates are DataTemplates built in code.
 
     public Sample()
     {
 
         this.InitializeComponent();
 
-        DataContext = this;
+        BindingContext = this;
 
         this.Loaded += (s, e) => {
+            chart.Legend = this.legend;
+            xAxis.ItemsSource = this.OnlineTrafficByDevice;
+            stacked100ColumnSeries.ItemsSource = this.OnlineTrafficByDevice;
+            stacked100ColumnSeries.XAxis = this.xAxis;
+            stacked100ColumnSeries.YAxis = this.yAxis;
 
         };
     }
@@ -33,13 +48,4 @@ public sealed partial class Sample : UserControl, INotifyPropertyChanged
         }
     }
 
-    public event PropertyChangedEventHandler PropertyChanged;
-    private void OnPropertyChanged(string propertyName)
-    {
-        PropertyChangedEventHandler handler = PropertyChanged;
-        if (handler != null)
-        {
-            handler(this, new PropertyChangedEventArgs(propertyName));
-        }
-    }
 }

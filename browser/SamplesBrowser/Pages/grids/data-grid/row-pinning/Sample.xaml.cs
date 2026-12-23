@@ -1,26 +1,37 @@
-﻿namespace SamplesBrowser.Pages.Grids.DataGrid.RowPinning;
+﻿// The Infragistics brushes and collections the components take, which MAUI's controls namespace also
+// names: a sample whose items import that namespace (for a DataTemplate, a Label) means these.
 
-using Microsoft.UI.Xaml;
-using Microsoft.UI.Xaml.Controls;
+
+namespace SamplesBrowser.Pages.Grids.DataGrid.RowPinning;
+
 using System.ComponentModel;
+using Infragistics.Maui;
+using Brush = Infragistics.Maui.Brush;
+using SolidColorBrush = Infragistics.Maui.SolidColorBrush;
+using LinearGradientBrush = Infragistics.Maui.LinearGradientBrush;
+using GradientStop = Infragistics.Maui.GradientStop;
+using GradientStopCollection = Infragistics.Maui.GradientStopCollection;
+using DoubleCollection = Infragistics.Maui.DoubleCollection;
 using System;
 using System.Collections;
-using System.Threading;
-using Infragistics.Controls;
-using Infragistics.Controls.Grids;
+using Infragistics.Maui.Controls;
+using Infragistics.Maui.Controls.Grids;
 
 
-public sealed partial class Sample : UserControl, INotifyPropertyChanged
+public partial class Sample : Microsoft.Maui.Controls.ContentView
 {
+
+    // The sample's templates: MAUI's library templates are DataTemplates built in code.
 
     public Sample()
     {
 
         this.InitializeComponent();
 
-        DataContext = this;
+        BindingContext = this;
 
         this.Loaded += (s, e) => {
+            grid.ItemsSource = this.EmployeesSalesData;
 
             this.DataGridPinSampleEmployeesOnViewInit();
         };
@@ -39,32 +50,12 @@ public sealed partial class Sample : UserControl, INotifyPropertyChanged
         }
     }
 
-    private Timer _timer;
-
+    //Maui: System.Action
     public void DataGridPinSampleEmployeesOnViewInit()
-    {
-        _timer = new Timer((state) =>
-        {
-            PinRows();
-            _timer.Dispose();
-        }, null, 100, Timeout.Infinite);
-    }
-
-    private void PinRows()
     {
         var grid = this.grid;
         var data = this.EmployeesSalesData;
         grid.PinnedItems.Add(data[2]);
         grid.PinnedItems.Add(data[4]);
-    }
-
-    public event PropertyChangedEventHandler PropertyChanged;
-    private void OnPropertyChanged(string propertyName)
-    {
-        PropertyChangedEventHandler handler = PropertyChanged;
-        if (handler != null)
-        {
-            handler(this, new PropertyChangedEventArgs(propertyName));
-        }
     }
 }

@@ -1,34 +1,43 @@
-﻿namespace SamplesBrowser.Pages.Grids.DataGrid.BindingLiveData;
+﻿// The Infragistics brushes and collections the components take, which MAUI's controls namespace also
+// names: a sample whose items import that namespace (for a DataTemplate, a Label) means these.
 
-using Microsoft.UI.Xaml;
-using Microsoft.UI.Xaml.Controls;
+
+namespace SamplesBrowser.Pages.Grids.DataGrid.BindingLiveData;
+
 using System.ComponentModel;
+using Infragistics.Maui;
+using Brush = Infragistics.Maui.Brush;
+using SolidColorBrush = Infragistics.Maui.SolidColorBrush;
+using LinearGradientBrush = Infragistics.Maui.LinearGradientBrush;
+using GradientStop = Infragistics.Maui.GradientStop;
+using GradientStopCollection = Infragistics.Maui.GradientStopCollection;
+using DoubleCollection = Infragistics.Maui.DoubleCollection;
 using Infragistics.Portable.Description;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Threading.Tasks;
-using Infragistics.Controls.Description;
-using Infragistics.Controls.Layouts;
-using Infragistics.Controls.Grids;
-using Windows.Foundation;
-using Microsoft.UI.Xaml.Controls;
-using Microsoft.UI.Xaml.Media;
-using Windows.UI;
-using Microsoft.UI;
+using Infragistics.Maui.Controls.Layouts;
+using Infragistics.Maui.Controls.Grids;
+using Microsoft.Maui.Controls;
 
 
-public sealed partial class Sample : UserControl, INotifyPropertyChanged
+public partial class Sample : Microsoft.Maui.Controls.ContentView
 {
+
+    // The sample's templates: MAUI's library templates are DataTemplates built in code.
 
     public Sample()
     {
 
         this.InitializeComponent();
 
-        DataContext = this;
+        BindingContext = this;
 
         this.Loaded += (s, e) => {
+            PropertyEditor.ComponentRenderer = this.Renderer;
+            PropertyEditor.Target = this.grid;
+            grid.ItemsSource = this.PortfolioData;
 
             this.DataGridLiveDataTickerOnViewInit();
         };
@@ -54,7 +63,7 @@ public sealed partial class Sample : UserControl, INotifyPropertyChanged
         {
             if (this._componentRenderer == null)
             {
-                this._componentRenderer = ComponentRendererHelper.CreateRenderer();
+                this._componentRenderer = Infragistics.Maui.Controls.Description.ComponentRendererHelper.CreateRenderer();
                 var context = this._componentRenderer.Context;
                 PropertyEditorPanelDescriptionModule.Register(context);
                 DataGridDescriptionModule.Register(context);
@@ -73,6 +82,7 @@ public sealed partial class Sample : UserControl, INotifyPropertyChanged
     public bool UseRowGrouping = true;
     public Random Random = new Random();
 
+    //Maui: System.Action
     public void DataGridLiveDataTickerOnViewInit()
     {
         OnGridGroupingAdd();
@@ -251,6 +261,7 @@ public sealed partial class Sample : UserControl, INotifyPropertyChanged
         grid.GroupDescriptions.Add(new ColumnGroupDescription { Field = "Contract", SortDirection = Infragistics.Core.Controls.DataSource.ListSortDirection.Descending });
     }
 
+    //Maui: Infragistics.Maui.Controls.Layouts.PropertyEditorPropertyDescriptionButtonClickEventHandler
     public void DataGridToggleLiveSomePrices(object sender, PropertyEditorPropertyDescriptionButtonClickEventArgs args)
     {
         if (this.LiveSomePricesDisabled) return;
@@ -279,6 +290,7 @@ public sealed partial class Sample : UserControl, INotifyPropertyChanged
     public bool LiveAllPricesDisabled = false;
     public bool LiveSomePricesDisabled = false;
 
+    //Maui: Infragistics.Maui.Controls.Layouts.PropertyEditorPropertyDescriptionButtonClickEventHandler
     public void DataGridToggleLiveAllPrices(object sender, PropertyEditorPropertyDescriptionButtonClickEventArgs args)
     {
         if (LiveAllPricesDisabled) return;
@@ -305,6 +317,7 @@ public sealed partial class Sample : UserControl, INotifyPropertyChanged
         }
     }
 
+    //Maui: Infragistics.Maui.Controls.Layouts.PropertyEditorPropertyDescriptionChangedEventHandler
     public void DataGridApplyLiveDataGrouping(object sender, PropertyEditorPropertyDescriptionChangedEventArgs args)
     {
         this.UseRowGrouping = args.NewValue is bool b && b;
@@ -314,6 +327,7 @@ public sealed partial class Sample : UserControl, INotifyPropertyChanged
             this.OnGridGroupingRemove();
     }
 
+    //Maui: Infragistics.Maui.Controls.Layouts.PropertyEditorPropertyDescriptionChangedEventHandler
     public void DataGridToggleHeat(object sender, PropertyEditorPropertyDescriptionChangedEventArgs args)
     {
         this.UseHeatBackground = args.NewValue is bool b && b;
@@ -321,6 +335,7 @@ public sealed partial class Sample : UserControl, INotifyPropertyChanged
         if (grid != null) grid.InvalidateVisibleRows();
     }
 
+    //Maui: Infragistics.Maui.Controls.Grids.CellStyleRequestedEventHandler
     public void DataGridPriceStyleKey(object sender, CellStyleRequestedEventArgs args)
     {
         var grid = this.grid;
@@ -335,6 +350,7 @@ public sealed partial class Sample : UserControl, INotifyPropertyChanged
         }
     }
 
+    //Maui: Infragistics.Maui.Controls.Grids.TemplateCellUpdatingEventHandler
     public void DataGridPriceCellUpdating(object sender, TemplateCellUpdatingEventArgs args)
     {
         var content = args.Content;
@@ -342,42 +358,34 @@ public sealed partial class Sample : UserControl, INotifyPropertyChanged
         if (item == null) return;
 
         var priceShiftUp = item.Change >= 0;
-        var color = priceShiftUp
-            ? new SolidColorBrush(Color.FromArgb(0xFF, 0x4E, 0xB8, 0x62))
-            : new SolidColorBrush(Color.FromArgb(0xFF, 0xFF, 0x13, 0x4A));
-        var arrow = priceShiftUp ? "↑" : "↓";
+        var color = priceShiftUp ? Color.FromRgba(0x4E, 0xB8, 0x62, 0xFF) : Color.FromRgba(0xFF, 0x13, 0x4A, 0xFF);
+        var arrow = priceShiftUp ? "\u2191" : "\u2193";
 
-        StackPanel panel;
-        TextBlock priceText;
-        TextBlock arrowText;
-
-        if (content.Content is StackPanel existing)
+        var panel = content.Content as HorizontalStackLayout;
+        Microsoft.Maui.Controls.Label priceText;
+        Microsoft.Maui.Controls.Label arrowText;
+        if (panel != null)
         {
-            panel = existing;
-            priceText = (TextBlock)panel.Children[0];
-            arrowText = (TextBlock)panel.Children[1];
+            priceText = (Microsoft.Maui.Controls.Label)panel.Children[0];
+            arrowText = (Microsoft.Maui.Controls.Label)panel.Children[1];
         }
         else
         {
-            panel = new StackPanel
-            {
-                Orientation = Orientation.Horizontal,
-                HorizontalAlignment = HorizontalAlignment.Right,
-                VerticalAlignment = VerticalAlignment.Center
-            };
-            priceText = new TextBlock { FontFamily = new FontFamily("Verdana"), FontSize = 13 };
-            arrowText = new TextBlock { FontFamily = new FontFamily("Verdana"), FontSize = 13, Margin = new Thickness(2, 0, 0, 0) };
+            panel = new HorizontalStackLayout { HorizontalOptions = LayoutOptions.End, VerticalOptions = LayoutOptions.Center };
+            priceText = new Microsoft.Maui.Controls.Label { FontFamily = "Verdana", FontSize = 13 };
+            arrowText = new Microsoft.Maui.Controls.Label { FontFamily = "Verdana", FontSize = 13, Margin = new Microsoft.Maui.Thickness(2, 0, 0, 0) };
             panel.Children.Add(priceText);
             panel.Children.Add(arrowText);
             content.Content = panel;
         }
 
         priceText.Text = "$" + System.Math.Round(System.Convert.ToDouble(args.CellInfo.Value), 2).ToString("F2");
-        priceText.Foreground = color;
+        priceText.TextColor = color;
         arrowText.Text = arrow;
-        arrowText.Foreground = color;
+        arrowText.TextColor = color;
     }
 
+    //Maui: Infragistics.Maui.Controls.Grids.DataBindingEventHandler
     public void DataGridPriceDataBound(object sender, DataBindingEventArgs args)
     {
         var item = args.CellInfo.RowItem as PortfolioDataItem;
@@ -395,7 +403,7 @@ public sealed partial class Sample : UserControl, INotifyPropertyChanged
             var r = (byte)System.Math.Round((minR + (maxR - minR) * p) * 255.0);
             var g = (byte)System.Math.Round((minG + (maxG - minG) * p) * 255.0);
             var b = (byte)System.Math.Round((minB + (maxB - minB) * p) * 255.0);
-            args.CellInfo.Background = new SolidColorBrush(Color.FromArgb((byte)System.Math.Round(a * 255.0), r, g, b));
+            args.CellInfo.Background = new SolidColorBrush(Color.FromRgba((int)(r), (int)(g), (int)(b), (int)((byte)System.Math.Round(a * 255.0))));
         }
         else if (item.PriceHeat < 0)
         {
@@ -409,21 +417,11 @@ public sealed partial class Sample : UserControl, INotifyPropertyChanged
             var r = (byte)System.Math.Round((minR + (maxR - minR) * p) * 255.0);
             var g = (byte)System.Math.Round((minG + (maxG - minG) * p) * 255.0);
             var b = (byte)System.Math.Round((minB + (maxB - minB) * p) * 255.0);
-            args.CellInfo.Background = new SolidColorBrush(Color.FromArgb((byte)System.Math.Round(a * 255.0), r, g, b));
+            args.CellInfo.Background = new SolidColorBrush(Color.FromRgba((int)(r), (int)(g), (int)(b), (int)((byte)System.Math.Round(a * 255.0))));
         }
         else
         {
             args.CellInfo.Background = new SolidColorBrush(Colors.White);
-        }
-    }
-
-    public event PropertyChangedEventHandler PropertyChanged;
-    private void OnPropertyChanged(string propertyName)
-    {
-        PropertyChangedEventHandler handler = PropertyChanged;
-        if (handler != null)
-        {
-            handler(this, new PropertyChangedEventArgs(propertyName));
         }
     }
 }

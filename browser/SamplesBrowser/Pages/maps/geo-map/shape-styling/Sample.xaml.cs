@@ -1,26 +1,34 @@
-﻿namespace SamplesBrowser.Pages.Maps.GeoMap.ShapeStyling;
+﻿// The Infragistics brushes and collections the components take, which MAUI's controls namespace also
+// names: a sample whose items import that namespace (for a DataTemplate, a Label) means these.
 
-using Microsoft.UI.Xaml;
-using Microsoft.UI.Xaml.Controls;
+
+namespace SamplesBrowser.Pages.Maps.GeoMap.ShapeStyling;
+
 using System.ComponentModel;
-using Infragistics.Controls;
-using Infragistics.Controls.Maps;
+using Infragistics.Maui;
+using Brush = Infragistics.Maui.Brush;
+using SolidColorBrush = Infragistics.Maui.SolidColorBrush;
+using LinearGradientBrush = Infragistics.Maui.LinearGradientBrush;
+using GradientStop = Infragistics.Maui.GradientStop;
+using GradientStopCollection = Infragistics.Maui.GradientStopCollection;
+using DoubleCollection = Infragistics.Maui.DoubleCollection;
+using Infragistics.Maui.Controls;
+using Infragistics.Maui.Controls.Maps;
 using System;
-using Infragistics.Controls.Charts;
-using Microsoft.UI;
-using Microsoft.UI.Xaml.Media;
-using Windows.UI;
+using Infragistics.Maui.Controls.Charts;
 
 
-public sealed partial class Sample : UserControl, INotifyPropertyChanged
+public partial class Sample : Microsoft.Maui.Controls.ContentView
 {
+
+    // The sample's templates: MAUI's library templates are DataTemplates built in code.
 
     public Sample()
     {
 
         this.InitializeComponent();
 
-        DataContext = this;
+        BindingContext = this;
 
         this.Loaded += (s, e) => {
 
@@ -30,6 +38,7 @@ public sealed partial class Sample : UserControl, INotifyPropertyChanged
 
     private ShapeDataSource Data;
 
+    //Maui: System.Action
     public void ShapeFileOnViewInit()
     {
         var geoMap = this.geoMap;
@@ -45,38 +54,29 @@ public sealed partial class Sample : UserControl, INotifyPropertyChanged
         geoMap.BackgroundContent = null;
     }
 
+    //Maui: Infragistics.Maui.Controls.Charts.AssigningShapeStyleEventHandler
     public void ShapeFileStyling(object sender, AssigningShapeStyleEventArgs args)
     {
         // conditional styling based on the Continent field loaded from the DBF file. The event
         // covers a range of items rather than one, so the record is asked for by index.
-        var record = args.GetItems(args.StartIndex, args.EndIndex)[0] as Infragistics.Controls.ShapefileRecord;
+        var record = args.GetItems(args.StartIndex, args.EndIndex)[0] as ShapefileRecord;
         var continent = record?.Fields["Continent"] as string;
 
         Color fill;
         if (continent == "Africa") {
-            fill = Color.FromArgb(0xFF, 0xEC, 0xB9, 0x12);
+            fill = Color.FromRgba((int)(0xEC), (int)(0xB9), (int)(0x12), (int)(0xFF));
         } else if (continent == "Asia") {
-            fill = Color.FromArgb(0xFF, 0xE1, 0x1D, 0x1D);
+            fill = Color.FromRgba((int)(0xE1), (int)(0x1D), (int)(0x1D), (int)(0xFF));
         } else if (continent == "Europe") {
-            fill = Color.FromArgb(0xFF, 0x28, 0x94, 0xEC);
+            fill = Color.FromRgba((int)(0x28), (int)(0x94), (int)(0xEC), (int)(0xFF));
         } else if (continent == "South America" || continent == "North America") {
-            fill = Color.FromArgb(0xFF, 0x0C, 0xC3, 0x08);
+            fill = Color.FromRgba((int)(0x0C), (int)(0xC3), (int)(0x08), (int)(0xFF));
         } else if (continent == "Australia") {
-            fill = Color.FromArgb(0xFF, 0xB4, 0x2A, 0xE9);
+            fill = Color.FromRgba((int)(0xB4), (int)(0x2A), (int)(0xE9), (int)(0xFF));
         } else {
             fill = Colors.Gray;
         }
         args.Fill = new SolidColorBrush(fill);
         args.Stroke = new SolidColorBrush(Colors.Black);
-    }
-
-    public event PropertyChangedEventHandler PropertyChanged;
-    private void OnPropertyChanged(string propertyName)
-    {
-        PropertyChangedEventHandler handler = PropertyChanged;
-        if (handler != null)
-        {
-            handler(this, new PropertyChangedEventArgs(propertyName));
-        }
     }
 }

@@ -1,16 +1,16 @@
-# Running the Infragistics Ultimate UI for WinUI Samples
+# Running the Infragistics Ultimate UI for .NET MAUI Samples
 
 [Back to the samples overview](README.md)
 
 ## Structure
 
 ```
-winui-samples/
+maui-samples/
 ├── SamplesBrowser.sln       ← Open this solution to build and run
 ├── samples/                  ← Individual, independently-buildable samples
 │   ├── charts/
 │   │   └── category-chart/
-│   │       ├── overview/     ← Each sample is a standalone WinUI project
+│   │       ├── overview/     ← Each sample is a standalone .NET MAUI project
 │   │       └── animation/
 │   ├── gauges/
 │   │   └── radial-gauge/
@@ -28,16 +28,16 @@ winui-samples/
 
 ## Individual Samples
 
-Each folder under `samples/` is a standalone, independently-buildable WinUI 3 application.
+Each folder under `samples/` is a standalone, independently-buildable .NET MAUI application.
 
 To run a sample independently:
 
-1. Open `samples/<group>/<component>/<sample>/WinUIApp.csproj` in Visual Studio 2022
-2. Press F5 to build and run
+1. Open `samples/<group>/<component>/<sample>/Sample.csproj` in Visual Studio
+2. Choose a target (Windows Machine, an Android emulator, an iOS simulator) and press F5 to build and run
 
 ## Combined Samples Browser
 
-The `browser/SamplesBrowser/` project provides a tree-navigation interface that lets you browse all samples in one place. It uses WinUI 3's `NavigationView` for the sidebar and lazy-loads only the active sample's content.
+The `browser/SamplesBrowser/` project provides a tree-navigation interface that lets you browse all samples in one place. It uses a .NET MAUI `FlyoutPage` for the sidebar and lazy-loads only the active sample's content.
 
 The browser preloads Infragistics assemblies and warms representative controls through construction, layout and rendering behind its startup loading indicator before enabling navigation. Map/dashboard controls are excluded to avoid background/network work. Debug output reports component warmup and sample creation/loading times; individual sample data and specialized series can still add first-use work.
 
@@ -50,16 +50,16 @@ The browser preloads Infragistics assemblies and warms representative controls t
    .\ingest-samples.ps1
    ```
 
-2. Open `SamplesBrowser.sln` at the repository root in Visual Studio 2022
+2. Open `SamplesBrowser.sln` at the repository root in Visual Studio
 
-3. Press F5 to build and run
+3. Choose a target and press F5 to build and run
 
 ## Requirements
 
-- Visual Studio 2022 with .NET 9 support
-- Windows App SDK 1.8 (restored through NuGet)
-- .NET 9
-- Windows 10 version 1809 (build 17763) or later
+- .NET 11 SDK with the .NET MAUI workload (`dotnet workload install maui`)
+- Visual Studio 2026 with the .NET MAUI workload, or the .NET CLI
+- Windows 10 version 1809 (build 17763) or later for the Windows target; Android 7.0 (API 24), iOS 15 or Mac Catalyst 17 for the others
+- A Mac with Xcode to build and run the iOS and Mac Catalyst targets
 ## Viewing sample source
 
 Open a sample and turn on the **Source** toggle at the right of its title.

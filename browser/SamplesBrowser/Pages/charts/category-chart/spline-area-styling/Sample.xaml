@@ -1,27 +1,26 @@
-﻿<UserControl
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentView
     x:Class="SamplesBrowser.Pages.Charts.CategoryChart.SplineAreaStyling.Sample"
-    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:local="using:SamplesBrowser.Pages.Charts.CategoryChart.SplineAreaStyling"
-    xmlns:ig="using:Infragistics.Controls"
-    xmlns:igCharts="using:Infragistics.Controls.Charts"
-    mc:Ignorable="d">
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:SamplesBrowser.Pages.Charts.CategoryChart.SplineAreaStyling"
+    xmlns:ig="http://schemas.infragistics.com/maui"
+    xmlns:igCharts="http://schemas.infragistics.com/maui/charts"
+    >
     <Grid>
       <Grid.RowDefinitions>
         <RowDefinition Height="Auto" />
         <RowDefinition />
         <RowDefinition Height="Auto" />
       </Grid.RowDefinitions>
-      <StackPanel>
+      <VerticalStackLayout>
         <Grid>
           <igCharts:Legend
           x:Name="legend"
           Orientation="Horizontal">
           </igCharts:Legend>
         </Grid>
-      </StackPanel>
+      </VerticalStackLayout>
       <Grid Grid.Row="1">
         <Grid.ColumnDefinitions>
           <ColumnDefinition Width="Auto" />
@@ -32,13 +31,10 @@
           <igCharts:XamCategoryChart
           x:Name="chart"
           ChartType="SplineArea"
-          ItemsSource="{Binding CountryRenewableElectricity}"
-          Legend="{Binding ElementName=legend}"
           YAxisTitle="TWh"
           IsTransitionInEnabled="true"
           IsVerticalZoomEnabled="false"
           IsHorizontalZoomEnabled="false"
-          MarkerTypes="{Binding markerTypes1}"
           MarkerBrushes="white"
           MarkerOutlines="#8ce7d9 #ee5879 #735656"
           Brushes="#8ce7d9 #ee5879 #735656"
@@ -50,4 +46,4 @@
         </Grid>
       </Grid>
     </Grid>
-</UserControl>
+</ContentView>
