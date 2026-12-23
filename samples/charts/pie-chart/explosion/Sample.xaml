@@ -1,27 +1,26 @@
-<UserControl
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView
     x:Class="Sample.Sample"
-    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:local="using:Sample"
-    xmlns:ig="using:Infragistics.Controls"
-    xmlns:igCharts="using:Infragistics.Controls.Charts"
-    mc:Ignorable="d">
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:Sample"
+    xmlns:ig="http://schemas.infragistics.com/maui"
+    xmlns:igCharts="http://schemas.infragistics.com/maui/charts"
+    >
     <Grid>
       <Grid.RowDefinitions>
         <RowDefinition Height="Auto" />
         <RowDefinition />
         <RowDefinition Height="Auto" />
       </Grid.RowDefinitions>
-      <StackPanel>
+      <VerticalStackLayout>
         <Grid>
           <igCharts:ItemLegend
           x:Name="legend"
           Orientation="Horizontal">
           </igCharts:ItemLegend>
         </Grid>
-      </StackPanel>
+      </VerticalStackLayout>
       <Grid Grid.Row="1">
         <Grid.ColumnDefinitions>
           <ColumnDefinition Width="Auto" />
@@ -34,17 +33,14 @@
           LabelMemberPath="Summary"
           ValueMemberPath="MarketShare"
           ExplodedRadius="0.2"
-          ExplodedSlices="{Binding explodedSlices1}"
           AllowSliceExplosion="true"
           RadiusFactor="0.6"
           LabelsPosition="OutsideEnd"
           LabelExtent="30"
           LegendLabelMemberPath="Company"
-          SliceClick="PieChartExplosionSliceClick"
-          ItemsSource="{Binding LocalData}"
-          Legend="{Binding ElementName=legend}">
+          SliceClick="PieChartExplosionSliceClick">
           </igCharts:XamPieChart>
         </Grid>
       </Grid>
     </Grid>
-</UserControl>
+</ContentView>

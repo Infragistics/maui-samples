@@ -23,7 +23,7 @@ public class CountryRenewableElectricity
         this.Add(new CountryRenewableElectricityItem() { Year = @"2016", Europe = 13, China = 90, America = 52 });
         this.Add(new CountryRenewableElectricityItem() { Year = @"2017", Europe = 78, China = 132, America = 50 });
         this.Add(new CountryRenewableElectricityItem() { Year = @"2018", Europe = 40, China = 134, America = 34 });
-        this.Add(new CountryRenewableElectricityItem() { Year = @"2018", Europe = 40, China = 134, America = 34 });
-        this.Add(new CountryRenewableElectricityItem() { Year = @"2019", Europe = 80, China = 96, America = 38 });
+        this.Add(new CountryRenewableElectricityItem() { Year = @"2019", Europe = 40, China = 134, America = 34 });
+        this.Add(new CountryRenewableElectricityItem() { Year = @"2020", Europe = 80, China = 96, America = 38 });
     }
 }

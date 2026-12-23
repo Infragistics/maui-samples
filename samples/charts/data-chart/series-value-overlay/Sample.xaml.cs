@@ -1,45 +1,56 @@
-using Microsoft.UI.Xaml;
-using Microsoft.UI.Xaml.Controls;
 using System.ComponentModel;
+using Infragistics.Maui;
+// The Infragistics brushes and collections the components take, which MAUI's controls namespace also
+// names: a sample whose items import that namespace (for a DataTemplate, a Label) means these.
+using Brush = Infragistics.Maui.Brush;
+using SolidColorBrush = Infragistics.Maui.SolidColorBrush;
+using LinearGradientBrush = Infragistics.Maui.LinearGradientBrush;
+using GradientStop = Infragistics.Maui.GradientStop;
+using GradientStopCollection = Infragistics.Maui.GradientStopCollection;
+using DoubleCollection = Infragistics.Maui.DoubleCollection;
 
 namespace Sample;
 
-public sealed partial class Sample : UserControl, INotifyPropertyChanged
+public partial class Sample : Microsoft.Maui.Controls.ContentView
 {
+
+    // The sample's templates: MAUI's library templates are DataTemplates built in code.
 
     public Sample()
     {
 
         this.InitializeComponent();
 
-        DataContext = this;
+        BindingContext = this;
 
         this.Loaded += (s, e) => {
+            xAxis.ItemsSource = this.ValueOverlayData;
+            series1.XAxis = this.xAxis;
+            series1.YAxis = this.yAxis;
+            series1.ItemsSource = this.ValueOverlayData;
+            overlay1.Axis = this.yAxis;
+            overlay2.Axis = this.yAxis;
+            overlay3.Axis = this.yAxis;
+            overlay4.Axis = this.yAxis;
+            overlay5.Axis = this.yAxis;
+            overlay6.Axis = this.yAxis;
+            overlay7.Axis = this.yAxis;
 
         };
     }
 
-    private LocalData _localData = null;
-    public LocalData LocalData
+    private ValueOverlayData _valueOverlayData = null;
+    public ValueOverlayData ValueOverlayData
     {
         get
         {
-            if (_localData == null)
+            if (_valueOverlayData == null)
             {
-                _localData = new LocalData();
+                _valueOverlayData = new ValueOverlayData();
             }
-            return _localData;
+            return _valueOverlayData;
         }
     }
 
-    public event PropertyChangedEventHandler PropertyChanged;
-    private void OnPropertyChanged(string propertyName)
-    {
-        PropertyChangedEventHandler handler = PropertyChanged;
-        if (handler != null)
-        {
-            handler(this, new PropertyChangedEventArgs(propertyName));
-        }
-    }
 }
 

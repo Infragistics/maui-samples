@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView
+    x:Class="Sample.Sample"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:Sample"
+    xmlns:ig="http://schemas.infragistics.com/maui"
+    xmlns:igCharts="http://schemas.infragistics.com/maui/charts"
+    >
+    <Grid>
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+        <RowDefinition />
+        <RowDefinition Height="Auto" />
+      </Grid.RowDefinitions>
+      <VerticalStackLayout>
+      </VerticalStackLayout>
+      <Grid Grid.Row="1">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <Grid Grid.Column="1" x:Name="ContentRoot">
+          <igCharts:XamDataChart
+          x:Name="chart"
+          IsHorizontalZoomEnabled="false"
+          IsVerticalZoomEnabled="false">
+              <igCharts:XamDataChart.Axes>
+                  <igCharts:CategoryXAxis
+                  x:Name="xAxis"
+                  Label="Country">
+                  </igCharts:CategoryXAxis>
+                  <igCharts:NumericYAxis
+                  x:Name="yAxis">
+                  </igCharts:NumericYAxis>
+              </igCharts:XamDataChart.Axes>
+              <igCharts:XamDataChart.Series>
+                  <igCharts:ColumnSeries
+                  x:Name="series1"
+                  Title="Coal"
+                  ValueMemberPath="Coal"
+                  ShowDefaultTooltip="false">
+                  </igCharts:ColumnSeries>
+                  <igCharts:ColumnSeries
+                  x:Name="series2"
+                  Title="Hydro"
+                  ValueMemberPath="Hydro"
+                  ShowDefaultTooltip="false">
+                  </igCharts:ColumnSeries>
+                  <igCharts:ColumnSeries
+                  x:Name="series3"
+                  Title="Nuclear"
+                  ValueMemberPath="Nuclear"
+                  ShowDefaultTooltip="false">
+                  </igCharts:ColumnSeries>
+                  <igCharts:ColumnSeries
+                  x:Name="series4"
+                  Title="Gas"
+                  ValueMemberPath="Gas"
+                  ShowDefaultTooltip="false">
+                  </igCharts:ColumnSeries>
+                  <igCharts:ColumnSeries
+                  x:Name="series5"
+                  Title="Oil"
+                  ValueMemberPath="Oil"
+                  ShowDefaultTooltip="false">
+                  </igCharts:ColumnSeries>
+              </igCharts:XamDataChart.Series>
+          </igCharts:XamDataChart>
+        </Grid>
+      </Grid>
+    </Grid>
+</ContentView>

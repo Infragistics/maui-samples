@@ -1,28 +1,42 @@
-using Microsoft.UI.Xaml;
-using Microsoft.UI.Xaml.Controls;
 using System.ComponentModel;
+using Infragistics.Maui;
+// The Infragistics brushes and collections the components take, which MAUI's controls namespace also
+// names: a sample whose items import that namespace (for a DataTemplate, a Label) means these.
+using Brush = Infragistics.Maui.Brush;
+using SolidColorBrush = Infragistics.Maui.SolidColorBrush;
+using LinearGradientBrush = Infragistics.Maui.LinearGradientBrush;
+using GradientStop = Infragistics.Maui.GradientStop;
+using GradientStopCollection = Infragistics.Maui.GradientStopCollection;
+using DoubleCollection = Infragistics.Maui.DoubleCollection;
 
 using Infragistics.Portable.Description;
-using Infragistics.Controls.Layouts;
-using Infragistics.Controls.Charts;
-using Infragistics.Controls.Description;
+using Infragistics.Maui.Controls.Layouts;
+using Infragistics.Maui.Controls.Charts;
 
 namespace Sample;
 
-public sealed partial class Sample : UserControl, INotifyPropertyChanged
+public partial class Sample : Microsoft.Maui.Controls.ContentView
 {
     public string[] dropDownNames1 { get; } = new string[] { "Auto", "AccordionFromBottom", "AccordionFromCategoryAxisMaximum", "AccordionFromCategoryAxisMinimum", "AccordionFromLeft", "AccordionFromRight", "AccordionFromTop", "AccordionFromValueAxisMaximum", "AccordionFromValueAxisMinimum", "Expand", "FromZero", "SweepFromBottom", "SweepFromCategoryAxisMaximum", "SweepFromCategoryAxisMinimum", "SweepFromCenter", "SweepFromLeft", "SweepFromRight", "SweepFromTop", "SweepFromValueAxisMaximum", "SweepFromValueAxisMinimum" };
     public string[] dropDownValues1 { get; } = new string[] { "Auto", "AccordionFromBottom", "AccordionFromCategoryAxisMaximum", "AccordionFromCategoryAxisMinimum", "AccordionFromLeft", "AccordionFromRight", "AccordionFromTop", "AccordionFromValueAxisMaximum", "AccordionFromValueAxisMinimum", "Expand", "FromZero", "SweepFromBottom", "SweepFromCategoryAxisMaximum", "SweepFromCategoryAxisMinimum", "SweepFromCenter", "SweepFromLeft", "SweepFromRight", "SweepFromTop", "SweepFromValueAxisMaximum", "SweepFromValueAxisMinimum" };
     public string[] includedProperties1 { get; } = new string[] { "Year", "Europe", "China", "America" };
+
+    // The sample's templates: MAUI's library templates are DataTemplates built in code.
 
     public Sample()
     {
 
         this.InitializeComponent();
 
-        DataContext = this;
+        BindingContext = this;
 
         this.Loaded += (s, e) => {
+            propertyEditorPanel1.ComponentRenderer = this.Renderer;
+            propertyEditorPanel1.Target = this.chart;
+            TransitionInMode.DropDownNames = this.dropDownNames1;
+            TransitionInMode.DropDownValues = this.dropDownValues1;
+            chart.ItemsSource = this.EnergyRenewableGeneration;
+            chart.IncludedProperties = this.includedProperties1;
 
         };
     }
@@ -47,7 +61,7 @@ public sealed partial class Sample : UserControl, INotifyPropertyChanged
         {
             if (this._componentRenderer == null)
             {
-                this._componentRenderer = ComponentRendererHelper.CreateRenderer();
+                this._componentRenderer = Infragistics.Maui.Controls.Description.ComponentRendererHelper.CreateRenderer();
                 var context = this._componentRenderer.Context;
                 PropertyEditorPanelDescriptionModule.Register(context);
                 CategoryChartDescriptionModule.Register(context);
@@ -56,6 +70,7 @@ public sealed partial class Sample : UserControl, INotifyPropertyChanged
         }
     }
 
+    //Maui: Infragistics.Maui.Controls.Layouts.PropertyEditorPropertyDescriptionChangedEventHandler
     public void EditorChangeReplayTransitionInDomain(object sender, PropertyEditorPropertyDescriptionChangedEventArgs args)
     {
         // The editor has already written the new value onto the chart; replaying is what makes the
@@ -64,21 +79,12 @@ public sealed partial class Sample : UserControl, INotifyPropertyChanged
         chart.ReplayTransitionIn();
     }
 
+    //Maui: Infragistics.Maui.Controls.Layouts.PropertyEditorPropertyDescriptionButtonClickEventHandler
     public void EditorButtonReplayTransitionInDomain(object sender, PropertyEditorPropertyDescriptionButtonClickEventArgs args)
     {
         var chart = this.chart;
         chart.ReplayTransitionIn();
 
-    }
-
-    public event PropertyChangedEventHandler PropertyChanged;
-    private void OnPropertyChanged(string propertyName)
-    {
-        PropertyChangedEventHandler handler = PropertyChanged;
-        if (handler != null)
-        {
-            handler(this, new PropertyChangedEventArgs(propertyName));
-        }
     }
 }
 

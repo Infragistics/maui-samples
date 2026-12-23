@@ -1,25 +1,39 @@
-using Microsoft.UI.Xaml;
-using Microsoft.UI.Xaml.Controls;
 using System.ComponentModel;
+using Infragistics.Maui;
+// The Infragistics brushes and collections the components take, which MAUI's controls namespace also
+// names: a sample whose items import that namespace (for a DataTemplate, a Label) means these.
+using Brush = Infragistics.Maui.Brush;
+using SolidColorBrush = Infragistics.Maui.SolidColorBrush;
+using LinearGradientBrush = Infragistics.Maui.LinearGradientBrush;
+using GradientStop = Infragistics.Maui.GradientStop;
+using GradientStopCollection = Infragistics.Maui.GradientStopCollection;
+using DoubleCollection = Infragistics.Maui.DoubleCollection;
 
-using Infragistics.Controls;
-using Infragistics.Controls.Charts;
+using Infragistics.Maui.Controls;
+using Infragistics.Maui.Controls.Charts;
 using System.Collections;
 using System.Threading;
 
 namespace Sample;
 
-public sealed partial class Sample : UserControl, INotifyPropertyChanged
+public partial class Sample : Microsoft.Maui.Controls.ContentView
 {
+
+    // The sample's templates: MAUI's library templates are DataTemplates built in code.
 
     public Sample()
     {
 
         this.InitializeComponent();
 
-        DataContext = this;
+        BindingContext = this;
 
         this.Loaded += (s, e) => {
+            chart.Legend = this.legend;
+            yAxis.ItemsSource = this.EnergyRenewableConsumption;
+            stacked100BarSeries.ItemsSource = this.EnergyRenewableConsumption;
+            stacked100BarSeries.XAxis = this.xAxis;
+            stacked100BarSeries.YAxis = this.yAxis;
 
             this.SelectionMatcherOnViewInit();
         };
@@ -38,26 +52,26 @@ public sealed partial class Sample : UserControl, INotifyPropertyChanged
         }
     }
 
-    private Timer _timer;
-
+    //Maui: System.Action
     public void SelectionMatcherOnViewInit()
     {
-    	// The timer fires on a pool thread; the chart can only be touched from the UI thread.
-    	var dispatcher = Microsoft.UI.Dispatching.DispatcherQueue.GetForCurrentThread();
-    	_timer = new Timer((state) =>
-    	{
-    		dispatcher.TryEnqueue(() => AddSelection());
-    		_timer.Dispose();
-    	}, null, 100, Timeout.Infinite);
+    	AddSelection();
     }
 
     private void AddSelection()
     {
-    	var chart = this.chart;
-    	// Shared by the category chart and data chart samples; only the category chart has ItemsSource.
-    	var data = (IList)((object)chart is XamCategoryChart categoryChart
-    		? categoryChart.ItemsSource
-    		: ((XamDataChart)(object)chart).Series[0].ItemsSource);
+    	// Shared by the category chart and data chart samples, which bind the same data.
+    	var content = ((object)this.chart);
+    	var data = this.EnergyRenewableConsumption;
+    	ChartSelectedItemCollection selectedItems;
+    	if (content is XamCategoryChart categoryChart)
+    	{
+    		selectedItems = categoryChart.SelectedSeriesItems;
+    	}
+    	else
+    	{
+    		selectedItems = ((XamDataChart)content).SelectedSeriesItems;
+    	}
 
     	ChartSelection selection = new ChartSelection();
     	selection.Item = data[1];
@@ -66,28 +80,17 @@ public sealed partial class Sample : UserControl, INotifyPropertyChanged
     	matcher.MemberPathType = "ValueMemberPath";
     	selection.Matcher = matcher;
 
-    	chart.SelectedSeriesItems.Add(selection);
+    	selectedItems.Add(selection);
 
     	SeriesMatcher matcher2 = new SeriesMatcher();
     	ChartSelection selection2 = new ChartSelection();
-    	selection2 = new ChartSelection();
-    	selection2.Item = data[1];
+    	selection2.Item = data[2];
     	matcher2.MemberPath = "Wind";
     	matcher2.MemberPathType = "ValueMemberPath";
 
     	selection2.Matcher = matcher2;
 
-    	chart.SelectedSeriesItems.Add(selection2);
-    }
-
-    public event PropertyChangedEventHandler PropertyChanged;
-    private void OnPropertyChanged(string propertyName)
-    {
-        PropertyChangedEventHandler handler = PropertyChanged;
-        if (handler != null)
-        {
-            handler(this, new PropertyChangedEventArgs(propertyName));
-        }
+    	selectedItems.Add(selection2);
     }
 }
 

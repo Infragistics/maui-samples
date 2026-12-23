@@ -1,25 +1,43 @@
-using Microsoft.UI.Xaml;
-using Microsoft.UI.Xaml.Controls;
 using System.ComponentModel;
+using Infragistics.Maui;
+// The Infragistics brushes and collections the components take, which MAUI's controls namespace also
+// names: a sample whose items import that namespace (for a DataTemplate, a Label) means these.
+using Brush = Infragistics.Maui.Brush;
+using SolidColorBrush = Infragistics.Maui.SolidColorBrush;
+using LinearGradientBrush = Infragistics.Maui.LinearGradientBrush;
+using GradientStop = Infragistics.Maui.GradientStop;
+using GradientStopCollection = Infragistics.Maui.GradientStopCollection;
+using DoubleCollection = Infragistics.Maui.DoubleCollection;
 
 using Infragistics.Portable.Description;
-using Infragistics.Controls.Description;
-using Infragistics.Controls.Layouts;
-using Infragistics.Controls.Charts;
+using Infragistics.Maui.Controls;
+using Infragistics.Maui.Controls.Layouts;
+using Infragistics.Maui.Controls.Charts;
 
 namespace Sample;
 
-public sealed partial class Sample : UserControl, INotifyPropertyChanged
+public partial class Sample : Microsoft.Maui.Controls.ContentView
 {
+
+    // The sample's templates: MAUI's library templates are DataTemplates built in code.
 
     public Sample()
     {
 
         this.InitializeComponent();
 
-        DataContext = this;
+        BindingContext = this;
 
         this.Loaded += (s, e) => {
+            propertyEditorPanel1.ComponentRenderer = this.Renderer;
+            propertyEditorPanel1.Target = this.chart;
+            xAxis.ItemsSource = this.CompanyIncomeData;
+            WaterfallSeries1.XAxis = this.xAxis;
+            WaterfallSeries1.YAxis = this.yAxis;
+            WaterfallSeries1.ItemsSource = this.CompanyIncomeData;
+            WaterfallSeries2.XAxis = this.xAxis;
+            WaterfallSeries2.YAxis = this.yAxis;
+            WaterfallSeries2.ItemsSource = this.CompanyIncomeData;
 
         };
     }
@@ -44,7 +62,7 @@ public sealed partial class Sample : UserControl, INotifyPropertyChanged
         {
             if (this._componentRenderer == null)
             {
-                this._componentRenderer = ComponentRendererHelper.CreateRenderer();
+                this._componentRenderer = Infragistics.Maui.Controls.Description.ComponentRendererHelper.CreateRenderer();
                 var context = this._componentRenderer.Context;
                 PropertyEditorPanelDescriptionModule.Register(context);
                 DataChartCoreDescriptionModule.Register(context);
@@ -54,22 +72,13 @@ public sealed partial class Sample : UserControl, INotifyPropertyChanged
         }
     }
 
+    //Maui: Infragistics.Maui.Controls.Layouts.PropertyEditorPropertyDescriptionButtonClickEventHandler
     public void EditorButtonReplayTransitionIn(object sender, PropertyEditorPropertyDescriptionButtonClickEventArgs args)
     {
         var series = this.chart.Series;
         for (var i = 0; i < series.Count; i++)
         {
             series[i].ReplayTransitionIn();
-        }
-    }
-
-    public event PropertyChangedEventHandler PropertyChanged;
-    private void OnPropertyChanged(string propertyName)
-    {
-        PropertyChangedEventHandler handler = PropertyChanged;
-        if (handler != null)
-        {
-            handler(this, new PropertyChangedEventArgs(propertyName));
         }
     }
 }

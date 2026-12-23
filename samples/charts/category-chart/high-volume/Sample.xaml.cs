@@ -1,29 +1,40 @@
-using Microsoft.UI.Xaml;
-using Microsoft.UI.Xaml.Controls;
 using System.ComponentModel;
+using Infragistics.Maui;
+// The Infragistics brushes and collections the components take, which MAUI's controls namespace also
+// names: a sample whose items import that namespace (for a DataTemplate, a Label) means these.
+using Brush = Infragistics.Maui.Brush;
+using SolidColorBrush = Infragistics.Maui.SolidColorBrush;
+using LinearGradientBrush = Infragistics.Maui.LinearGradientBrush;
+using GradientStop = Infragistics.Maui.GradientStop;
+using GradientStopCollection = Infragistics.Maui.GradientStopCollection;
+using DoubleCollection = Infragistics.Maui.DoubleCollection;
 
 using Infragistics.Portable.Description;
-using Infragistics.Controls.Charts;
-using Infragistics.Controls.Description;
-using Infragistics.Controls.Layouts;
+using Infragistics.Maui.Controls.Charts;
+using Infragistics.Maui.Controls.Layouts;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
 
 namespace Sample;
 
-public sealed partial class Sample : UserControl, INotifyPropertyChanged
+public partial class Sample : Microsoft.Maui.Controls.ContentView
 {
     public MarkerTypeCollection markerTypes1 { get; } = new MarkerTypeCollection { MarkerType.None };
+
+    // The sample's templates: MAUI's library templates are DataTemplates built in code.
 
     public Sample()
     {
 
         this.InitializeComponent();
 
-        DataContext = this;
+        BindingContext = this;
 
         this.Loaded += (s, e) => {
+            propertyEditorPanel1.ComponentRenderer = this.Renderer;
+            propertyEditorPanel1.Target = this.chart;
+            chart.MarkerTypes = this.markerTypes1;
 
             this.CategoryChartHighVolumeOnViewInit();
         };
@@ -36,7 +47,7 @@ public sealed partial class Sample : UserControl, INotifyPropertyChanged
         {
             if (this._componentRenderer == null)
             {
-                this._componentRenderer = ComponentRendererHelper.CreateRenderer();
+                this._componentRenderer = Infragistics.Maui.Controls.Description.ComponentRendererHelper.CreateRenderer();
                 var context = this._componentRenderer.Context;
                 PropertyEditorPanelDescriptionModule.Register(context);
                 CategoryChartDescriptionModule.Register(context);
@@ -45,31 +56,24 @@ public sealed partial class Sample : UserControl, INotifyPropertyChanged
         }
     }
 
+    //Maui: System.Action
     public void CategoryChartHighVolumeOnViewInit()
     {
         var chart = this.chart;
         chart.ItemsSource = CategoryChartVolumeData.Generate(CategoryChartVolumeData.Count);
     }
 
+    //Maui: Infragistics.Maui.Controls.Layouts.PropertyEditorPropertyDescriptionChangedEventHandler
     public void EditorChangeHighVolumeDataPoints(object sender, PropertyEditorPropertyDescriptionChangedEventArgs args)
     {
         CategoryChartVolumeData.Count = System.Convert.ToInt32(args.NewValue);
     }
 
+    //Maui: Infragistics.Maui.Controls.Layouts.PropertyEditorPropertyDescriptionButtonClickEventHandler
     public void EditorButtonGenerateHighVolumeData(object sender, PropertyEditorPropertyDescriptionButtonClickEventArgs args)
     {
         var chart = this.chart;
         chart.ItemsSource = CategoryChartVolumeData.Generate(CategoryChartVolumeData.Count);
-    }
-
-    public event PropertyChangedEventHandler PropertyChanged;
-    private void OnPropertyChanged(string propertyName)
-    {
-        PropertyChangedEventHandler handler = PropertyChanged;
-        if (handler != null)
-        {
-            handler(this, new PropertyChangedEventArgs(propertyName));
-        }
     }
 }
 
@@ -96,11 +100,14 @@ public static class CategoryChartVolumeData
     // that looks like a signal rather than noise, at any length.
     public static List<CategoryChartVolumeItem> Generate(int count, double startValue = 0)
     {
+        // Unseeded, except that the test hosts install a seeded randomness source, so that every run on
+        // every platform generates the same walk.
+        Func<double> nextDouble = random.NextDouble;
         var data = new List<CategoryChartVolumeItem>();
         var value = startValue;
         for (var i = 0; i <= count; i++)
         {
-            value += random.NextDouble() * 4.0 - 2.0;
+            value += nextDouble() * 4.0 - 2.0;
             var item = new CategoryChartVolumeItem();
             item.Label = ToShortString(i);
             item.Value = Math.Round(value);

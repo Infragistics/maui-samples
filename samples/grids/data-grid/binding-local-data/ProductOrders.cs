@@ -10,6 +10,7 @@
 
         public ProductOrders(int count)
         {
+            ProductOrdersGenerator.Reset();
             string[] names = {
                 "Intel CPU", "AMD CPU",
                 "Intel Motherboard", "AMD Motherboard", "NVIDIA Motherboard",
@@ -80,9 +81,17 @@
         static readonly string[] citiesJP = { "Tokyo", "Osaka", "Kyoto", "Yokohama" };
         static readonly string[] citiesGR = { "Berlin", "Bonn", "Cologne", "Munich", "Hamburg" };
 
-        public static Random Rand = new Random();
+        // What the data set being generated draws from; Reset starts each one.
+        public static Func<double> NextDouble = new Random().NextDouble;
+        public static DateTime Today = DateTime.Today;
 
-        public static double GetNumber(double min, double max) { return Math.Round(min + (Rand.NextDouble() * (max - min))); }
+        public static void Reset()
+        {
+            NextDouble = new Random().NextDouble;
+            Today = DateTime.Today;
+        }
+
+        public static double GetNumber(double min, double max) { return Math.Round(min + (NextDouble() * (max - min))); }
         public static int GetInteger(double min, double max) { return (int)GetNumber(min, max); }
 
         public static string GetItem(string[] array)
@@ -104,7 +113,7 @@
 
         public static DateTime GetDate()
         {
-            var year = DateTime.Now.Year;
+            var year = Today.Year;
             var month = GetNumber(10, 12);
             var day = GetNumber(20, 27);
             return new DateTime(year, (int)month, (int)day);

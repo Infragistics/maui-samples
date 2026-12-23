@@ -1,19 +1,17 @@
-using Microsoft.UI.Xaml;
+using Microsoft.Maui.Controls;
 
 namespace Sample;
 
 public partial class App : Application
 {
-    private Window _window;
-
     public App()
     {
+
         this.InitializeComponent();
     }
 
-    protected override void OnLaunched(LaunchActivatedEventArgs args)
+    protected override Window CreateWindow(IActivationState activationState)
     {
-        _window = new MainWindow();
-        _window.Activate();
+        return new Window(new MainPage()) { Title = "Sample" };
     }
 }

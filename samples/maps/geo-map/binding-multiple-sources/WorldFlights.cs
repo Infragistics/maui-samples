@@ -3,6 +3,8 @@
     using System.Collections.Generic;
     using System.Linq;
     using Infragistics.Core;
+    // MAUI's implicit usings bring in Microsoft.Maui.Graphics, which has a Point of its own.
+    using Point = Infragistics.Core.Point;
 
     public class GeoLocation
     {
@@ -829,7 +831,7 @@
             return location.Lat;
         }
 
-        public static Rect GetBounds(List<GeoLocation> locations)
+        public static Infragistics.Maui.Rect GetBounds(List<GeoLocation> locations)
         {
             double minLat = 90;
             double maxLat = -90;
@@ -854,7 +856,7 @@
                 }
             }
 
-            Rect geoBounds = new Rect(minLon, minLat, Math.Abs(maxLon - minLon), Math.Abs(maxLat - minLat));
+            Infragistics.Maui.Rect geoBounds = new Infragistics.Maui.Rect(minLon, minLat, Math.Abs(maxLon - minLon), Math.Abs(maxLat - minLat));
             return geoBounds;
         }
 

@@ -1,170 +1,119 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <OutputType>WinExe</OutputType>
-    <TargetFramework>net9.0-windows10.0.19041.0</TargetFramework>
-    <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
+    <TargetFrameworks>net11.0-android</TargetFrameworks>
+    <TargetFrameworks Condition="!$([MSBuild]::IsOSPlatform('linux'))">$(TargetFrameworks);net11.0-ios;net11.0-maccatalyst</TargetFrameworks>
+    <TargetFrameworks Condition="$([MSBuild]::IsOSPlatform('windows'))">$(TargetFrameworks);net11.0-windows10.0.19041.0</TargetFrameworks>
+    <OutputType>Exe</OutputType>
     <RootNamespace>Sample</RootNamespace>
     <AssemblyName>main-template</AssemblyName>
-    <ApplicationManifest>app.manifest</ApplicationManifest>
-    <Platforms>x86;x64;ARM64</Platforms>
-    <RuntimeIdentifiers>win-x86;win-x64;win-arm64</RuntimeIdentifiers>
+    <UseMaui>true</UseMaui>
+    <SingleProject>true</SingleProject>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>disable</Nullable>
-    <UseWinUI>true</UseWinUI>
-    <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
-    <WindowsPackageType>None</WindowsPackageType>
-    <WinUISDKReferences>true</WinUISDKReferences>
     <LangVersion>latest</LangVersion>
-    <!-- Sources and pages are listed explicitly below, including generated library files. -->
+    <ApplicationTitle>Sample</ApplicationTitle>
+    <ApplicationId>com.infragistics.samples.maui</ApplicationId>
+    <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
+    <ApplicationVersion>1</ApplicationVersion>
+    <WindowsPackageType>None</WindowsPackageType>
+    <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">15.0</SupportedOSPlatformVersion>
+    <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'maccatalyst'">17.0</SupportedOSPlatformVersion>
+    <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">24.0</SupportedOSPlatformVersion>
+    <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.17763.0</SupportedOSPlatformVersion>
+    <TargetPlatformMinVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.17763.0</TargetPlatformMinVersion>
+    <!-- Sources are listed explicitly below, including generated library files; the XAML pages,
+         resources and platform files are found by MAUI's own conventions. -->
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
-    <EnableDefaultPageItems>false</EnableDefaultPageItems>
-    <EnableDefaultApplicationDefinition>false</EnableDefaultApplicationDefinition>
+    <!-- The Infragistics packages this sample is built against. -->
+    <InfragisticsMauiVersion Condition="'$(InfragisticsMauiVersion)' == ''">26.1.1000-alpha.25</InfragisticsMauiVersion>
   </PropertyGroup>
 
+  <!-- The implicit usings, less Microsoft.Maui.Controls: the samples' code is written against the
+       Infragistics MAUI brushes (Infragistics.Maui.SolidColorBrush and the rest), as the library
+       items it carries are, and MAUI's controls namespace has types of those names too. The files
+       that use MAUI's controls import it themselves. -->
   <ItemGroup>
-    <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.26100.7705" />
-    <PackageReference Include="Microsoft.WindowsAppSDK" Version="1.8.260209005" />
-    <PackageReference Include="SkiaSharp" Version="3.119.2" />
-    <PackageReference Include="SkiaSharp.Views.WinUI" Version="3.119.2" />
-    <!-- Runtime dependency of Infragistics.WinUI.DataVisualization, at the version the product builds against. -->
-    <PackageReference Include="Microsoft.Graphics.Win2D" Version="1.3.2" />
+    <Using Remove="Microsoft.Maui.Controls" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <MauiIcon Include="Resources\AppIcon\appicon.svg" ForegroundFile="Resources\AppIcon\appiconfg.svg" Color="#512BD4" />
+    <MauiSplashScreen Include="Resources\Splash\splash.svg" Color="#512BD4" BaseSize="128,128" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Maui.Controls" Version="$(MauiVersion)" />
     <!-- Library data items parse JSON with it. -->
     <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
   </ItemGroup>
 
-  <!-- Infragistics references: the whole WinUI product, as the samples browser references it.
-       The XAML compiler loads every type a page names through these, and fails without a
-       diagnostic when a dependency (Core.Layouts, say) is missing. -->
-  <ItemGroup Condition="'$(InfragisticsWinUIBuild)' == ''">
-    <PackageReference Include="Infragistics.WinUI.Core.Trial" Version="26.2.1000-beta.3" />
-    <PackageReference Include="Infragistics.WinUI.Charts.Trial" Version="26.2.1000-beta.3" />
-    <PackageReference Include="Infragistics.WinUI.DataVisualization.Trial" Version="26.2.1000-beta.3" />
-    <PackageReference Include="Infragistics.WinUI.DataGrid.Trial" Version="26.2.1000-beta.3" />
-    <PackageReference Include="Infragistics.WinUI.Layouts.Trial" Version="26.2.1000-beta.3" />
-    <PackageReference Include="Infragistics.WinUI.Inputs.Trial" Version="26.2.1000-beta.3" />
-    <PackageReference Include="Infragistics.WinUI.Gauges.Trial" Version="26.2.1000-beta.3" />
-    <PackageReference Include="Infragistics.WinUI.Dashboards.Trial" Version="26.2.1000-beta.3" />
-    <PackageReference Include="Infragistics.WinUI.TreeMap.Trial" Version="26.2.1000-beta.3" />
-    <PackageReference Include="Infragistics.WinUI.Sparkline.Trial" Version="26.2.1000-beta.3" />
-    <PackageReference Include="Infragistics.WinUI.Maps.Trial" Version="26.2.1000-beta.3" />
-    <PackageReference Include="Infragistics.WinUI.SkiaSharp.Trial" Version="26.2.1000-beta.3" />
+  <!-- Infragistics references: the whole MAUI product, as the samples browser references it. -->
+  <ItemGroup Condition="'$(InfragisticsMauiSource)' == ''">
+    <PackageReference Include="Infragistics.Maui.DataVisualization.Trial" Version="$(InfragisticsMauiVersion)" />
+    <PackageReference Include="Infragistics.Maui.Charts.Trial" Version="$(InfragisticsMauiVersion)" />
+    <PackageReference Include="Infragistics.Maui.DataGrid.Trial" Version="$(InfragisticsMauiVersion)" />
+    <PackageReference Include="Infragistics.Maui.Layouts.Trial" Version="$(InfragisticsMauiVersion)" />
+    <PackageReference Include="Infragistics.Maui.Inputs.Trial" Version="$(InfragisticsMauiVersion)" />
+    <PackageReference Include="Infragistics.Maui.Gauges.Trial" Version="$(InfragisticsMauiVersion)" />
+    <PackageReference Include="Infragistics.Maui.Dashboards.Trial" Version="$(InfragisticsMauiVersion)" />
+    <PackageReference Include="Infragistics.Maui.TreeMap.Trial" Version="$(InfragisticsMauiVersion)" />
+    <PackageReference Include="Infragistics.Maui.Sparkline.Trial" Version="$(InfragisticsMauiVersion)" />
+    <PackageReference Include="Infragistics.Maui.Maps.Trial" Version="$(InfragisticsMauiVersion)" />
+    <PackageReference Include="Infragistics.Maui.ZoomSlider.Trial" Version="$(InfragisticsMauiVersion)" />
   </ItemGroup>
 
-  <!-- Or a dev-tools Build output, when $(InfragisticsWinUIBuild) names one
-       (e.g. /p:InfragisticsWinUIBuild=c:\work\dev-tools\XPlatform\Main\Source\Build\WinUI). -->
-  <ItemGroup Condition="'$(InfragisticsWinUIBuild)' != ''">
-    <Reference Include="Infragistics.Core.Charts">
-      <HintPath>$(InfragisticsWinUIBuild)\Infragistics.Core.Charts.dll</HintPath>
-    </Reference>
-    <Reference Include="Infragistics.Core.Dashboards">
-      <HintPath>$(InfragisticsWinUIBuild)\Infragistics.Core.Dashboards.dll</HintPath>
-    </Reference>
-    <Reference Include="Infragistics.Core.DataGrid">
-      <HintPath>$(InfragisticsWinUIBuild)\Infragistics.Core.DataGrid.dll</HintPath>
-    </Reference>
-    <Reference Include="Infragistics.Core.DataVisualization.SkiaSharp">
-      <HintPath>$(InfragisticsWinUIBuild)\Infragistics.Core.DataVisualization.SkiaSharp.dll</HintPath>
-    </Reference>
-    <Reference Include="Infragistics.Core.DataVisualization">
-      <HintPath>$(InfragisticsWinUIBuild)\Infragistics.Core.DataVisualization.dll</HintPath>
-    </Reference>
-    <Reference Include="Infragistics.Core.Gauges">
-      <HintPath>$(InfragisticsWinUIBuild)\Infragistics.Core.Gauges.dll</HintPath>
-    </Reference>
-    <Reference Include="Infragistics.Core.Inputs">
-      <HintPath>$(InfragisticsWinUIBuild)\Infragistics.Core.Inputs.dll</HintPath>
-    </Reference>
-    <Reference Include="Infragistics.Core.Layouts">
-      <HintPath>$(InfragisticsWinUIBuild)\Infragistics.Core.Layouts.dll</HintPath>
-    </Reference>
-    <Reference Include="Infragistics.Core.Maps">
-      <HintPath>$(InfragisticsWinUIBuild)\Infragistics.Core.Maps.dll</HintPath>
-    </Reference>
-    <Reference Include="Infragistics.Core.Platform.WinUI">
-      <HintPath>$(InfragisticsWinUIBuild)\Infragistics.Core.Platform.WinUI.dll</HintPath>
-    </Reference>
-    <Reference Include="Infragistics.Core.Platform">
-      <HintPath>$(InfragisticsWinUIBuild)\Infragistics.Core.Platform.dll</HintPath>
-    </Reference>
-    <Reference Include="Infragistics.Core.Sparkline">
-      <HintPath>$(InfragisticsWinUIBuild)\Infragistics.Core.Sparkline.dll</HintPath>
-    </Reference>
-    <Reference Include="Infragistics.Core.TreeMap">
-      <HintPath>$(InfragisticsWinUIBuild)\Infragistics.Core.TreeMap.dll</HintPath>
-    </Reference>
-    <Reference Include="Infragistics.Core">
-      <HintPath>$(InfragisticsWinUIBuild)\Infragistics.Core.dll</HintPath>
-    </Reference>
-    <Reference Include="Infragistics.DataVisualization.SkiaSharp.WinUI">
-      <HintPath>$(InfragisticsWinUIBuild)\Infragistics.DataVisualization.SkiaSharp.WinUI.dll</HintPath>
-    </Reference>
-    <Reference Include="Infragistics.WinUI.Charts">
-      <HintPath>$(InfragisticsWinUIBuild)\Infragistics.WinUI.Charts.dll</HintPath>
-    </Reference>
-    <Reference Include="Infragistics.WinUI.Dashboards">
-      <HintPath>$(InfragisticsWinUIBuild)\Infragistics.WinUI.Dashboards.dll</HintPath>
-    </Reference>
-    <Reference Include="Infragistics.WinUI.DataGrid">
-      <HintPath>$(InfragisticsWinUIBuild)\Infragistics.WinUI.DataGrid.dll</HintPath>
-    </Reference>
-    <Reference Include="Infragistics.WinUI.DataVisualization">
-      <HintPath>$(InfragisticsWinUIBuild)\Infragistics.WinUI.DataVisualization.dll</HintPath>
-    </Reference>
-    <Reference Include="Infragistics.WinUI.Gauges">
-      <HintPath>$(InfragisticsWinUIBuild)\Infragistics.WinUI.Gauges.dll</HintPath>
-    </Reference>
-    <Reference Include="Infragistics.WinUI.Inputs">
-      <HintPath>$(InfragisticsWinUIBuild)\Infragistics.WinUI.Inputs.dll</HintPath>
-    </Reference>
-    <Reference Include="Infragistics.WinUI.Layouts">
-      <HintPath>$(InfragisticsWinUIBuild)\Infragistics.WinUI.Layouts.dll</HintPath>
-    </Reference>
-    <Reference Include="Infragistics.WinUI.Maps">
-      <HintPath>$(InfragisticsWinUIBuild)\Infragistics.WinUI.Maps.dll</HintPath>
-    </Reference>
-    <Reference Include="Infragistics.WinUI.Sparkline">
-      <HintPath>$(InfragisticsWinUIBuild)\Infragistics.WinUI.Sparkline.dll</HintPath>
-    </Reference>
-    <Reference Include="Infragistics.WinUI.TreeMap">
-      <HintPath>$(InfragisticsWinUIBuild)\Infragistics.WinUI.TreeMap.dll</HintPath>
-    </Reference>
+  <!-- Or the MAUI projects of a dev-tools working tree, when $(InfragisticsMauiSource) names its
+       Source folder (e.g. /p:InfragisticsMauiSource=c:\work\dev-tools\XPlatform\Main\Source). -->
+  <ItemGroup Condition="'$(InfragisticsMauiSource)' != ''">
+    <ProjectReference Include="$(InfragisticsMauiSource)\DataVisualization.Maui\DV.Shared.Maui.csproj" />
+    <ProjectReference Include="$(InfragisticsMauiSource)\DataChart.Maui\DataChart.Maui.csproj" />
+    <ProjectReference Include="$(InfragisticsMauiSource)\Grid.Maui\Grid.Maui.csproj" />
+    <ProjectReference Include="$(InfragisticsMauiSource)\Layouts.Maui\Layouts.Maui.csproj" />
+    <ProjectReference Include="$(InfragisticsMauiSource)\Inputs.Maui\Inputs.Maui.csproj" />
+    <ProjectReference Include="$(InfragisticsMauiSource)\Gauges.Maui\Gauges.Maui.csproj" />
+    <ProjectReference Include="$(InfragisticsMauiSource)\Dashboards.Maui\Dashboards.Maui.csproj" />
+    <ProjectReference Include="$(InfragisticsMauiSource)\TreeMap.Maui\TreeMap.Maui.csproj" />
+    <ProjectReference Include="$(InfragisticsMauiSource)\Sparkline.Maui\Sparkline.Maui.csproj" />
+    <ProjectReference Include="$(InfragisticsMauiSource)\GeographicMap.Maui\GeographicMap.Maui.csproj" />
+    <ProjectReference Include="$(InfragisticsMauiSource)\Zoomslider.Maui\Zoomslider.Maui.csproj" />
   </ItemGroup>
+  <!-- The MAUI projects' Windows head references the WinUI projects, which need their own target
+       framework kept on the references the MSIX tooling follows (see that file). -->
+  <Import Project="$(InfragisticsMauiSource)\Maui\Infragistics.Maui.WinUIReferences.targets" Condition="'$(InfragisticsMauiSource)' != ''" />
 
   <ItemGroup>
-    <ApplicationDefinition Include="App.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </ApplicationDefinition>
-    <Page Include="MainWindow.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
-    <Page Include="Sample.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
     <Compile Include="App.xaml.cs">
       <DependentUpon>App.xaml</DependentUpon>
-      <SubType>Code</SubType>
     </Compile>
-    <Compile Include="MainWindow.xaml.cs">
-      <DependentUpon>MainWindow.xaml</DependentUpon>
-      <SubType>Code</SubType>
+    <Compile Include="MainPage.xaml.cs">
+      <DependentUpon>MainPage.xaml</DependentUpon>
     </Compile>
     <Compile Include="Sample.xaml.cs">
       <DependentUpon>Sample.xaml</DependentUpon>
-      <SubType>Code</SubType>
     </Compile>
-    <Compile Include="SampleViewModel.cs">
-      <SubType>Code</SubType>
-    </Compile>
+    <Compile Include="MauiProgram.cs" />
+    <Compile Include="SampleViewModel.cs" />
     <Compile Include="CountryDemographicEurope.cs">
         <SubType>Code</SubType>
     </Compile>
     <Compile Include="CountryDemographicAfrican.cs">
         <SubType>Code</SubType>
     </Compile>
+  </ItemGroup>
+
+  <!-- Each head's own sources, which EnableDefaultCompileItems would otherwise pick by folder. -->
+  <ItemGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">
+    <Compile Include="Platforms\Android\**\*.cs" />
+  </ItemGroup>
+  <ItemGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">
+    <Compile Include="Platforms\iOS\**\*.cs" />
+  </ItemGroup>
+  <ItemGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'maccatalyst'">
+    <Compile Include="Platforms\MacCatalyst\**\*.cs" />
+  </ItemGroup>
+  <ItemGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">
+    <Compile Include="Platforms\Windows\**\*.cs" />
   </ItemGroup>
 
 </Project>

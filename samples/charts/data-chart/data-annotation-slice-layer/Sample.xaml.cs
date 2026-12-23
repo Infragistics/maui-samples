@@ -1,23 +1,44 @@
-using Microsoft.UI.Xaml;
-using Microsoft.UI.Xaml.Controls;
 using System.ComponentModel;
+using Infragistics.Maui;
+// The Infragistics brushes and collections the components take, which MAUI's controls namespace also
+// names: a sample whose items import that namespace (for a DataTemplate, a Label) means these.
+using Brush = Infragistics.Maui.Brush;
+using SolidColorBrush = Infragistics.Maui.SolidColorBrush;
+using LinearGradientBrush = Infragistics.Maui.LinearGradientBrush;
+using GradientStop = Infragistics.Maui.GradientStop;
+using GradientStopCollection = Infragistics.Maui.GradientStopCollection;
+using DoubleCollection = Infragistics.Maui.DoubleCollection;
 
-using Infragistics.Controls.Charts;
+using Infragistics.Maui.Controls.Charts;
 
 namespace Sample;
 
-public sealed partial class Sample : UserControl, INotifyPropertyChanged
+public partial class Sample : Microsoft.Maui.Controls.ContentView
 {
     public string[] includedColumns1 { get; } = new string[] { "High", "Low", "Open", "Close" };
+
+    // The sample's templates: MAUI's library templates are DataTemplates built in code.
 
     public Sample()
     {
 
         this.InitializeComponent();
 
-        DataContext = this;
+        BindingContext = this;
 
         this.Loaded += (s, e) => {
+            xAxisBottom.ItemsSource = this.StockTesla;
+            xAxisTop.ItemsSource = this.StockTesla;
+            series1.XAxis = this.xAxisTop;
+            series1.YAxis = this.yAxisLeft;
+            series1.ItemsSource = this.StockTesla;
+            Tooltip.IncludedColumns = this.includedColumns1;
+            SliceLayerStockSplit.ItemsSource = this.AnnotationSliceStockSplitData;
+            SliceLayerStockSplit.TargetAxis = this.xAxisBottom;
+            SliceLayerEarningsMissAnnotations.ItemsSource = this.AnnotationSliceEarningsMissData;
+            SliceLayerEarningsMissAnnotations.TargetAxis = this.xAxisBottom;
+            SliceLayerEarningsBeatAnnotations.ItemsSource = this.AnnotationSliceEarningsBeatData;
+            SliceLayerEarningsBeatAnnotations.TargetAxis = this.xAxisBottom;
 
         };
     }
@@ -74,14 +95,5 @@ public sealed partial class Sample : UserControl, INotifyPropertyChanged
         }
     }
 
-    public event PropertyChangedEventHandler PropertyChanged;
-    private void OnPropertyChanged(string propertyName)
-    {
-        PropertyChangedEventHandler handler = PropertyChanged;
-        if (handler != null)
-        {
-            handler(this, new PropertyChangedEventArgs(propertyName));
-        }
-    }
 }
 

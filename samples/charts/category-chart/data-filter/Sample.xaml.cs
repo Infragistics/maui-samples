@@ -1,28 +1,43 @@
-using Microsoft.UI.Xaml;
-using Microsoft.UI.Xaml.Controls;
 using System.ComponentModel;
+using Infragistics.Maui;
+// The Infragistics brushes and collections the components take, which MAUI's controls namespace also
+// names: a sample whose items import that namespace (for a DataTemplate, a Label) means these.
+using Brush = Infragistics.Maui.Brush;
+using SolidColorBrush = Infragistics.Maui.SolidColorBrush;
+using LinearGradientBrush = Infragistics.Maui.LinearGradientBrush;
+using GradientStop = Infragistics.Maui.GradientStop;
+using GradientStopCollection = Infragistics.Maui.GradientStopCollection;
+using DoubleCollection = Infragistics.Maui.DoubleCollection;
 
 using Infragistics.Portable.Description;
-using Infragistics.Controls.Layouts;
-using Infragistics.Controls.Description;
-using Infragistics.Controls.Charts;
+using Infragistics.Maui.Controls.Layouts;
+using Infragistics.Maui.Controls;
+using Infragistics.Maui.Controls.Charts;
 using System;
 
 namespace Sample;
 
-public sealed partial class Sample : UserControl, INotifyPropertyChanged
+public partial class Sample : Microsoft.Maui.Controls.ContentView
 {
     public string[] dropDownNames1 { get; } = new string[] { "1950", "1960", "1970", "1980", "1990", "2000", "2010", "2020" };
     public string[] dropDownValues1 { get; } = new string[] { "1950", "1960", "1970", "1980", "1990", "2000", "2010", "2020" };
+
+    // The sample's templates: MAUI's library templates are DataTemplates built in code.
 
     public Sample()
     {
 
         this.InitializeComponent();
 
-        DataContext = this;
+        BindingContext = this;
 
         this.Loaded += (s, e) => {
+            editor.ComponentRenderer = this.Renderer;
+            editor.Target = this.chart;
+            InitialFilter.DropDownNames = this.dropDownNames1;
+            InitialFilter.DropDownValues = this.dropDownValues1;
+            chart.ItemsSource = this.ContinentsBirthRate;
+            chart.Legend = this.legend;
 
         };
     }
@@ -47,7 +62,7 @@ public sealed partial class Sample : UserControl, INotifyPropertyChanged
         {
             if (this._componentRenderer == null)
             {
-                this._componentRenderer = ComponentRendererHelper.CreateRenderer();
+                this._componentRenderer = Infragistics.Maui.Controls.Description.ComponentRendererHelper.CreateRenderer();
                 var context = this._componentRenderer.Context;
                 PropertyEditorPanelDescriptionModule.Register(context);
                 LegendDescriptionModule.Register(context);
@@ -57,21 +72,12 @@ public sealed partial class Sample : UserControl, INotifyPropertyChanged
         }
     }
 
+    //Maui: Infragistics.Maui.Controls.Layouts.PropertyEditorPropertyDescriptionChangedEventHandler
     public void EditorChangeDataFilter(object sender, PropertyEditorPropertyDescriptionChangedEventArgs args)
     {
         var chart = this.chart;
         var filter = args.NewValue.ToString();
         chart.InitialFilter = "(contains(Year," + "'" + filter + "'" + "))";
-    }
-
-    public event PropertyChangedEventHandler PropertyChanged;
-    private void OnPropertyChanged(string propertyName)
-    {
-        PropertyChangedEventHandler handler = PropertyChanged;
-        if (handler != null)
-        {
-            handler(this, new PropertyChangedEventArgs(propertyName));
-        }
     }
 }
 

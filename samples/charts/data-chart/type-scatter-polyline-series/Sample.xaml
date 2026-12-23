@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView
+    x:Class="Sample.Sample"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:Sample"
+    xmlns:ig="http://schemas.infragistics.com/maui"
+    xmlns:igCharts="http://schemas.infragistics.com/maui/charts"
+    >
+    <Grid>
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+        <RowDefinition />
+        <RowDefinition Height="Auto" />
+      </Grid.RowDefinitions>
+      <VerticalStackLayout>
+      </VerticalStackLayout>
+      <Grid Grid.Row="1">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <Grid Grid.Column="1" x:Name="ContentRoot">
+          <igCharts:XamDataChart
+          x:Name="chart"
+          IsHorizontalZoomEnabled="true"
+          IsVerticalZoomEnabled="true">
+              <igCharts:XamDataChart.Axes>
+                  <igCharts:NumericXAxis
+                  x:Name="xAxis"
+                  MinimumValue="-1000"
+                  MaximumValue="1000"
+                  Interval="200">
+                  </igCharts:NumericXAxis>
+                  <igCharts:NumericYAxis
+                  x:Name="yAxis"
+                  MinimumValue="-600"
+                  MaximumValue="600"
+                  Interval="200">
+                  </igCharts:NumericYAxis>
+              </igCharts:XamDataChart.Axes>
+              <igCharts:XamDataChart.Series>
+                  <igCharts:ScatterPolylineSeries
+                  x:Name="airplaneShapeSeries"
+                  ShapeMemberPath="Points"
+                  Title="Airplane Shape"
+                  Thickness="1"
+                  Brush="black"
+                  Outline="black">
+                  </igCharts:ScatterPolylineSeries>
+                  <igCharts:ScatterPolylineSeries
+                  x:Name="airplaneSeatSeries"
+                  ShapeMemberPath="Points"
+                  Title="Airplane Seats"
+                  ShowDefaultTooltip="false"
+                  AssigningShapeStyle="AirplaneSeatStrokeStyling">
+                  </igCharts:ScatterPolylineSeries>
+              </igCharts:XamDataChart.Series>
+          </igCharts:XamDataChart>
+        </Grid>
+      </Grid>
+    </Grid>
+</ContentView>

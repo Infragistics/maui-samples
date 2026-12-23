@@ -1,26 +1,39 @@
-using Microsoft.UI.Xaml;
-using Microsoft.UI.Xaml.Controls;
 using System.ComponentModel;
+using Infragistics.Maui;
+// The Infragistics brushes and collections the components take, which MAUI's controls namespace also
+// names: a sample whose items import that namespace (for a DataTemplate, a Label) means these.
+using Brush = Infragistics.Maui.Brush;
+using SolidColorBrush = Infragistics.Maui.SolidColorBrush;
+using LinearGradientBrush = Infragistics.Maui.LinearGradientBrush;
+using GradientStop = Infragistics.Maui.GradientStop;
+using GradientStopCollection = Infragistics.Maui.GradientStopCollection;
+using DoubleCollection = Infragistics.Maui.DoubleCollection;
 
-using Infragistics.Controls.Charts;
-using Infragistics.Controls;
-using Infragistics.Controls.Layouts;
+using Infragistics.Maui.Controls.Charts;
+using Infragistics.Maui.Controls;
+using Infragistics.Maui.Controls.Layouts;
 using Infragistics.Core.Controls;
 
 namespace Sample;
 
-public sealed partial class Sample : UserControl, INotifyPropertyChanged
+public partial class Sample : Microsoft.Maui.Controls.ContentView
 {
     public string[] includedProperties1 { get; } = new string[] { "Year", "Europe", "China", "America" };
+
+    // The sample's templates: MAUI's library templates are DataTemplates built in code.
 
     public Sample()
     {
 
         this.InitializeComponent();
 
-        DataContext = this;
+        BindingContext = this;
 
         this.Loaded += (s, e) => {
+            toolbar.Target = this.chart;
+            chart.ItemsSource = this.CountryRenewableElectricity;
+            chart.IncludedProperties = this.includedProperties1;
+            chart.Legend = this.legend;
 
             this.ToolbarCustomIconOnViewInit();
         };
@@ -39,6 +52,7 @@ public sealed partial class Sample : UserControl, INotifyPropertyChanged
         }
     }
 
+    //Maui: System.Action
     public void ToolbarCustomIconOnViewInit()
     {
     	string Icon =
@@ -52,16 +66,6 @@ public sealed partial class Sample : UserControl, INotifyPropertyChanged
 
     	toolbar.RegisterIconFromDataURL("CustomCollection2", "CustomIcon2", "https://www.svgrepo.com/show/678/calculator.svg");
 
-    }
-
-    public event PropertyChangedEventHandler PropertyChanged;
-    private void OnPropertyChanged(string propertyName)
-    {
-        PropertyChangedEventHandler handler = PropertyChanged;
-        if (handler != null)
-        {
-            handler(this, new PropertyChangedEventArgs(propertyName));
-        }
     }
 }
 

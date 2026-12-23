@@ -1,32 +1,47 @@
-using Microsoft.UI.Xaml;
-using Microsoft.UI.Xaml.Controls;
 using System.ComponentModel;
+using Infragistics.Maui;
+// The Infragistics brushes and collections the components take, which MAUI's controls namespace also
+// names: a sample whose items import that namespace (for a DataTemplate, a Label) means these.
+using Brush = Infragistics.Maui.Brush;
+using SolidColorBrush = Infragistics.Maui.SolidColorBrush;
+using LinearGradientBrush = Infragistics.Maui.LinearGradientBrush;
+using GradientStop = Infragistics.Maui.GradientStop;
+using GradientStopCollection = Infragistics.Maui.GradientStopCollection;
+using DoubleCollection = Infragistics.Maui.DoubleCollection;
 
 using Infragistics.Portable.Description;
-using Infragistics.Controls.Charts;
-using Infragistics.Controls.Description;
-using Infragistics.Controls.Layouts;
+using Infragistics.Maui.Controls.Charts;
+using Infragistics.Maui.Controls.Layouts;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
-using Microsoft.UI.Xaml;
+using Microsoft.Maui.Dispatching;
 
 namespace Sample;
 
-public sealed partial class Sample : UserControl, INotifyPropertyChanged
+public partial class Sample : Microsoft.Maui.Controls.ContentView
 {
     public MarkerTypeCollection markerTypes1 { get; } = new MarkerTypeCollection { MarkerType.None };
+
+    // The sample's templates: MAUI's library templates are DataTemplates built in code.
 
     public Sample()
     {
 
         this.InitializeComponent();
 
-        DataContext = this;
+        BindingContext = this;
 
         this.Loaded += (s, e) => {
+            propertyEditorPanel1.ComponentRenderer = this.Renderer;
+            propertyEditorPanel1.Target = this.chart;
+            chart.MarkerTypes = this.markerTypes1;
 
             this.CategoryChartHighFrequencyOnViewInit();
+        };
+        // What onViewInit started stops when the sample leaves the visual tree.
+        this.Unloaded += (s, e) => {
+            this.CategoryChartHighFrequencyOnViewDestroy();
         };
     }
 
@@ -37,7 +52,7 @@ public sealed partial class Sample : UserControl, INotifyPropertyChanged
         {
             if (this._componentRenderer == null)
             {
-                this._componentRenderer = ComponentRendererHelper.CreateRenderer();
+                this._componentRenderer = Infragistics.Maui.Controls.Description.ComponentRendererHelper.CreateRenderer();
                 var context = this._componentRenderer.Context;
                 PropertyEditorPanelDescriptionModule.Register(context);
                 CategoryChartDescriptionModule.Register(context);
@@ -46,41 +61,42 @@ public sealed partial class Sample : UserControl, INotifyPropertyChanged
         }
     }
 
+    //Maui: System.Action
     public void CategoryChartHighFrequencyOnViewInit()
     {
         CategoryChartFrequency.Generate(this.chart);
         CategoryChartFrequency.RestartTimer(this.chart);
     }
 
+    //Maui: System.Action
+    public void CategoryChartHighFrequencyOnViewDestroy()
+    {
+        CategoryChartFrequency.Stop();
+    }
+
+    //Maui: Infragistics.Maui.Controls.Layouts.PropertyEditorPropertyDescriptionButtonClickEventHandler
     public void EditorButtonToggleHighFrequency(object sender, PropertyEditorPropertyDescriptionButtonClickEventArgs args)
     {
         CategoryChartFrequency.Toggle();
     }
 
+    //Maui: Infragistics.Maui.Controls.Layouts.PropertyEditorPropertyDescriptionChangedEventHandler
     public void EditorChangeHighFrequencyRefresh(object sender, PropertyEditorPropertyDescriptionChangedEventArgs args)
     {
         CategoryChartFrequency.RefreshMilliseconds = System.Convert.ToInt32(args.NewValue);
         CategoryChartFrequency.RestartTimer(this.chart);
     }
 
+    //Maui: Infragistics.Maui.Controls.Layouts.PropertyEditorPropertyDescriptionChangedEventHandler
     public void EditorChangeHighFrequencyPoints(object sender, PropertyEditorPropertyDescriptionChangedEventArgs args)
     {
         CategoryChartFrequency.Points = System.Convert.ToInt32(args.NewValue);
     }
 
+    //Maui: Infragistics.Maui.Controls.Layouts.PropertyEditorPropertyDescriptionButtonClickEventHandler
     public void EditorButtonGenerateHighFrequencyData(object sender, PropertyEditorPropertyDescriptionButtonClickEventArgs args)
     {
         CategoryChartFrequency.Generate(this.chart);
-    }
-
-    public event PropertyChangedEventHandler PropertyChanged;
-    private void OnPropertyChanged(string propertyName)
-    {
-        PropertyChangedEventHandler handler = PropertyChanged;
-        if (handler != null)
-        {
-            handler(this, new PropertyChangedEventArgs(propertyName));
-        }
     }
 }
 
@@ -111,7 +127,8 @@ public static class CategoryChartFrequency
     private static XamCategoryChart chart;
     private static List<CategoryChartFrequencyItem> data = new List<CategoryChartFrequencyItem>();
     private static int index = 0;
-    private static DispatcherTimer timer;
+    // The dispatcher timer driving the ticks; null while none is scheduled.
+    private static IDispatcherTimer timer;
     private static Random random = new Random();
 
     public static void Generate(XamCategoryChart target)
@@ -143,7 +160,7 @@ public static class CategoryChartFrequency
         chart = target;
         // Leaving the sample stops the timer, so it does not keep ticking against a chart that is gone.
         chart.Unloaded += Chart_Unloaded;
-        timer = new DispatcherTimer();
+        timer = chart.Dispatcher.CreateTimer();
         timer.Interval = TimeSpan.FromMilliseconds(RefreshMilliseconds);
         timer.Tick += (s, e) => Tick();
         timer.Start();
@@ -162,11 +179,19 @@ public static class CategoryChartFrequency
         }
     }
 
-    private static void Chart_Unloaded(object sender, RoutedEventArgs e)
+    private static void Chart_Unloaded(object sender, EventArgs e)
     {
         StopTimer();
         Running = false;
         chart = null;
+    }
+
+    public static void Stop()
+    {
+        Running = false;
+        StopTimer();
+        chart = null;
+        data = new List<CategoryChartFrequencyItem>();
     }
 
     private static void Tick()

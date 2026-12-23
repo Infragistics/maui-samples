@@ -1,21 +1,20 @@
-<UserControl
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView
     x:Class="Sample.Sample"
-    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:local="using:Sample"
-    xmlns:ig="using:Infragistics.Controls"
-    xmlns:igDataGrids="using:Infragistics.Controls.Grids"
-    mc:Ignorable="d">
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:Sample"
+    xmlns:ig="http://schemas.infragistics.com/maui"
+    xmlns:igDataGrids="http://schemas.infragistics.com/maui/grids"
+    >
     <Grid>
       <Grid.RowDefinitions>
         <RowDefinition Height="Auto" />
         <RowDefinition />
         <RowDefinition Height="Auto" />
       </Grid.RowDefinitions>
-      <StackPanel>
-      </StackPanel>
+      <VerticalStackLayout>
+      </VerticalStackLayout>
       <Grid Grid.Row="1">
         <Grid.ColumnDefinitions>
           <ColumnDefinition Width="Auto" />
@@ -26,7 +25,6 @@
           <igDataGrids:XamDataGrid
           AutoGenerateColumns="false"
           x:Name="grid"
-          ItemsSource="{Binding EmployeesSalesData}"
           ActivationMode="Cell">
               <igDataGrids:XamDataGrid.Columns>
                   <igDataGrids:TextColumn
@@ -60,4 +58,4 @@
         </Grid>
       </Grid>
     </Grid>
-</UserControl>
+</ContentView>

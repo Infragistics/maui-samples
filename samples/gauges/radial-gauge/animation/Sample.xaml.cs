@@ -1,28 +1,35 @@
-using Microsoft.UI.Xaml;
-using Microsoft.UI.Xaml.Controls;
 using System.ComponentModel;
+using Infragistics.Maui;
+// The Infragistics brushes and collections the components take, which MAUI's controls namespace also
+// names: a sample whose items import that namespace (for a DataTemplate, a Label) means these.
+using Brush = Infragistics.Maui.Brush;
+using SolidColorBrush = Infragistics.Maui.SolidColorBrush;
+using LinearGradientBrush = Infragistics.Maui.LinearGradientBrush;
+using GradientStop = Infragistics.Maui.GradientStop;
+using GradientStopCollection = Infragistics.Maui.GradientStopCollection;
+using DoubleCollection = Infragistics.Maui.DoubleCollection;
 
 using Infragistics.Portable.Description;
-using Microsoft.UI.Xaml.Media;
-using Windows.UI;
-using Microsoft.UI;
-using Infragistics.Controls.Description;
-using Infragistics.Controls.Layouts;
-using Infragistics.Controls.Gauges;
+using Infragistics.Maui.Controls.Layouts;
+using Infragistics.Maui.Controls.Gauges;
 
 namespace Sample;
 
-public sealed partial class Sample : UserControl, INotifyPropertyChanged
+public partial class Sample : Microsoft.Maui.Controls.ContentView
 {
+
+    // The sample's templates: MAUI's library templates are DataTemplates built in code.
 
     public Sample()
     {
 
         this.InitializeComponent();
 
-        DataContext = this;
+        BindingContext = this;
 
         this.Loaded += (s, e) => {
+            PropertyEditor.ComponentRenderer = this.Renderer;
+            PropertyEditor.Target = this.gauge;
 
         };
     }
@@ -34,7 +41,7 @@ public sealed partial class Sample : UserControl, INotifyPropertyChanged
         {
             if (this._componentRenderer == null)
             {
-                this._componentRenderer = ComponentRendererHelper.CreateRenderer();
+                this._componentRenderer = Infragistics.Maui.Controls.Description.ComponentRendererHelper.CreateRenderer();
                 var context = this._componentRenderer.Context;
                 PropertyEditorPanelDescriptionModule.Register(context);
                 RadialGaugeDescriptionModule.Register(context);
@@ -43,6 +50,7 @@ public sealed partial class Sample : UserControl, INotifyPropertyChanged
         }
     }
 
+    //Maui: Infragistics.Maui.Controls.Layouts.PropertyEditorPropertyDescriptionButtonClickEventHandler
     public void RadialGaugeAnimateToGauge1(object sender, PropertyEditorPropertyDescriptionButtonClickEventArgs args)
     {
         var gauge = this.gauge;
@@ -66,8 +74,8 @@ public sealed partial class Sample : UserControl, INotifyPropertyChanged
         gauge.NeedleShape = RadialGaugeNeedleShape.Triangle;
         gauge.NeedlePivotShape = RadialGaugePivotShape.Circle;
         gauge.NeedlePivotWidthRatio = 0.1;
-        gauge.NeedleBrush = new SolidColorBrush(Color.FromArgb(0xFF, 0x79, 0x79, 0x7A));
-        gauge.NeedleOutline = new SolidColorBrush(Color.FromArgb(0xFF, 0x79, 0x79, 0x7A));
+        gauge.NeedleBrush = new SolidColorBrush(Color.FromRgba(0x79, 0x79, 0x7A, 0xFF));
+        gauge.NeedleOutline = new SolidColorBrush(Color.FromRgba(0x79, 0x79, 0x7A, 0xFF));
 
         gauge.TickBrush = new SolidColorBrush(Colors.Transparent);
         gauge.MinorTickBrush = new SolidColorBrush(Colors.Transparent);
@@ -77,10 +85,11 @@ public sealed partial class Sample : UserControl, INotifyPropertyChanged
         gauge.FontSize = 15;
 
         gauge.Ranges.Clear();
-        gauge.Ranges.Add(new RadialGaugeRange { StartValue = 0, EndValue = 5,  Brush = new SolidColorBrush(Color.FromArgb(0xFF, 0xA4, 0xBD, 0x29)), Outline = new SolidColorBrush(Color.FromArgb(0xFF, 0xA4, 0xBD, 0x29)), InnerStartExtent = 0.3, InnerEndExtent = 0.3, OuterStartExtent = 0.9, OuterEndExtent = 0.9 });
-        gauge.Ranges.Add(new RadialGaugeRange { StartValue = 5, EndValue = 10, Brush = new SolidColorBrush(Color.FromArgb(0xFF, 0xF8, 0x62, 0x32)), Outline = new SolidColorBrush(Color.FromArgb(0xFF, 0xF8, 0x62, 0x32)), InnerStartExtent = 0.3, InnerEndExtent = 0.3, OuterStartExtent = 0.9, OuterEndExtent = 0.9 });
+        gauge.Ranges.Add(new RadialGaugeRange { StartValue = 0, EndValue = 5,  Brush = new SolidColorBrush(Color.FromRgba(0xA4, 0xBD, 0x29, 0xFF)), Outline = new SolidColorBrush(Color.FromRgba(0xA4, 0xBD, 0x29, 0xFF)), InnerStartExtent = 0.3, InnerEndExtent = 0.3, OuterStartExtent = 0.9, OuterEndExtent = 0.9 });
+        gauge.Ranges.Add(new RadialGaugeRange { StartValue = 5, EndValue = 10, Brush = new SolidColorBrush(Color.FromRgba(0xF8, 0x62, 0x32, 0xFF)), Outline = new SolidColorBrush(Color.FromRgba(0xF8, 0x62, 0x32, 0xFF)), InnerStartExtent = 0.3, InnerEndExtent = 0.3, OuterStartExtent = 0.9, OuterEndExtent = 0.9 });
     }
 
+    //Maui: Infragistics.Maui.Controls.Layouts.PropertyEditorPropertyDescriptionButtonClickEventHandler
     public void RadialGaugeAnimateToGauge2(object sender, PropertyEditorPropertyDescriptionButtonClickEventArgs args)
     {
         var gauge = this.gauge;
@@ -104,8 +113,8 @@ public sealed partial class Sample : UserControl, INotifyPropertyChanged
         gauge.NeedleShape = RadialGaugeNeedleShape.Triangle;
         gauge.NeedlePivotShape = RadialGaugePivotShape.Circle;
         gauge.NeedlePivotWidthRatio = 0.1;
-        gauge.NeedleBrush = new SolidColorBrush(Color.FromArgb(0xFF, 0x79, 0x79, 0x7A));
-        gauge.NeedleOutline = new SolidColorBrush(Color.FromArgb(0xFF, 0x79, 0x79, 0x7A));
+        gauge.NeedleBrush = new SolidColorBrush(Color.FromRgba(0x79, 0x79, 0x7A, 0xFF));
+        gauge.NeedleOutline = new SolidColorBrush(Color.FromRgba(0x79, 0x79, 0x7A, 0xFF));
 
         gauge.TickBrush = new SolidColorBrush(Colors.Transparent);
         gauge.MinorTickBrush = new SolidColorBrush(Colors.Transparent);
@@ -115,10 +124,11 @@ public sealed partial class Sample : UserControl, INotifyPropertyChanged
         gauge.FontSize = 13;
 
         gauge.Ranges.Clear();
-        gauge.Ranges.Add(new RadialGaugeRange { StartValue = 100, EndValue = 150, Brush = new SolidColorBrush(Color.FromArgb(0xFF, 0x32, 0xF8, 0x45)), Outline = new SolidColorBrush(Color.FromArgb(0xFF, 0x32, 0xF8, 0x45)), InnerStartExtent = 0.3, InnerEndExtent = 0.3, OuterStartExtent = 0.9, OuterEndExtent = 0.9 });
-        gauge.Ranges.Add(new RadialGaugeRange { StartValue = 150, EndValue = 200, Brush = new SolidColorBrush(Color.FromArgb(0xFF, 0xBF, 0x32, 0xF8)), Outline = new SolidColorBrush(Color.FromArgb(0xFF, 0xBF, 0x32, 0xF8)), InnerStartExtent = 0.3, InnerEndExtent = 0.3, OuterStartExtent = 0.9, OuterEndExtent = 0.9 });
+        gauge.Ranges.Add(new RadialGaugeRange { StartValue = 100, EndValue = 150, Brush = new SolidColorBrush(Color.FromRgba(0x32, 0xF8, 0x45, 0xFF)), Outline = new SolidColorBrush(Color.FromRgba(0x32, 0xF8, 0x45, 0xFF)), InnerStartExtent = 0.3, InnerEndExtent = 0.3, OuterStartExtent = 0.9, OuterEndExtent = 0.9 });
+        gauge.Ranges.Add(new RadialGaugeRange { StartValue = 150, EndValue = 200, Brush = new SolidColorBrush(Color.FromRgba(0xBF, 0x32, 0xF8, 0xFF)), Outline = new SolidColorBrush(Color.FromRgba(0xBF, 0x32, 0xF8, 0xFF)), InnerStartExtent = 0.3, InnerEndExtent = 0.3, OuterStartExtent = 0.9, OuterEndExtent = 0.9 });
     }
 
+    //Maui: Infragistics.Maui.Controls.Layouts.PropertyEditorPropertyDescriptionButtonClickEventHandler
     public void RadialGaugeAnimateToGauge3(object sender, PropertyEditorPropertyDescriptionButtonClickEventArgs args)
     {
         var gauge = this.gauge;
@@ -136,7 +146,7 @@ public sealed partial class Sample : UserControl, INotifyPropertyChanged
 
         gauge.ScaleStartAngle = 135;
         gauge.ScaleEndAngle = 45;
-        gauge.ScaleBrush = new SolidColorBrush(Color.FromArgb(0xFF, 0x0B, 0x8F, 0xED));
+        gauge.ScaleBrush = new SolidColorBrush(Color.FromRgba(0x0B, 0x8F, 0xED, 0xFF));
         gauge.ScaleOversweepShape = RadialGaugeScaleOversweepShape.Auto;
         gauge.ScaleSweepDirection = Infragistics.Core.Graphics.Media.SweepDirection.Clockwise;
         gauge.ScaleEndExtent = 0.825;
@@ -148,8 +158,8 @@ public sealed partial class Sample : UserControl, INotifyPropertyChanged
         gauge.TickEndExtent = 0.75;
 
         gauge.BackingShape = RadialGaugeBackingShape.Fitted;
-        gauge.BackingBrush = new SolidColorBrush(Color.FromArgb(0xFF, 0xFC, 0xFC, 0xFC));
-        gauge.BackingOutline = new SolidColorBrush(Color.FromArgb(0xFF, 0xD6, 0xD6, 0xD6));
+        gauge.BackingBrush = new SolidColorBrush(Color.FromRgba(0xFC, 0xFC, 0xFC, 0xFF));
+        gauge.BackingOutline = new SolidColorBrush(Color.FromRgba(0xD6, 0xD6, 0xD6, 0xFF));
         gauge.BackingOversweep = 5;
         gauge.BackingCornerRadius = 10;
         gauge.BackingOuterExtent = 0.9;
@@ -159,18 +169,19 @@ public sealed partial class Sample : UserControl, INotifyPropertyChanged
         gauge.NeedleEndExtent = 0.5;
         gauge.NeedlePointFeatureExtent = 0.3;
         gauge.NeedlePivotWidthRatio = 0.2;
-        gauge.NeedleBrush = new SolidColorBrush(Color.FromArgb(0xFF, 0x9F, 0x9F, 0xA0));
-        gauge.NeedleOutline = new SolidColorBrush(Color.FromArgb(0xFF, 0x9F, 0x9F, 0xA0));
-        gauge.NeedlePivotBrush = new SolidColorBrush(Color.FromArgb(0xFF, 0x9F, 0x9F, 0xA0));
-        gauge.NeedlePivotOutline = new SolidColorBrush(Color.FromArgb(0xFF, 0x9F, 0x9F, 0xA0));
+        gauge.NeedleBrush = new SolidColorBrush(Color.FromRgba(0x9F, 0x9F, 0xA0, 0xFF));
+        gauge.NeedleOutline = new SolidColorBrush(Color.FromRgba(0x9F, 0x9F, 0xA0, 0xFF));
+        gauge.NeedlePivotBrush = new SolidColorBrush(Color.FromRgba(0x9F, 0x9F, 0xA0, 0xFF));
+        gauge.NeedlePivotOutline = new SolidColorBrush(Color.FromRgba(0x9F, 0x9F, 0xA0, 0xFF));
 
-        gauge.TickBrush = new SolidColorBrush(Color.FromArgb(0xFF, 0x33, 0x33, 0x33));
-        gauge.MinorTickBrush = new SolidColorBrush(Color.FromArgb(0xFF, 0x49, 0x49, 0x49));
+        gauge.TickBrush = new SolidColorBrush(Color.FromRgba(0x33, 0x33, 0x33, 0xFF));
+        gauge.MinorTickBrush = new SolidColorBrush(Color.FromRgba(0x49, 0x49, 0x49, 0xFF));
         gauge.MinorTickCount = 6;
 
         gauge.Ranges.Clear();
     }
 
+    //Maui: Infragistics.Maui.Controls.Layouts.PropertyEditorPropertyDescriptionButtonClickEventHandler
     public void RadialGaugeAnimateToGauge4(object sender, PropertyEditorPropertyDescriptionButtonClickEventArgs args)
     {
         var gauge = this.gauge;
@@ -194,48 +205,38 @@ public sealed partial class Sample : UserControl, INotifyPropertyChanged
         gauge.NeedlePivotShape = RadialGaugePivotShape.CircleOverlay;
         gauge.NeedlePivotWidthRatio = 0.15;
         gauge.NeedleBaseFeatureWidthRatio = 0.15;
-        gauge.NeedleBrush = new SolidColorBrush(Color.FromArgb(0xFF, 0x79, 0x79, 0x7A));
-        gauge.NeedleOutline = new SolidColorBrush(Color.FromArgb(0xFF, 0x79, 0x79, 0x7A));
-        gauge.NeedlePivotBrush = new SolidColorBrush(Color.FromArgb(0xFF, 0x79, 0x79, 0x7A));
-        gauge.NeedlePivotOutline = new SolidColorBrush(Color.FromArgb(0xFF, 0x79, 0x79, 0x7A));
+        gauge.NeedleBrush = new SolidColorBrush(Color.FromRgba(0x79, 0x79, 0x7A, 0xFF));
+        gauge.NeedleOutline = new SolidColorBrush(Color.FromRgba(0x79, 0x79, 0x7A, 0xFF));
+        gauge.NeedlePivotBrush = new SolidColorBrush(Color.FromRgba(0x79, 0x79, 0x7A, 0xFF));
+        gauge.NeedlePivotOutline = new SolidColorBrush(Color.FromRgba(0x79, 0x79, 0x7A, 0xFF));
 
         gauge.MinorTickCount = 4;
         gauge.MinorTickEndExtent = 0.625;
         gauge.MinorTickStartExtent = 0.6;
         gauge.MinorTickStrokeThickness = 1;
-        gauge.MinorTickBrush = new SolidColorBrush(Color.FromArgb(0xFF, 0x79, 0x79, 0x7A));
+        gauge.MinorTickBrush = new SolidColorBrush(Color.FromRgba(0x79, 0x79, 0x7A, 0xFF));
         gauge.TickStartExtent = 0.6;
         gauge.TickEndExtent = 0.65;
         gauge.TickStrokeThickness = 2;
-        gauge.TickBrush = new SolidColorBrush(Color.FromArgb(0xFF, 0x79, 0x79, 0x7A));
+        gauge.TickBrush = new SolidColorBrush(Color.FromRgba(0x79, 0x79, 0x7A, 0xFF));
 
         gauge.ScaleStartAngle = 120;
         gauge.ScaleEndAngle = 60;
-        gauge.ScaleBrush = new SolidColorBrush(Color.FromArgb(0xFF, 0xD6, 0xD6, 0xD6));
+        gauge.ScaleBrush = new SolidColorBrush(Color.FromRgba(0xD6, 0xD6, 0xD6, 0xFF));
         gauge.ScaleOversweepShape = RadialGaugeScaleOversweepShape.Fitted;
         gauge.ScaleSweepDirection = Infragistics.Core.Graphics.Media.SweepDirection.Clockwise;
         gauge.ScaleEndExtent = 0.57;
         gauge.ScaleStartExtent = 0.5;
 
-        gauge.BackingBrush = new SolidColorBrush(Color.FromArgb(0xFF, 0xFC, 0xFC, 0xFC));
-        gauge.BackingOutline = new SolidColorBrush(Color.FromArgb(0xFF, 0xD6, 0xD6, 0xD6));
+        gauge.BackingBrush = new SolidColorBrush(Color.FromRgba(0xFC, 0xFC, 0xFC, 0xFF));
+        gauge.BackingOutline = new SolidColorBrush(Color.FromRgba(0xD6, 0xD6, 0xD6, 0xFF));
         gauge.BackingStrokeThickness = 5;
         gauge.BackingShape = RadialGaugeBackingShape.Circular;
 
         gauge.Ranges.Clear();
-        gauge.Ranges.Add(new RadialGaugeRange { StartValue = 5,  EndValue = 15, Brush = new SolidColorBrush(Color.FromArgb(0xFF, 0xF8, 0x62, 0x32)), Outline = new SolidColorBrush(Color.FromArgb(0xFF, 0xF8, 0x62, 0x32)), InnerStartExtent = 0.5, InnerEndExtent = 0.5, OuterStartExtent = 0.57, OuterEndExtent = 0.57 });
-        gauge.Ranges.Add(new RadialGaugeRange { StartValue = 15, EndValue = 35, Brush = new SolidColorBrush(Color.FromArgb(0xFF, 0xDC, 0x3F, 0x76)), Outline = new SolidColorBrush(Color.FromArgb(0xFF, 0xDC, 0x3F, 0x76)), InnerStartExtent = 0.5, InnerEndExtent = 0.5, OuterStartExtent = 0.57, OuterEndExtent = 0.57 });
-        gauge.Ranges.Add(new RadialGaugeRange { StartValue = 35, EndValue = 45, Brush = new SolidColorBrush(Color.FromArgb(0xFF, 0x74, 0x46, 0xB9)), Outline = new SolidColorBrush(Color.FromArgb(0xFF, 0x74, 0x46, 0xB9)), InnerStartExtent = 0.5, InnerEndExtent = 0.5, OuterStartExtent = 0.57, OuterEndExtent = 0.57 });
-    }
-
-    public event PropertyChangedEventHandler PropertyChanged;
-    private void OnPropertyChanged(string propertyName)
-    {
-        PropertyChangedEventHandler handler = PropertyChanged;
-        if (handler != null)
-        {
-            handler(this, new PropertyChangedEventArgs(propertyName));
-        }
+        gauge.Ranges.Add(new RadialGaugeRange { StartValue = 5,  EndValue = 15, Brush = new SolidColorBrush(Color.FromRgba(0xF8, 0x62, 0x32, 0xFF)), Outline = new SolidColorBrush(Color.FromRgba(0xF8, 0x62, 0x32, 0xFF)), InnerStartExtent = 0.5, InnerEndExtent = 0.5, OuterStartExtent = 0.57, OuterEndExtent = 0.57 });
+        gauge.Ranges.Add(new RadialGaugeRange { StartValue = 15, EndValue = 35, Brush = new SolidColorBrush(Color.FromRgba(0xDC, 0x3F, 0x76, 0xFF)), Outline = new SolidColorBrush(Color.FromRgba(0xDC, 0x3F, 0x76, 0xFF)), InnerStartExtent = 0.5, InnerEndExtent = 0.5, OuterStartExtent = 0.57, OuterEndExtent = 0.57 });
+        gauge.Ranges.Add(new RadialGaugeRange { StartValue = 35, EndValue = 45, Brush = new SolidColorBrush(Color.FromRgba(0x74, 0x46, 0xB9, 0xFF)), Outline = new SolidColorBrush(Color.FromRgba(0x74, 0x46, 0xB9, 0xFF)), InnerStartExtent = 0.5, InnerEndExtent = 0.5, OuterStartExtent = 0.57, OuterEndExtent = 0.57 });
     }
 }
 

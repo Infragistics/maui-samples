@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView
+    x:Class="Sample.Sample"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:Sample"
+    xmlns:ig="http://schemas.infragistics.com/maui"
+    xmlns:igCharts="http://schemas.infragistics.com/maui/charts"
+    >
+    <Grid>
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+        <RowDefinition />
+        <RowDefinition Height="Auto" />
+      </Grid.RowDefinitions>
+      <VerticalStackLayout>
+      </VerticalStackLayout>
+      <Grid Grid.Row="1">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <Grid Grid.Column="1" x:Name="ContentRoot">
+          <igCharts:XamDataChart
+          x:Name="chart"
+          ShouldAutoExpandMarginForInitialLabels="true"
+          ComputedPlotAreaMarginMode="Series"
+          IsVerticalZoomEnabled="true"
+          IsHorizontalZoomEnabled="true">
+              <igCharts:XamDataChart.Axes>
+                  <igCharts:CategoryXAxis
+                  x:Name="xAxis"
+                  LabelLocation="OutsideBottom"
+                  Label="Month"
+                  Interval="1"
+                  LabelExtent="30">
+                  </igCharts:CategoryXAxis>
+                  <igCharts:NumericYAxis
+                  x:Name="yAxis"
+                  LabelLocation="OutsideRight">
+                  </igCharts:NumericYAxis>
+              </igCharts:XamDataChart.Axes>
+              <igCharts:XamDataChart.Series>
+                  <igCharts:FinancialPriceSeries
+                  x:Name="series1"
+                  Title="Stock Price"
+                  DisplayType="Candlestick"
+                  OpenMemberPath="Open"
+                  HighMemberPath="High"
+                  LowMemberPath="Low"
+                  CloseMemberPath="Close"
+                  VolumeMemberPath="Volume"
+                  ShowDefaultTooltip="true">
+                  </igCharts:FinancialPriceSeries>
+                  <igCharts:DataToolTipLayer
+                  x:Name="Tooltip">
+                  </igCharts:DataToolTipLayer>
+              </igCharts:XamDataChart.Series>
+          </igCharts:XamDataChart>
+        </Grid>
+      </Grid>
+    </Grid>
+</ContentView>

@@ -1,30 +1,45 @@
-using Microsoft.UI.Xaml;
-using Microsoft.UI.Xaml.Controls;
 using System.ComponentModel;
+using Infragistics.Maui;
+// The Infragistics brushes and collections the components take, which MAUI's controls namespace also
+// names: a sample whose items import that namespace (for a DataTemplate, a Label) means these.
+using Brush = Infragistics.Maui.Brush;
+using SolidColorBrush = Infragistics.Maui.SolidColorBrush;
+using LinearGradientBrush = Infragistics.Maui.LinearGradientBrush;
+using GradientStop = Infragistics.Maui.GradientStop;
+using GradientStopCollection = Infragistics.Maui.GradientStopCollection;
+using DoubleCollection = Infragistics.Maui.DoubleCollection;
 
 using Infragistics.Portable.Description;
-using Infragistics.Controls.Description;
-using Infragistics.Controls.Layouts;
-using Infragistics.Controls.Charts;
-using Microsoft.UI.Xaml.Controls;
-using Microsoft.UI.Xaml.Media;
-using Windows.UI;
-using Microsoft.UI;
-using Microsoft.UI.Xaml.Markup;
+using Infragistics.Maui.Controls.Charts;
+using Infragistics.Maui.Controls.Inputs;
+using Microsoft.Maui.Controls;
 
 namespace Sample;
 
-public sealed partial class Sample : UserControl, INotifyPropertyChanged
+public partial class Sample : Microsoft.Maui.Controls.ContentView
 {
+
+    // The sample's templates: MAUI's library templates are DataTemplates built in code.
 
     public Sample()
     {
 
         this.InitializeComponent();
 
-        DataContext = this;
+        BindingContext = this;
 
         this.Loaded += (s, e) => {
+            toolbar.Target = this.chart;
+            xAxis.ItemsSource = this.CountryRenewableElectricity;
+            lineSeries1.XAxis = this.xAxis;
+            lineSeries1.YAxis = this.yAxis;
+            lineSeries1.ItemsSource = this.CountryRenewableElectricity;
+            lineSeries2.XAxis = this.xAxis;
+            lineSeries2.YAxis = this.yAxis;
+            lineSeries2.ItemsSource = this.CountryRenewableElectricity;
+            lineSeries3.XAxis = this.xAxis;
+            lineSeries3.YAxis = this.yAxis;
+            lineSeries3.ItemsSource = this.CountryRenewableElectricity;
 
         };
     }
@@ -49,9 +64,8 @@ public sealed partial class Sample : UserControl, INotifyPropertyChanged
         {
             if (this._componentRenderer == null)
             {
-                this._componentRenderer = ComponentRendererHelper.CreateRenderer();
+                this._componentRenderer = Infragistics.Maui.Controls.Description.ComponentRendererHelper.CreateRenderer();
                 var context = this._componentRenderer.Context;
-                PropertyEditorPanelDescriptionModule.Register(context);
                 ToolbarDescriptionModule.Register(context);
                 DataChartToolbarDescriptionModule.Register(context);
                 DataChartCoreDescriptionModule.Register(context);
@@ -64,121 +78,84 @@ public sealed partial class Sample : UserControl, INotifyPropertyChanged
         }
     }
 
-    public void EditorButtonFinishUserAnnotation(object sender, PropertyEditorPropertyDescriptionButtonClickEventArgs args)
+    //Maui: Infragistics.Maui.Controls.Charts.UserAnnotationInformationRequestedEventHandler
+    // The chart asks for the annotation's label, details and colours when the reader draws one from
+    // the toolbar, and draws it once the dialog answers: Done finishes the annotation with what was
+    // entered, and Cancel abandons it.
+    public async void DataChartUserAnnotationRequested(object sender, UserAnnotationInformationEventArgs args)
     {
-        var fields = new UserAnnotationFlowFields();
-        fields.Label = this.AnnotationLabel;
-        fields.Details = this.AnnotationDetails;
-        fields.MainColor = this.AnnotationMainColor;
-        fields.BadgeColor = this.AnnotationBadgeColor;
-        UserAnnotationFlow.Finish(this.chart, fields);
+        var chart = (XamDataChart)sender;
+        var info = args.AnnotationInfo;
+
+        var labelInput = new Entry { Text = "Enter Label" };
+        var detailsInput = new Editor { Text = "Enter Details", HeightRequest = 64, AutoSize = EditorAutoSizeOption.Disabled };
+        var badgeColorEditor = new XamColorEditor { Value = new Infragistics.Maui.SolidColorBrush(Colors.Black) };
+        var mainColorEditor = new XamColorEditor { Value = new Infragistics.Maui.SolidColorBrush(Colors.Black) };
+        var done = new Microsoft.Maui.Controls.Button { Text = "Done" };
+        var cancel = new Microsoft.Maui.Controls.Button { Text = "Cancel" };
+
+        var panel = new VerticalStackLayout { Spacing = 4, Padding = new Microsoft.Maui.Thickness(16) };
+        panel.Children.Add(new Microsoft.Maui.Controls.Label { Text = "Annotation", FontSize = 20 });
+        panel.Children.Add(new Microsoft.Maui.Controls.Label { Text = "Label:" });
+        panel.Children.Add(labelInput);
+        panel.Children.Add(new Microsoft.Maui.Controls.Label { Text = "Details:" });
+        panel.Children.Add(detailsInput);
+        panel.Children.Add(new Microsoft.Maui.Controls.Label { Text = "Badge Color:" });
+        panel.Children.Add(badgeColorEditor);
+        panel.Children.Add(new Microsoft.Maui.Controls.Label { Text = "Main Color:" });
+        panel.Children.Add(mainColorEditor);
+        var buttons = new HorizontalStackLayout { Spacing = 8 };
+        buttons.Children.Add(done);
+        buttons.Children.Add(cancel);
+        panel.Children.Add(buttons);
+
+        // A modal page answers as a dialog does: the task completes with the button pressed.
+        var answer = new System.Threading.Tasks.TaskCompletionSource<bool>();
+        var dialog = new ContentPage { Title = "Annotation", Content = panel };
+        done.Clicked += (s, e) => answer.TrySetResult(true);
+        cancel.Clicked += (s, e) => answer.TrySetResult(false);
+
+        var navigation = chart.Window != null && chart.Window.Page != null ? chart.Window.Page.Navigation : null;
+        if (navigation == null)
+        {
+            if (info.AnnotationId != null)
+            {
+                chart.CancelAnnotationFlow(info.AnnotationId);
+            }
+            return;
+        }
+        await navigation.PushModalAsync(dialog);
+        var accepted = await answer.Task;
+        await navigation.PopModalAsync();
+
+        if (accepted)
+        {
+            info.Label = labelInput.Text;
+            info.AnnotationData = detailsInput.Text;
+            info.BadgeColor = badgeColorEditor.Value;
+            info.MainColor = mainColorEditor.Value;
+            chart.FinishAnnotationFlow(info);
+        }
+        else if (info.AnnotationId != null)
+        {
+            chart.CancelAnnotationFlow(info.AnnotationId);
+        }
     }
 
-    public void EditorButtonCancelUserAnnotation(object sender, PropertyEditorPropertyDescriptionButtonClickEventArgs args)
-    {
-        UserAnnotationFlow.Cancel(this.chart);
-    }
-
-    public void DataChartUserAnnotationRequested(object sender, UserAnnotationInformationEventArgs args)
-    {
-        var fields = new UserAnnotationFlowFields();
-        fields.Label = this.AnnotationLabel;
-        fields.Details = this.AnnotationDetails;
-        fields.MainColor = this.AnnotationMainColor;
-        fields.BadgeColor = this.AnnotationBadgeColor;
-        UserAnnotationFlow.Begin(args.AnnotationInfo, fields);
-    }
-
+    //Maui: Infragistics.Maui.Controls.Charts.UserAnnotationToolTipContentUpdatingEventHandler
+    // The layer hands over the tooltip's content view each time it shows an annotation: the
+    // annotation's details go in a line of text, made the first time and updated after that.
     public void DataChartUserAnnotationTooltip(object sender, UserAnnotationToolTipContentUpdatingEventArgs args)
     {
-        // The layer hands over the tooltip's own content control, so the text replaces whatever it
-        // is presenting rather than being appended to it.
-        var container = args.Content as ContentControl;
-        if (container == null)
+        var content = args.Content;
+        var tooltipText = args.AnnotationInfo.AnnotationData;
+        var line = content.Content as Microsoft.Maui.Controls.Label;
+        if (line == null)
         {
-            return;
+            line = new Microsoft.Maui.Controls.Label { TextColor = Colors.White };
+            content.Content = line;
         }
-        var line = new TextBlock();
-        line.Text = args.AnnotationInfo.AnnotationData;
-        line.Foreground = new SolidColorBrush(Colors.White);
-        container.Content = line;
-    }
-
-    public event PropertyChangedEventHandler PropertyChanged;
-    private void OnPropertyChanged(string propertyName)
-    {
-        PropertyChangedEventHandler handler = PropertyChanged;
-        if (handler != null)
-        {
-            handler(this, new PropertyChangedEventArgs(propertyName));
-        }
+        line.Text = tooltipText;
     }
 }
 
-// The annotation the reader is part-way through drawing. The chart hands it over when it wants the
-// label and colours filled in, and will not draw it until one of the two buttons answers -- so the
-// pending annotation has to outlive the request, and all three handlers have to be looking at the
-// same one.
-//
-// The chart and the four fields are handed in rather than looked up here. Asking for a description
-// expands, where the sample is generated, to the field the component was assigned to -- which only
-// means anything inside the component's own instance, so the entry points do the asking.
-public class UserAnnotationFlowFields
-{
-    public PropertyEditorPropertyDescription Label { get; set; }
-    public PropertyEditorPropertyDescription Details { get; set; }
-    public PropertyEditorPropertyDescription MainColor { get; set; }
-    public PropertyEditorPropertyDescription BadgeColor { get; set; }
-}
-
-public static class UserAnnotationFlow
-{
-    private static UserAnnotationInformation pending;
-
-    // Seeds the fields with whatever the annotation already carries, so an edit starts from what is
-    // there rather than from the placeholder text.
-    public static void Begin(UserAnnotationInformation info, UserAnnotationFlowFields fields)
-    {
-        pending = info;
-        fields.Label.PrimitiveValue = info.Label == null ? "" : info.Label;
-        fields.Details.PrimitiveValue = info.AnnotationData == null ? "" : info.AnnotationData;
-        fields.MainColor.PrimitiveValue = info.MainColor == null ? "black" : info.MainColor;
-        fields.BadgeColor.PrimitiveValue = info.BadgeColor == null ? "black" : info.BadgeColor;
-    }
-
-    public static void Finish(XamDataChart chart, UserAnnotationFlowFields fields)
-    {
-        if (pending == null)
-        {
-            return;
-        }
-        pending.Label = System.Convert.ToString(fields.Label.PrimitiveValue);
-        pending.AnnotationData = System.Convert.ToString(fields.Details.PrimitiveValue);
-        pending.MainColor = ToBrush(fields.MainColor.PrimitiveValue);
-        pending.BadgeColor = ToBrush(fields.BadgeColor.PrimitiveValue);
-        chart.FinishAnnotationFlow(pending);
-        pending = null;
-    }
-
-    /// <summary>The colour the editor holds as text, as the brush an annotation is drawn with.</summary>
-    private static Brush ToBrush(object value)
-    {
-        var text = System.Convert.ToString(value);
-        if (string.IsNullOrEmpty(text))
-        {
-            return null;
-        }
-        // WinUI has no BrushConverter; the XAML type converter is what reads a colour name or hex
-        // string here, the same call ColorEditorToggleSeriesBrush makes.
-        return (Brush)XamlBindingHelper.ConvertValue(typeof(Brush), text);
-    }
-
-    public static void Cancel(XamDataChart chart)
-    {
-        if (pending != null && pending.AnnotationId != null)
-        {
-            chart.CancelAnnotationFlow(pending.AnnotationId);
-        }
-        pending = null;
-    }
-}

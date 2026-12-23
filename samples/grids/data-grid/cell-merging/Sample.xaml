@@ -1,44 +1,39 @@
-<UserControl
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView
     x:Class="Sample.Sample"
-    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-    xmlns:local="using:Sample"
-    xmlns:ig="using:Infragistics.Controls"
-    xmlns:igDataGrids="using:Infragistics.Controls.Grids"
-    xmlns:igLayouts="using:Infragistics.Controls.Layouts"
-    mc:Ignorable="d">
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:Sample"
+    xmlns:ig="http://schemas.infragistics.com/maui"
+    xmlns:igDataGrids="http://schemas.infragistics.com/maui/grids"
+    xmlns:igLayouts="http://schemas.infragistics.com/maui/layouts"
+    >
     <Grid>
       <Grid.RowDefinitions>
         <RowDefinition Height="Auto" />
         <RowDefinition />
         <RowDefinition Height="Auto" />
       </Grid.RowDefinitions>
-      <StackPanel>
+      <VerticalStackLayout>
         <Grid>
-          <igLayouts:XamPropertyEditorPanel
+          <igLayouts:PropertyEditorPanel
           x:Name="PropertyEditor"
-          ComponentRenderer="{Binding Renderer}"
-          Target="{Binding ElementName=grid}"
           DescriptionType="DataGrid"
           IsHorizontal="true"
           IsWrappingEnabled="true">
-              <igLayouts:XamPropertyEditorPanel.Properties>
+              <igLayouts:PropertyEditorPanel.Properties>
                   <igLayouts:PropertyEditorPropertyDescription
                   PropertyPath="MergedCellMode"
                   x:Name="MergedCellModeEditor"
                   Label="Merged Cell Mode"
                   ShouldOverrideDefaultEditor="true"
                   ValueType="EnumValue"
-                  DropDownNames="{Binding dropDownNames1}"
-                  DropDownValues="{Binding dropDownValues1}"
                   PrimitiveValue="Always">
                   </igLayouts:PropertyEditorPropertyDescription>
-              </igLayouts:XamPropertyEditorPanel.Properties>
-          </igLayouts:XamPropertyEditorPanel>
+              </igLayouts:PropertyEditorPanel.Properties>
+          </igLayouts:PropertyEditorPanel>
         </Grid>
-      </StackPanel>
+      </VerticalStackLayout>
       <Grid Grid.Row="1">
         <Grid.ColumnDefinitions>
           <ColumnDefinition Width="Auto" />
@@ -49,165 +44,314 @@
           <igDataGrids:XamDataGrid
           AutoGenerateColumns="false"
           x:Name="grid"
-          ItemsSource="{Binding FinancialDataService}"
           ActivationMode="Cell"
           HeaderClickAction="SortByMultipleColumnsTriState"
           MergedCellMode="Always">
               <igDataGrids:XamDataGrid.Columns>
                   <igDataGrids:TextColumn
-                  Field="Category"
-                  Width="*>140">
+                  Field="Category">
+                      <igDataGrids:TextColumn.Width>
+                          <igDataGrids:ColumnWidth
+                          IsStarSized="true"
+                          Value="1"
+                          MinimumWidth="140">
+                          </igDataGrids:ColumnWidth>
+                      </igDataGrids:TextColumn.Width>
                   </igDataGrids:TextColumn>
                   <igDataGrids:TextColumn
-                  Field="Type"
-                  Width="*>160">
+                  Field="Type">
+                      <igDataGrids:TextColumn.Width>
+                          <igDataGrids:ColumnWidth
+                          IsStarSized="true"
+                          Value="1"
+                          MinimumWidth="160">
+                          </igDataGrids:ColumnWidth>
+                      </igDataGrids:TextColumn.Width>
                   </igDataGrids:TextColumn>
                   <igDataGrids:TextColumn
-                  Field="Contract"
-                  Width="*>140">
+                  Field="Contract">
+                      <igDataGrids:TextColumn.Width>
+                          <igDataGrids:ColumnWidth
+                          IsStarSized="true"
+                          Value="1"
+                          MinimumWidth="140">
+                          </igDataGrids:ColumnWidth>
+                      </igDataGrids:TextColumn.Width>
                   </igDataGrids:TextColumn>
                   <igDataGrids:TextColumn
-                  Field="Settlement"
-                  Width="*>150">
+                  Field="Settlement">
+                      <igDataGrids:TextColumn.Width>
+                          <igDataGrids:ColumnWidth
+                          IsStarSized="true"
+                          Value="1"
+                          MinimumWidth="150">
+                          </igDataGrids:ColumnWidth>
+                      </igDataGrids:TextColumn.Width>
                   </igDataGrids:TextColumn>
                   <igDataGrids:TextColumn
-                  Field="Region"
-                  Width="*>150">
+                  Field="Region">
+                      <igDataGrids:TextColumn.Width>
+                          <igDataGrids:ColumnWidth
+                          IsStarSized="true"
+                          Value="1"
+                          MinimumWidth="150">
+                          </igDataGrids:ColumnWidth>
+                      </igDataGrids:TextColumn.Width>
                   </igDataGrids:TextColumn>
                   <igDataGrids:TextColumn
-                  Field="Country"
-                  Width="*>160">
+                  Field="Country">
+                      <igDataGrids:TextColumn.Width>
+                          <igDataGrids:ColumnWidth
+                          IsStarSized="true"
+                          Value="1"
+                          MinimumWidth="160">
+                          </igDataGrids:ColumnWidth>
+                      </igDataGrids:TextColumn.Width>
                   </igDataGrids:TextColumn>
                   <igDataGrids:NumericColumn
                   Field="Open"
                   HeaderText="Open"
-                  Width="*>140"
                   ShowGroupingSeparator="true"
                   PositivePrefix="$"
                   MinFractionDigits="2"
                   MaxFractionDigits="2">
+                      <igDataGrids:NumericColumn.Width>
+                          <igDataGrids:ColumnWidth
+                          IsStarSized="true"
+                          Value="1"
+                          MinimumWidth="140">
+                          </igDataGrids:ColumnWidth>
+                      </igDataGrids:NumericColumn.Width>
                   </igDataGrids:NumericColumn>
                   <igDataGrids:NumericColumn
                   Field="Price"
                   HeaderText="Close"
-                  Width="*>140"
                   ShowGroupingSeparator="true"
                   PositivePrefix="$"
                   MinFractionDigits="2"
                   MaxFractionDigits="2">
+                      <igDataGrids:NumericColumn.Width>
+                          <igDataGrids:ColumnWidth
+                          IsStarSized="true"
+                          Value="1"
+                          MinimumWidth="140">
+                          </igDataGrids:ColumnWidth>
+                      </igDataGrids:NumericColumn.Width>
                   </igDataGrids:NumericColumn>
                   <igDataGrids:NumericColumn
                   Field="Change"
-                  Width="*>130"
                   MinFractionDigits="2"
                   MaxFractionDigits="2">
+                      <igDataGrids:NumericColumn.Width>
+                          <igDataGrids:ColumnWidth
+                          IsStarSized="true"
+                          Value="1"
+                          MinimumWidth="130">
+                          </igDataGrids:ColumnWidth>
+                      </igDataGrids:NumericColumn.Width>
                   </igDataGrids:NumericColumn>
                   <igDataGrids:NumericColumn
                   Field="ChangePercent"
-                  Width="*>150"
                   NegativeSuffix="%"
                   PositiveSuffix="%"
                   MinFractionDigits="2"
                   MaxFractionDigits="2">
+                      <igDataGrids:NumericColumn.Width>
+                          <igDataGrids:ColumnWidth
+                          IsStarSized="true"
+                          Value="1"
+                          MinimumWidth="150">
+                          </igDataGrids:ColumnWidth>
+                      </igDataGrids:NumericColumn.Width>
                   </igDataGrids:NumericColumn>
                   <igDataGrids:NumericColumn
                   Field="Buy"
-                  Width="*>110"
                   ShowGroupingSeparator="true"
                   PositivePrefix="$"
                   MinFractionDigits="2"
                   MaxFractionDigits="2">
+                      <igDataGrids:NumericColumn.Width>
+                          <igDataGrids:ColumnWidth
+                          IsStarSized="true"
+                          Value="1"
+                          MinimumWidth="110">
+                          </igDataGrids:ColumnWidth>
+                      </igDataGrids:NumericColumn.Width>
                   </igDataGrids:NumericColumn>
                   <igDataGrids:NumericColumn
                   Field="Sell"
-                  Width="*>110"
                   ShowGroupingSeparator="true"
                   PositivePrefix="$"
                   MinFractionDigits="2"
                   MaxFractionDigits="2">
+                      <igDataGrids:NumericColumn.Width>
+                          <igDataGrids:ColumnWidth
+                          IsStarSized="true"
+                          Value="1"
+                          MinimumWidth="110">
+                          </igDataGrids:ColumnWidth>
+                      </igDataGrids:NumericColumn.Width>
                   </igDataGrids:NumericColumn>
                   <igDataGrids:NumericColumn
                   Field="Spread"
-                  Width="*>130"
                   ShowGroupingSeparator="true"
                   MinFractionDigits="2"
                   MaxFractionDigits="2">
+                      <igDataGrids:NumericColumn.Width>
+                          <igDataGrids:ColumnWidth
+                          IsStarSized="true"
+                          Value="1"
+                          MinimumWidth="130">
+                          </igDataGrids:ColumnWidth>
+                      </igDataGrids:NumericColumn.Width>
                   </igDataGrids:NumericColumn>
                   <igDataGrids:NumericColumn
                   Field="Volume"
-                  Width="*>130"
                   ShowGroupingSeparator="true"
                   MinFractionDigits="0"
                   MaxFractionDigits="0">
+                      <igDataGrids:NumericColumn.Width>
+                          <igDataGrids:ColumnWidth
+                          IsStarSized="true"
+                          Value="1"
+                          MinimumWidth="130">
+                          </igDataGrids:ColumnWidth>
+                      </igDataGrids:NumericColumn.Width>
                   </igDataGrids:NumericColumn>
                   <igDataGrids:NumericColumn
                   Field="High"
-                  Width="*>130"
                   ShowGroupingSeparator="true"
                   MinFractionDigits="2"
                   MaxFractionDigits="2"
                   PositivePrefix="$">
+                      <igDataGrids:NumericColumn.Width>
+                          <igDataGrids:ColumnWidth
+                          IsStarSized="true"
+                          Value="1"
+                          MinimumWidth="130">
+                          </igDataGrids:ColumnWidth>
+                      </igDataGrids:NumericColumn.Width>
                   </igDataGrids:NumericColumn>
                   <igDataGrids:NumericColumn
                   Field="Low"
-                  Width="*>130"
                   ShowGroupingSeparator="true"
                   MinFractionDigits="2"
                   MaxFractionDigits="2"
                   PositivePrefix="$">
+                      <igDataGrids:NumericColumn.Width>
+                          <igDataGrids:ColumnWidth
+                          IsStarSized="true"
+                          Value="1"
+                          MinimumWidth="130">
+                          </igDataGrids:ColumnWidth>
+                      </igDataGrids:NumericColumn.Width>
                   </igDataGrids:NumericColumn>
                   <igDataGrids:NumericColumn
                   Field="YearlyHigh"
-                  Width="*>130"
                   ShowGroupingSeparator="true"
                   MinFractionDigits="2"
                   MaxFractionDigits="2"
                   PositivePrefix="$">
+                      <igDataGrids:NumericColumn.Width>
+                          <igDataGrids:ColumnWidth
+                          IsStarSized="true"
+                          Value="1"
+                          MinimumWidth="130">
+                          </igDataGrids:ColumnWidth>
+                      </igDataGrids:NumericColumn.Width>
                   </igDataGrids:NumericColumn>
                   <igDataGrids:NumericColumn
                   Field="YearlyLow"
-                  Width="*>130"
                   ShowGroupingSeparator="true"
                   MinFractionDigits="2"
                   MaxFractionDigits="2"
                   PositivePrefix="$">
+                      <igDataGrids:NumericColumn.Width>
+                          <igDataGrids:ColumnWidth
+                          IsStarSized="true"
+                          Value="1"
+                          MinimumWidth="130">
+                          </igDataGrids:ColumnWidth>
+                      </igDataGrids:NumericColumn.Width>
                   </igDataGrids:NumericColumn>
                   <igDataGrids:NumericColumn
                   Field="YearlyStart"
-                  Width="*>130"
                   ShowGroupingSeparator="true"
                   MinFractionDigits="2"
                   MaxFractionDigits="2"
                   PositivePrefix="$">
+                      <igDataGrids:NumericColumn.Width>
+                          <igDataGrids:ColumnWidth
+                          IsStarSized="true"
+                          Value="1"
+                          MinimumWidth="130">
+                          </igDataGrids:ColumnWidth>
+                      </igDataGrids:NumericColumn.Width>
                   </igDataGrids:NumericColumn>
                   <igDataGrids:DateTimeColumn
                   Field="Maturity"
-                  Width="*>140"
                   HorizontalAlignment="Right">
+                      <igDataGrids:DateTimeColumn.Width>
+                          <igDataGrids:ColumnWidth
+                          IsStarSized="true"
+                          Value="1"
+                          MinimumWidth="140">
+                          </igDataGrids:ColumnWidth>
+                      </igDataGrids:DateTimeColumn.Width>
                   </igDataGrids:DateTimeColumn>
                   <igDataGrids:TextColumn
-                  Field="Currency"
-                  Width="*>120">
+                  Field="Currency">
+                      <igDataGrids:TextColumn.Width>
+                          <igDataGrids:ColumnWidth
+                          IsStarSized="true"
+                          Value="1"
+                          MinimumWidth="120">
+                          </igDataGrids:ColumnWidth>
+                      </igDataGrids:TextColumn.Width>
                   </igDataGrids:TextColumn>
                   <igDataGrids:TextColumn
-                  Field="Risk"
-                  Width="*>110">
+                  Field="Risk">
+                      <igDataGrids:TextColumn.Width>
+                          <igDataGrids:ColumnWidth
+                          IsStarSized="true"
+                          Value="1"
+                          MinimumWidth="110">
+                          </igDataGrids:ColumnWidth>
+                      </igDataGrids:TextColumn.Width>
                   </igDataGrids:TextColumn>
                   <igDataGrids:TextColumn
-                  Field="Sector"
-                  Width="*>130">
+                  Field="Sector">
+                      <igDataGrids:TextColumn.Width>
+                          <igDataGrids:ColumnWidth
+                          IsStarSized="true"
+                          Value="1"
+                          MinimumWidth="130">
+                          </igDataGrids:ColumnWidth>
+                      </igDataGrids:TextColumn.Width>
                   </igDataGrids:TextColumn>
                   <igDataGrids:TextColumn
-                  Field="Security"
-                  Width="*>130">
+                  Field="Security">
+                      <igDataGrids:TextColumn.Width>
+                          <igDataGrids:ColumnWidth
+                          IsStarSized="true"
+                          Value="1"
+                          MinimumWidth="130">
+                          </igDataGrids:ColumnWidth>
+                      </igDataGrids:TextColumn.Width>
                   </igDataGrids:TextColumn>
                   <igDataGrids:TextColumn
-                  Field="Issuer"
-                  Width="*>170">
+                  Field="Issuer">
+                      <igDataGrids:TextColumn.Width>
+                          <igDataGrids:ColumnWidth
+                          IsStarSized="true"
+                          Value="1"
+                          MinimumWidth="170">
+                          </igDataGrids:ColumnWidth>
+                      </igDataGrids:TextColumn.Width>
                   </igDataGrids:TextColumn>
               </igDataGrids:XamDataGrid.Columns>
           </igDataGrids:XamDataGrid>
         </Grid>
       </Grid>
     </Grid>
-</UserControl>
+</ContentView>
